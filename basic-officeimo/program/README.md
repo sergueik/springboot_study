@@ -1,7 +1,6 @@
 ### Info
 
-demo example from
-https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access/README.md
+demo example from https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access/README.md
 
 ### Usage
 ```sh
@@ -37,12 +36,23 @@ unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
 
 ```
 ```sh
+rm -fr ../packages/OfficeIMO*
 mkdir -p ../packages/{OfficeIMO.Access,OfficeIMO.Core,OfficeIMO}.3.6.0
-unzip -u ~/Downloads/OfficeIMO.Access.3.6.0.nupkg -d ../packages/OrriceIMO.Access.3.6.0
-unzip -u ~/Downloads/OfficeIMO.3.6.0.nupkg -d ../packages/OrriceIMO.3.6.0
-unzip -u ~/Downloads/OfficeIMO.Core.3.6.0.nupkg -d ../packages/OrriceIMO.Core.3.6.0
+unzip -u ~/Downloads/OfficeIMO.Access.3.6.0.nupkg lib/net472/OfficeIMO.Access.dll -d ../packages/OfficeIMO.Access.3.6.0
+unzip -u ~/Downloads/OfficeIMO.3.6.0.nupkg lib/net472/OfficeIMO.dll -d ../packages/OfficeIMO.3.6.0
+unzip -u ~/Downloads/OfficeIMO.Core.3.6.0.nupkg lib/net472/OfficeIMO.Core.dll -d ../packages/OfficeIMO.Core.3.6.0
+find ../packages -type f
 ```
-
+```
+../packages/NUnit.2.6.4/lib/nunit.framework.dll
+../packages/NUnit.2.6.4/lib/nunit.framework.xml
+../packages/NUnit.2.6.4/license.txt
+../packages/NUnit.2.6.4/NUnit.2.6.4.nupkg
+../packages/OfficeIMO.3.6.0/lib/net472/OfficeIMO.dll
+../packages/OfficeIMO.Access.3.6.0/lib/net472/OfficeIMO.Access.dll
+../packages/OfficeIMO.Core.3.6.0/lib/net472/OfficeIMO.Core.dll
+../packages/repositories.config
+```
 Run in console, or in debugger
 
 ```cmd
@@ -75,6 +85,12 @@ Forms/0/BlobDelta: 0 bytes
 Forms/0/PropData: 13 bytes
 No Queries
 ```
+### Bookkeeping
+
+```
+find program -type f -iname '*cs' |xargs -IX sh -c 'iconv -c -f UTF-8 -t ASCII $0 > /tmp/$(basename $0) ; mv /tmp/$(basename $0) $0;' X
+```
+
 ### See Also
 
 * https://github.com/VerifyTests/Verify.OfficeIMO

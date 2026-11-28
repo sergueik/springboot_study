@@ -15,7 +15,7 @@ services:
       dockerfile: Dockerfile
     container_name: jsongrafanadatasources
     ports:
-      - 8181:80
+      - 8181:8080
     volumes: []
       # NOTE: should be an array
       #   - $PWD/data:/home/data

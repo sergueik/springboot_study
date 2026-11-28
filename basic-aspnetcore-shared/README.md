@@ -56,7 +56,8 @@ dotnet app.dll
 this will print to console (runs in foreground)
 
 ```text
-info: Microsoft.Hosting.Lifetime[14]
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://localhost:8080'.info: Microsoft.Hosting.Lifetime[14]
       Now listening on: http://[::]:8080
 info: Microsoft.Hosting.Lifetime[0]
       Application started. Press Ctrl+C to shut down.

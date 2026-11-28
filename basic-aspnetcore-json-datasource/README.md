@@ -1,6 +1,7 @@
 ### Info 
 
 replica of [Opvolger/json.grafana.datasources](https://github.com/Opvolger/json.grafana.datasources) a [simple-json](https://github.com/grafana/simple-json-backend-datasource)(NOTE: deprecated in favor []()) datasource with alerting support- requires one to run own REST http 1.1 server
+
 ### Usage
 
 NOTE: now installation of the now legacy plugin on the Grafana node may be required:
@@ -907,7 +908,13 @@ Configure __SimpleJson__ data source in __Grafana__
 Enter `http://app:80/simpeljson` in __URL__. __Save &amp; test__ should report `Data source is working` 
 
 
+#### Troubleshooting
 
+NOTE: with `node-8.0` on __Docker Toolbox__:
+```text
+ > [build 4/7] RUN dotnet restore Program/Program.csproj:
+#0 0.300 Failed to create CoreCLR, HRESULT: 0x80070008
+```
 ### See Also
 
   * [simple-json-backend-datasource](https://github.com/grafana/simple-json-backend-datasource)
@@ -917,6 +924,6 @@ Enter `http://app:80/simpeljson` in __URL__. __Save &amp; test__ should report `
  * Grafana Infinity Datasource [grafana plugin](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) - visualize data from JSON, CSV, XML, GraphQL and HTML endpoints. 
 
 
+---
 ### Author
-
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)

@@ -1,4 +1,4 @@
-﻿using OfficeIMO;
+using OfficeIMO;
 using OfficeIMO.Core;
 using OfficeIMO.Access;
 using System;
