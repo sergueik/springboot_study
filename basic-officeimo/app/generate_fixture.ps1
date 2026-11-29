@@ -1,80 +1,141 @@
 $databasePath = Join-Path $env:TEMP 'generated-fixture.accdb'
 
-if (Test-Path $databasePath) {
-    Remove-Item $databasePath -Force
+function release {
+  param ([Parameter(Mandatory)]
+    [System.Management.Automation.PSReference]$ref,
+    [switch]$force
+  )
+
+  $object = $ref.Value
+  if ($null -eq $object) {
+    return
+  }
+  # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.iscomobject?view=netframework-4.8
+  if (-not [System.Runtime.Interopservices.Marshal]::IsComObject($object)){
+    return
+  }
+  # decrement the RCW reference count
+  # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.releasecomobject?view=netframework-4.8
+  if (-not ([bool]$PSBoundParameters['debug'].IsPresent)) {
+  [System.Runtime.Interopservices.Marshal]::ReleaseComObject($object) | out-null
+  } else {
+  # alternatively release all references to RCW setting reference count to zero
+  # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.finalreleasecomobject?view=netframework-4.8
+  [System.Runtime.Interopservices.Marshal]::FinalReleaseComObject($object) | out-null
+  }
+  $object = $null
+  Remove-Variable object
 }
 
-$access = New-Object -ComObject Access.Application
 
+if (Test-Path $databasePath) {
+  Remove-Item $databasePath -Force
+}
+$access = $null
+$module = $null
+$vbe = $null
+$doCmd = $null
+$control = $null
+$form  = $null
+$query  = $null
+$db  = $null
+
+# https://learn.microsoft.com/en-us/office/vba/api/access.application
+$access = new-object -ComObject Access.Application
+# https://learn.microsoft.com/en-us/office/vba/api/office.msoautomationsecurity
+$automationSecurity = 2
 try {
-    $access.Visible = $false
+  $access.Visible = $false
+  $automationSecurity = $access.AutomationSecurity
+  $access.UserControl = $false
+  $access.AutomationSecurity = 1 # low
+  # Create an Access 2007+ database (.accdb)
+  # 12 = acNewDatabaseFormatAccess2007
+  $access.NewCurrentDatabase($databasePath, 12)
 
-    # Create an Access 2007+ database (.accdb)
-    # 12 = acNewDatabaseFormatAccess2007
-    $access.NewCurrentDatabase($databasePath, 12)
+  $dbopen = $true
+  # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-object-dao
+  # Create a table using DAO - returned DAO Database object variable
+  # https://learn.microsoft.com/en-us/office/vba/api/access.application.currentdb
+  $db = $access.CurrentDb()
+  # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-execute-method-dao
+  # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/recordsetoptionenum-enumeration-dao
+  $db.Execute( 'CREATE TABLE FixtureTable ( ID COUNTER CONSTRAINT PK_FixtureTable PRIMARY KEY, FixtureName TEXT(80), FixtureValue LONG )', 128 ) # fail on error
 
-    # Create a table using DAO
-    $db = $access.CurrentDb()
+  $db.Execute( "INSERT INTO FixtureTable (FixtureName, FixtureValue) VALUES ('Example', 42)",  128 )
 
-    $db.Execute(
-        'CREATE TABLE FixtureTable (
-            ID COUNTER CONSTRAINT PK_FixtureTable PRIMARY KEY,
-            FixtureName TEXT(80),
-            FixtureValue LONG
-        )',
-        128
-    )
+  # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/querydef-object-dao
+  # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-createquerydef-method-dao
+  $query = $db.CreateQueryDef( 'qdfNew', 'SELECT Id, FixtureName, FixtureValue FROM FixtureTable;' )
 
-    $db.Execute(
-        "INSERT INTO FixtureTable (FixtureName, FixtureValue)
-         VALUES ('Example', 42)",
-        128
-    )
+  # Create a form
+  # https://learn.microsoft.com/en-us/office/vba/api/access.application.createform
+  $form = $access.CreateForm()
+  # https://learn.microsoft.com/en-us/office/vba/api/access.form
+  $formName = $form.Name
+  $form.RecordSource = 'FixtureTable'
+  try {
+    $form.Capture = 'Example'
+  }  catch [System.MissingMemberException] {
+    # Could not get dispatch ID for Capture (error: 0x800A09A1))
+  }
+  # 109 = acTextBox, 0 = acDetail
+  # https://learn.microsoft.com/en-us/office/vba/api/access.application.createcontrol
+  # expression.CreateControl (FormName, ControlType, Section, Parent, ColumnName, Left, Top, Width, Height)
+  $control = $access.CreateControl( $formName, 109, 0, $null, '', 1000, 1000, 3000, 300 )
 
-    # Create a form
-    $form = $access.CreateForm()
-    $formName = $form.Name
+  $control.Name = 'txtFixture'
+  $control.ControlSource = 'FixtureName'
 
-    # 109 = acTextBox, 0 = acDetail
-    $control = $access.CreateControl(
-        $formName, 109, 0, $null, '', 1000, 1000, 3000, 300
-    )
+  # https://learn.microsoft.com/en-us/office/vba/api/access.docmd
+  $doCmd = $access.DoCmd
+  # https://learn.microsoft.com/en-us/office/vba/api/access.acobjecttype
+  $access.DoCmd.Save(2, $formName) # acForm
+  # https://learn.microsoft.com/en-us/office/vba/api/access.acclosesave
+  $access.DoCmd.Close(2, $formName, 1) # save
 
-    $control.Name = 'txtFixture'
-    $control.ControlSource = 'FixtureName'
+  # Create a standard VBA module
+  # 1 = vbext_ct_StdModule
+  $vbe = $access.VBE
+  $project = $access.VBE.ActiveVBProject
+  $module = $project.VBComponents.Add(1)
 
-    $access.DoCmd.Save(2, $formName)
-    $access.DoCmd.Close(2, $formName, 1)
+  $module.Name = 'FixtureModule'
 
-    # Create a standard VBA module
-    # 1 = vbext_ct_StdModule
-    $project = $access.VBE.ActiveVBProject
-    $module = $project.VBComponents.Add(1)
-
-    $module.Name = 'FixtureModule'
-
-    $vbaSource = @'
+  $vbaSource = @'
 Option Compare Database
 Option Explicit
 
 Public Function FixtureValue() As Long
-    FixtureValue = 42
+  FixtureValue = 42
 End Function
 
 Public Function FixtureDescription() As String
-    FixtureDescription = "Generated by PowerShell COM automation"
+  FixtureDescription = "Generated by PowerShell COM automation"
 End Function
 '@
 
-    $module.CodeModule.AddFromString($vbaSource)
+  $module.CodeModule.AddFromString($vbaSource)
+  $doCmd.Save(5, $module.Name )
+  $doCmd.Close(5, $module.Name, 1)
+  $access.CloseCurrentDatabase()
 
-    $access.CloseCurrentDatabase()
-
-    Write-Host "Created: $databasePath"
+  Write-Host "Created: $databasePath"
 }
 finally {
-    $access.Quit()
-    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject( $access )
+  # Restore original security setting and clean up
+  $access.AutomationSecurity = $automationSecurity
+  $access.Quit()
+  # order matters
+  release -ref ([ref] $module)
+  release -ref ([ref] $project)
+  release -ref ([ref] $vbe)
+  release -ref ([ref] $doCmd)
+  release -ref ([ref] $control)
+  release -ref ([ref] $form )
+  release -ref ([ref] $query )
+  release -ref ([ref] $db )
+  release -ref ([ref] $access)
+  [GC]::Collect( )
+  [GC]::WaitForPendingFinalizers(  )
 }
-
-

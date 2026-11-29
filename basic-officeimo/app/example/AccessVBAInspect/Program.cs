@@ -5,6 +5,8 @@ using OfficeIMO.Core;
 using System.CommandLine;
 using System.CommandLine.Parsing;
 using System.Linq;
+using System.Collections.Generic;
+using System.Reflection;
 
 namespace AccessVBAInspect {
   public enum ExtractionTarget {
@@ -16,7 +18,9 @@ namespace AccessVBAInspect {
 
 	public class Program {
 
+		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
 		public static int InspectFiles(FileInfo[] files, ExtractionTarget[] targets) {
+			Console.Error.WriteLine(String.Format(@"{0} Exctacting: {1}", name, String.Join(",", targets.Select(element => element.ToString()).ToList().ToArray())));
 			var exitCode = 0;
 			foreach(FileInfo file in files) {
 				try {
@@ -84,12 +88,15 @@ namespace AccessVBAInspect {
 				Arity = ArgumentArity.OneOrMore,
 				Description = "files to examine"
 			};
+      // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.option-1?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
+			IEnumerable<string>targets = Enum.GetValues(typeof(ExtractionTarget)).Cast<ExtractionTarget>().Select(element => element.ToString());
+
 			Option <ExtractionTarget[]>extractOption = new ("--extract") {
 				Arity = ArgumentArity.ZeroOrMore,
-				Description = "Content to extract. Specify additional content by repetition"
+				Description = "Content to extract. Specify additional content by repetition. Accepted values: " + String.Join(",", targets.ToArray())
 			};
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.rootcommand?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
-			RootCommand rootCommand = new ("Examine Access file. Extract VBA modules, saved queries SQL, References, Forms");
+			RootCommand rootCommand = new ("Examine Access file. Extract Modules, Queries, References, Forms");
 			rootCommand.Arguments.Add(filesArgiment);
 			rootCommand.Options.Add(extractOption);
 			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
