@@ -56,7 +56,13 @@ find ../packages -type f
 Run in console, or in debugger
 
 ```cmd
-
+AccessVBAInspect.exe -help
+```
+```text
+Usage: AccessVBAInspect -extract=[Modules,Forms,Queries,References] -inputfile=<filename> -outputfile=<filename>
+```
+```cmd
+AccessVBAInspect.exe -inputfilename=application.accdb -extract=Modules,Forms,Queries
 ```
 ```text
 Opened 1079 bytes: 18 streams
@@ -87,10 +93,17 @@ No Queries
 ```
 ### Bookkeeping
 
-```
+```sh
 find program -type f -iname '*cs' |xargs -IX sh -c 'iconv -c -f UTF-8 -t ASCII $0 > /tmp/$(basename $0) ; mv /tmp/$(basename $0) $0;' X
 ```
-
+```
+find program -type f -iname '*.cs' -exec sh -c '
+  for f do
+    iconv -c -f UTF-8 -t ASCII "$f" > "$f.tmp" &&
+    mv "$f.tmp" "$f"
+  done
+' sh {} +
+```
 ### See Also
 
 * https://github.com/VerifyTests/Verify.OfficeIMO

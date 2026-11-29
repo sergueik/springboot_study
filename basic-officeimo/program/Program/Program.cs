@@ -4,8 +4,13 @@ using OfficeIMO.Access;
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Diagnostics;
 using Utils;
+
+/**
+ * Copyright 2026 Serguei Kouzmine
+ */
 
 namespace Program {
 	public enum ExtractionTarget  {
@@ -42,15 +47,27 @@ namespace Program {
 			
 			if (parseArgs.GetMacro("debug") != String.Empty)
 				debug = true;
+			if (parseArgs.GetMacro("help") != String.Empty) {
+				var values =	new List<ExtractionTarget> { };
+				values.AddRange((IEnumerable<ExtractionTarget>) Enum.GetValues(typeof(ExtractionTarget)));
+				Console.Error.WriteLine(String.Format(
+					@"Usage: {0} -extract=[{1}] -inputfile=<filename> -outputfile=<filename>", 
+					Assembly.GetExecutingAssembly().GetName().Name, 
+					String.Join(",",  values.Select(element => element.ToString()).ToList().ToArray())));
+				Environment.Exit(0);
+			}
 			if (debug)
 				targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
-			else if (parseArgs.GetMacro("extract") != String.Empty)
-				targets = ParseExtractionTargets(parseArgs.GetMacro("extract"));
-			else {
+			else if (parseArgs.GetMacro("extract") == String.Empty) {
 				Logger.Log("Missing argument: extract");
 				Environment.Exit(1);
 			}
 			
+
+			if (parseArgs.GetMacro("inputfile") != String.Empty){
+				inputfile = parseArgs.GetMacro("inputfile");
+			}
+
 			AccessDocument source = AccessDocument.Load("application.accdb", new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
 			// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Access/Model/AccessOpaqueValue.cs
 			Logger.Log(String.Format("Opened {0} bytes: {1} streams", source.NativeProperties.Length, source.ApplicationStreams.Count));
@@ -89,11 +106,6 @@ namespace Program {
 			}
 		}
 
-		public static ExtractionTarget[] ParseExtractionTargets(string value) {
-			string name = "name";
-			var args = new ParseArgs(name + "=" + value);
-			return ParseExtractionTargets( args,  name);
-		}
 		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name) {
 			string value = args.GetMacro(name);
 
