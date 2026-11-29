@@ -32,15 +32,6 @@ namespace Program {
 				debug = true;
 				System.Diagnostics.Debug.AutoFlush = true;
 			}
-			/*
-			string line = "check";
-			if (Debugger.IsAttached){
-				// outside of Debug configuration the Debug.WriteLine() calls are normally removed by compilation
-				System.Diagnostics.Debug.WriteLine(line);
-			} else {
-				Console.Error.WriteLine(line);
-			}
-			*/
 			var parseArgs = new ParseArgs(System.Environment.CommandLine);
 	
 			targets = ParseExtractionTargets(parseArgs, "extract");
@@ -68,13 +59,13 @@ namespace Program {
 				inputfile = parseArgs.GetMacro("inputfile");
 			}
 
-			AccessDocument source = AccessDocument.Load("application.accdb", new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
+			AccessDocument source = AccessDocument.Load(inputfile, new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
 			// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Access/Model/AccessOpaqueValue.cs
 			Logger.Log(String.Format("Opened {0} bytes: {1} streams", source.NativeProperties.Length, source.ApplicationStreams.Count));
 			// Console.Error.WriteLine(String.Format("Opened {0} {1}", source.NativeProperties.NativeType, source.ApplicationStreams.Count));
 			if (targets.Contains(ExtractionTarget.Modules)) {
 				if (source.VbaProject != null && source.VbaProject.Modules.Count > 0) {
-					Logger.Log("Modules:");
+					Logger.Log(String.Format("{0} Modules:", source.VbaProject.Modules.Count));
 					foreach (AccessVbaModuleInfo module in source.VbaProject.Modules)
 						Logger.Log(module.Source ?? module.SourceLimitation);
 					foreach (AccessVbaReferenceInfo reference in source.VbaProject.References)
@@ -85,7 +76,7 @@ namespace Program {
 			}
 			if (targets.Contains(ExtractionTarget.Forms)) {
 				if (source.Forms.Count != 0) {
-					Logger.Log("Forms:");
+					Logger.Log(String.Format("{0} Forms:", source.Forms.Count));
 					foreach (AccessApplicationObject form in source.Forms) {
 						Logger.Log(String.Format("{0}: {1}", form.Name, (form.Definition != null) ? form.Definition.RecordSource : ""));
 						foreach (AccessStorageStream stream in form.Streams)
@@ -97,7 +88,7 @@ namespace Program {
 			}
 			if (targets.Contains(ExtractionTarget.Queries)) {
 				if (source.Queries.Count != 0) {
-					Logger.Log("Queries:");
+					Logger.Log(String.Format("{0} Queries:", source.Queries.Count));
 					foreach (AccessQueryDefinition queryDefinition in source.Queries)
 						Logger.Log(String.Format("Query: {0}\n{1}", queryDefinition.Name, (queryDefinition.HasSql ? queryDefinition.Sql : "SQL unavailable")));
 				} else {
