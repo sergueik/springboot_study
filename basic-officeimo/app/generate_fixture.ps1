@@ -14,14 +14,14 @@ function release {
   if (-not [System.Runtime.Interopservices.Marshal]::IsComObject($object)){
     return
   }
-  # decrement the RCW reference count
-  # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.releasecomobject?view=netframework-4.8
-  if (-not ([bool]$PSBoundParameters['debug'].IsPresent)) {
-  [System.Runtime.Interopservices.Marshal]::ReleaseComObject($object) | out-null
+  if (-not ([bool]$PSBoundParameters['force'].IsPresent)) {
+    # decrement the RCW reference count
+    # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.releasecomobject?view=netframework-4.8
+    [System.Runtime.Interopservices.Marshal]::ReleaseComObject($object) | out-null
   } else {
-  # alternatively release all references to RCW setting reference count to zero
-  # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.finalreleasecomobject?view=netframework-4.8
-  [System.Runtime.Interopservices.Marshal]::FinalReleaseComObject($object) | out-null
+    # release all references to RCW setting reference count to zero
+    # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.finalreleasecomobject?view=netframework-4.8
+    [System.Runtime.Interopservices.Marshal]::FinalReleaseComObject($object) | out-null
   }
   $object = $null
   Remove-Variable object
@@ -37,6 +37,7 @@ $vbe = $null
 $doCmd = $null
 $control = $null
 $form  = $null
+$project = $null
 $query  = $null
 $db  = $null
 
@@ -90,9 +91,9 @@ try {
   # https://learn.microsoft.com/en-us/office/vba/api/access.docmd
   $doCmd = $access.DoCmd
   # https://learn.microsoft.com/en-us/office/vba/api/access.acobjecttype
-  $access.DoCmd.Save(2, $formName) # acForm
+  $doCmd.Save(2, $formName) # acForm
   # https://learn.microsoft.com/en-us/office/vba/api/access.acclosesave
-  $access.DoCmd.Close(2, $formName, 1) # save
+  $doCmd.Close(2, $formName, 1) # save
 
   # Create a standard VBA module
   # 1 = vbext_ct_StdModule
@@ -135,7 +136,7 @@ finally {
   release -ref ([ref] $form )
   release -ref ([ref] $query )
   release -ref ([ref] $db )
-  release -ref ([ref] $access)
+  release -ref ([ref] $access) -force
   [GC]::Collect( )
   [GC]::WaitForPendingFinalizers(  )
 }
