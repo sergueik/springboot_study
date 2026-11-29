@@ -1,0 +1,17 @@
+{
+  "name": "orbit-realtime-voice-bridge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Voice test client for ORBIT real-time speech-to-speech adapters (OpenAI Realtime, Gemini Live, ...)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.11",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.2"
+  }
+}

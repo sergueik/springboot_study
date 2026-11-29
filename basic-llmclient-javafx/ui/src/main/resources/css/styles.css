@@ -1,0 +1,547 @@
+/* ============================================================
+   LLM Chat – Application Stylesheet
+   ============================================================ */
+
+/* --- Color tokens (referenced via looked-up colors) --- */
+.root {
+    -fx-accent-blue:   #4A90D9;
+    -fx-accent-green:  #2E7D32;
+    -fx-accent-orange: #E67E22;
+    -fx-accent-red:    #D32F2F;
+
+    -fx-bg-primary:    #F5F6FA;
+    -fx-bg-secondary:  #FFFFFF;
+    -fx-bg-input:      #FFFFFF;
+
+    -fx-text-primary:  #212121;
+    -fx-text-secondary:#757575;
+
+    -fx-border-light:  #E0E0E0;
+    -fx-border-focus:  #4A90D9;
+
+    -fx-radius-sm: 6;
+    -fx-radius-md: 10;
+    -fx-radius-lg: 14;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -fx-bg-primary;
+}
+
+/* ============================================================
+   Root container
+   ============================================================ */
+.root-container {
+    -fx-background-color: -fx-bg-primary;
+}
+
+/* ============================================================
+   Chat ListView
+   ============================================================ */
+.chat-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 4 0 4 0;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.chat-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 3 8 3 8;
+}
+
+.chat-list .list-cell:filled:selected,
+.chat-list .list-cell:filled:selected:focused {
+    -fx-background-color: transparent;
+}
+
+.chat-list .list-cell:filled:hover {
+    -fx-background-color: transparent;
+}
+
+/* hide the empty-cell "zebra" look */
+.chat-list .list-cell:empty {
+    -fx-background-color: transparent;
+}
+
+/* ============================================================
+   Message bubbles (shared)
+   ============================================================ */
+.message-bubble {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16 12 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 1);
+}
+
+/* --- User message --- */
+.user-message {
+    -fx-background-color: #E3F2FD;
+    -fx-border-color: #BBDEFB;
+    -fx-text-alignment: right;
+    -fx-alignment: center-right;
+}
+
+/* --- AI message --- */
+.ai-message {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #775e5e;
+    -text-alignment: left;
+}
+
+/* --- Tool message --- */
+.tool-message {
+    -fx-background-color: #FFF8E1;
+    -fx-border-color: #FFE0B2;
+}
+
+/* --- Partial / streaming message --- */
+.partial-message {
+    -fx-background-color: #F5F5F5;
+    -fx-border-color: #EEEEEE;
+}
+
+/* --- Error message --- */
+.error-message {
+    -fx-background-color: #FFEBEE;
+    -fx-border-color: #FFCDD2;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16 12 16;
+}
+
+/* ============================================================
+   Message type labels  ("You", "LLM", etc.)
+   ============================================================ */
+.message-type-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-accent-blue;
+}
+
+.ai-label {
+    -fx-text-fill: -fx-accent-green;
+}
+
+.tool-label {
+    -fx-text-fill: -fx-accent-orange;
+}
+
+.partial-label {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-style: italic;
+}
+
+.error-label {
+    -fx-text-fill: -fx-accent-red;
+    -fx-font-weight: bold;
+}
+
+/* ============================================================
+   Selectable text  (read-only TextArea styled as a label)
+   ============================================================ */
+.selectable-text {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-cursor: text;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.selectable-text .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.selectable-text .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.selectable-text .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.selectable-text .scroll-bar:vertical,
+.selectable-text .scroll-bar:horizontal {
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-max-width: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
+}
+
+.selectable-text:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+/* ============================================================
+   Message content
+   ============================================================ */
+.message-content {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-right;
+}
+
+.partial-content {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-style: italic;
+    -fx-font-size: 14px;
+}
+
+.error-content {
+    -fx-text-fill: -fx-accent-red;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+/* ============================================================
+   Copy button (subtle, more visible on hover)
+   ============================================================ */
+.btn-copy {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-padding: 2 8 2 8;
+    -fx-cursor: hand;
+    -fx-opacity: 0.5;
+}
+
+.btn-copy:hover {
+    -fx-opacity: 1.0;
+    -fx-background-color: #F0F0F0;
+    -fx-border-color: #BDBDBD;
+}
+
+.btn-copy:pressed {
+    -fx-background-color: #E0E0E0;
+}
+
+/* ============================================================
+   Primary button  (Send)
+   ============================================================ */
+.btn-primary {
+    -fx-background-color: -fx-accent-blue;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 6 18 6 18;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3B7DD8;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #2E6BC4;
+}
+
+.btn-primary:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* ============================================================
+   Danger button  (Stop)
+   ============================================================ */
+.btn-danger {
+    -fx-background-color: -fx-accent-red;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 6 18 6 18;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #C62828;
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #B71C1C;
+}
+
+/* ============================================================
+   Secondary button  (Clear Chat, Add File, Clear All)
+   ============================================================ */
+.btn-secondary {
+    -fx-background-color: -fx-bg-secondary;
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 12px;
+    -fx-padding: 4 12 4 12;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F5F5F5;
+    -fx-border-color: #BDBDBD;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: #EEEEEE;
+}
+
+/* ============================================================
+   Tool toggle buttons  (pill-shaped)
+   ============================================================ */
+.tool-toggle {
+    -fx-background-color: -fx-bg-secondary;
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-font-size: 12px;
+    -fx-padding: 4 14 4 14;
+    -fx-cursor: hand;
+}
+
+.tool-toggle:hover {
+    -fx-background-color: #F0F0F0;
+    -fx-border-color: #BDBDBD;
+}
+
+.tool-toggle:selected {
+    -fx-background-color: -fx-accent-blue;
+    -fx-text-fill: white;
+    -fx-border-color: -fx-accent-blue;
+}
+
+.tool-toggle:selected:hover {
+    -fx-background-color: #3B7DD8;
+    -fx-border-color: #3B7DD8;
+}
+
+/* ============================================================
+   Input TextArea
+   ============================================================ */
+.input-area {
+    -fx-background-color: -fx-bg-input;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+    -fx-padding: 6;
+}
+
+.input-area:focused {
+    -fx-border-color: -fx-border-focus;
+    -fx-effect: dropshadow(gaussian, rgba(74,144,217,0.25), 6, 0, 0, 0);
+}
+
+.input-area .content {
+    -fx-background-color: -fx-bg-input;
+    -fx-background-radius: 8;
+}
+
+/* ============================================================
+   Status label
+   ============================================================ */
+.status-label {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-size: 11px;
+}
+
+/* ============================================================
+   Bottom toolbar
+   ============================================================ */
+.bottom-toolbar {
+    -fx-background-color: #F0F1F5;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 8;
+}
+
+/* ============================================================
+   File count label
+   ============================================================ */
+.file-count-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.file-count-label.has-files {
+    -fx-text-fill: -fx-accent-blue;
+}
+
+/* ============================================================
+   Attached file status labels
+   ============================================================ */
+.file-status-valid {
+    -fx-text-fill: -fx-accent-green;
+    -fx-font-weight: bold;
+}
+
+.file-status-loading {
+    -fx-text-fill: -fx-accent-blue;
+    -fx-font-weight: bold;
+}
+
+.file-status-error {
+    -fx-text-fill: -fx-accent-red;
+    -fx-font-weight: bold;
+}
+
+/* ============================================================
+   Attached file row
+   ============================================================ */
+.attached-file-row {
+    -fx-padding: 4 8 4 8;
+    -fx-background-color: -fx-bg-secondary;
+    -fx-background-radius: 6;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 6;
+    -fx-spacing: 8;
+}
+
+/* Remove button (x) inside file row */
+.remove-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 0 4 0 4;
+}
+
+.remove-button:hover {
+    -fx-text-fill: -fx-accent-red;
+}
+
+/* ============================================================
+   Model selector bar
+   ============================================================ */
+.model-selector {
+    -fx-spacing: 8;
+}
+
+.model-selector .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+/* ============================================================
+   SplitPane divider – thin and subtle
+   ============================================================ */
+.split-pane > .split-pane-divider {
+    -fx-padding: 0 1 0 1;
+    -fx-background-color: -fx-border-light;
+}
+
+/* ============================================================
+   Accordion / TitledPane  (System message)
+   ============================================================ */
+.titled-pane > .title {
+    -fx-background-color: #F0F1F5;
+    -fx-background-radius: 6 6 0 0;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 6 6 0 0;
+    -fx-padding: 6 10 6 10;
+}
+
+.titled-pane > .title > .arrow-button .arrow {
+    -fx-background-color: -fx-text-secondary;
+}
+
+.titled-pane > .content {
+    -fx-background-color: -fx-bg-secondary;
+    -fx-border-color: -fx-border-light;
+    -fx-border-width: 0 1 1 1;
+}
+
+/* tool message TitledPane */
+.tool-message .titled-pane > .title {
+    -fx-background-color: #FFF3E0;
+    -fx-border-color: #FFE0B2;
+}
+
+.tool-message .titled-pane > .content {
+    -fx-background-color: #FFF8E1;
+    -fx-border-color: #FFE0B2;
+    -fx-border-width: 0 1 1 1;
+}
+
+/* ============================================================
+   ScrollBar  – thinner, modern
+   ============================================================ */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #C0C0C0;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #A0A0A0;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 8;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 8;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+/* ============================================================
+   ComboBox refinements
+   ============================================================ */
+.combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: -fx-border-light;
+}
+
+.combo-box:hover {
+    -fx-border-color: #BDBDBD;
+}
+
+.combo-box:focused {
+    -fx-border-color: -fx-border-focus;
+}
+
+/* ============================================================
+   Progress indicator
+   ============================================================ */
+.progress-indicator .indicator {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}

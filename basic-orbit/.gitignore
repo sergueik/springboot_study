@@ -1,0 +1,86 @@
+# Environment and config files
+.env
+.api_keys
+
+# Python related
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+.python-version
+.coverage
+htmlcov/
+.pytest_cache/
+dist/
+models/
+
+# Logs
+logs/
+*.log
+
+# Database files
+examples/chroma/chroma_db*
+examples/sqlite/sqlite_db*
+
+# Intent-eval harness — rebuildable vector store; the embedding cache and
+# corpora/baseline ARE committed since they're what make CI reproducible.
+server/tests/intent_eval/fixtures/chroma_*
+
+# Model files
+*.gguf
+*.bin
+*.pt
+*.onnx
+*.safetensors
+
+# Deployment related
+.netlify/
+.vercel/
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDE specific files
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+*.db
+.vscode/launch.json
+gguf
+*.pid
+*.pickle
+*.sqlite3
+uploads/
+.next/
+yarn.lock
+package-lock.json
+sqlite_db
+.rag_history
+.gradle
+results/
+*.db-shm
+*.db-wal
+*.duckdb
+*performance_results*
+server/tests/perf/load_test_config.json
+.firecrawl_cache
+.claude
+*.yaml.bak
+.antigravitycli
+.gitkeep
+.orbit-out
+
+# Language-eval benchmark: ad-hoc reports are ignored; recorded baselines ARE
+# committed since the regression gate reads them.
+server/tests/language_eval/reports/*.json
+!server/tests/language_eval/reports/phase*_baseline_*.json

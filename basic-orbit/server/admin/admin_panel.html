@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORBIT Admin Portal</title>
+    <script>
+      (function () {
+        var stored;
+        try { stored = localStorage.getItem("orbit.admin.theme"); } catch (err) { stored = null; }
+        document.documentElement.setAttribute("data-theme", stored === "light" ? "light" : "dark");
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/admin_panel.css?v={{ADMIN_PANEL_CSS_VERSION}}">
+    <link rel="stylesheet" href="/static/flatpickr.min.css">
+</head>
+<body>
+    <a class="skip-link" href="#tab-content">Skip to main content</a>
+    <div id="app"></div>
+    <noscript>
+        <main class="noscript-panel">
+            <h1>ORBIT Admin Portal</h1>
+            <p>This interface requires JavaScript enabled.</p>
+        </main>
+    </noscript>
+    <script src="/static/chart.min.js"></script>
+    <script src="/static/chartjs-plugin-datalabels.min.js"></script>
+    <script src="/static/ace.min.js"></script>
+    <script src="/static/flatpickr.min.js"></script>
+    <script type="importmap">{{ADMIN_PANEL_IMPORT_MAP}}</script>
+    <script type="module" src="/static/admin_panel.js?v={{ADMIN_PANEL_JS_VERSION}}"></script>
+</body>
+</html>

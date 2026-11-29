@@ -1,0 +1,125 @@
+adapters:
+  - name: "intent-duckdb-analytics"
+    enabled: true
+    type: "retriever"
+    datasource: "duckdb"
+    adapter: "intent"
+    implementation: "retrievers.implementations.intent.IntentDuckDBRetriever"
+    database: "examples/intent-templates/duckdb-intent-template/examples/analytics/analytics.duckdb"
+    inference_provider: "ollama_cloud"
+    model: "gpt-oss:120b"
+    embedding_provider: "ollama"
+    embedding_model: "nomic-embed-text:latest"
+    rewrite_provider: "ollama_cloud"
+    rewrite_model: "gpt-oss:20b"
+    allowed_models:
+      - name: "xai-grok-4.3"
+        provider: "xai"
+        model: "grok-4.3"
+      - name: "llama-3.1-8b-instruct"
+        provider: "openrouter"
+        model: "meta-llama/llama-3.1-8b-instruct"
+      - name: "ollama-gpt-oss:120b"
+        provider: "ollama_cloud"
+        model: "gpt-oss:20b"
+      - name: "claude-sonnet-4-5"
+        provider: "anthropic"
+        model: "claude-sonnet-5-5"
+      - name: "gemini-3.1-pro-preview"
+        provider: "gemini"
+        model: "gemini-3.1-pro-preview"
+      - name: "llama-cpp-gemma4"
+        provider: "llama_cpp"
+        model: "gemma4-e2b-direct-cpu"
+      - name: "ollama-gemma4-e2b"
+        provider: "ollama"
+        model: "gemma4-e2b-cpu"
+      - name: "nemotron-3-ultra"
+        provider: "openrouter"
+        model: "nvidia/nemotron-3-ultra-550b-a55b"
+    capabilities:
+      expose_as_skill: true
+      skill_name: "business-analytics"
+      skill_description: "Business analytics skill"
+      retrieval_behavior: "always"
+      available_skills:
+        - "Image"
+        - "PDF"
+        - "Word"
+        - "Excel"
+        - "PowerPoint"
+      formatting_style: "standard"
+      supports_charts: true       # Emit chart-formatting instructions when the turn looks chart-related
+      supports_file_ids: false
+      supports_session_tracking: false
+      supports_threading: true
+      supports_autocomplete: true  # Enable autocomplete from template nl_examples
+      supports_followup_rewrite: true  # Rewrite follow-ups ("what about Ottawa") against the prior intent turn
+      requires_api_key_validation: true
+      context_format: "toon"  # Options: markdown_table, toon, csv (default: pipe-separated)
+      context_max_tokens: 8000
+      numeric_precision:
+        decimal_places: 2
+    config:
+      # Path to the domain definition file
+      domain_config_path: "examples/intent-templates/duckdb-intent-template/examples/analytics/analytics_domain.yaml"
+      template_library_path:
+        - "examples/intent-templates/duckdb-intent-template/examples/analytics/analytics_templates.yaml"
+
+      # Name for the vector store collection for templates
+      template_collection_name: "duckdb_analytics_templates"
+      # Store configuration - references stores.yaml
+      store_name: "chroma"
+      confidence_threshold: 0.4
+
+      # Maximum templates to consider
+      max_templates: 5
+
+      # Return top N results
+      return_results: 100
+
+      # Graceful degradation: ask a disambiguation/slot-fill question
+      # instead of guessing or failing outright. Off by default; requires a
+      # stable X-Session-ID per conversation for the follow-up turn to resume
+      # against the pinned template. See docs/adapters/playbook-intent-clarification.md.
+      clarification_enabled: true
+      clarification_high_threshold: 0.65
+      clarification_ambiguity_gap: 0.05
+      clarification_max_rounds: 2
+      clarification_ttl_seconds: 300
+
+      # Template loading settings
+      reload_templates_on_start: false  # Whether to reload templates on startup
+      force_reload_templates: false  # Force reload even if templates exist in storage
+
+      # DuckDB-specific configuration
+      # Database path is configured in datasources.yaml (defaults to examples/duckdb/analytics.duckdb)
+      # Can override here if needed:
+      # database: "path/to/custom.duckdb"  # Optional: override datasource default
+      read_only: true  # Allow concurrent reads from multiple processes (no writes needed for intent queries)
+      access_mode: "READ_ONLY"  # Multiple processes can read simultaneously (see https://duckdb.org/docs/stable/connect/concurrency)
+      threads: null  # Use default thread count
+
+      # Query monitoring (automatically provided by unified base)
+      enable_query_monitoring: true
+      query_timeout: 5000  # 5 seconds
+
+  - name: "business-analytics-realtime-voice"
+    enabled: false
+    type: "openai_realtime"
+    datasource: "none"
+    adapter: "conversational"
+    implementation: "implementations.passthrough.conversational.ConversationalImplementation"
+    capabilities:
+      retrieval_behavior: "none"
+      supports_realtime_audio: true
+      supports_interruption: true
+    config:
+      realtime_model: "gpt-realtime"
+      realtime_voice: "marin"
+      enable_input_transcription: true
+      grounding_adapter: "intent-duckdb-analytics"
+      grounding_tool_name: "lookup_business_analytics"
+      grounding_tool_description: "Look up business analytics metrics, trends, and reports."
+      grounding_max_rows: 3
+      grounding_max_answer_chars: 600

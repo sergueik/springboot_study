@@ -1,0 +1,6283 @@
+/* ============================================================
+   ORBIT Admin Portal — Design Tokens & Global Styles
+   ============================================================ */
+
+:root {
+  /* Palette — dark is the default theme; :root[data-theme="light"] below
+     overrides these tokens for the light variant. */
+  --ink:           #e9e9ea;
+  --ink-secondary: #b8b8bd;
+  --ink-muted:     #8a8a90;
+  --surface:       #000000;
+  --surface-raised:#0a0a0b;
+  --surface-sunken:#000000;
+  --surface-subtle:#0d0d0e;
+  --surface-translucent: rgba(0, 0, 0, 0.88);
+  --border:        #202023;
+  --border-light:  #19191b;
+
+  /* Quiet surfaces keep the emphasis on content and active controls. */
+  --canvas:        #000000;
+  --panel:         #000000;
+  --panel-hover:   #0d0d0e;
+  --panel-active:  #0d0d0e;
+  --panel-border-active: #3c5c8c;
+  --panel-accent:  #5b9bdc;
+  --row-alt:       #09090a;
+  --th-bg:         #0a0a0b;
+
+  /* Side rail surface — kept separate from --panel so light theme can give
+     the rail a faint tint while the canvas itself stays pure white. */
+  --rail-bg:       #000000;
+  --rail-border:   #1a1a1c;
+
+  /* Row-selection checkboxes need more contrast than the ambient --border
+     against a near-black or near-white surface, or the "this row is
+     selectable" affordance disappears. */
+  --checkbox-border: #5a5a62;
+
+  /* Brand */
+  --brand-200:     #3a5f8c;
+  --brand-300:     #4d7db8;
+  --brand-400:     #5b9bdc;
+  --brand-500:     #4d94dd;
+  --brand-600:     #6fb0ea;
+  --brand-700:     #8dc0ee;
+  --brand-50:      #16233a;
+
+  /* Danger */
+  --danger-500:    #e5675a;
+  --danger-600:    #f28277;
+  --danger-50:     #2c1917;
+  --danger-text:   #f4a89f;
+
+  /* Success */
+  --success-50:    #12281f;
+  --success-500:   #34d399;
+  --success-text:  #7fe3b7;
+
+  /* Warning */
+  --warning-50:    #2b2413;
+  --warning-500:   #f2b84c;
+  --warning-text:  #f2c568;
+  --warning-border:#5c4a1f;
+
+  /* Status borders reused on inputs / rows */
+  --success-border: #2b7a55;
+  --danger-border:  #a3453a;
+
+  /* Audit log source badges — one pastel family per content source */
+  --audit-chat-bg:      #2c2013;
+  --audit-chat-bg-strong: #3a2a17;
+  --audit-chat-text:    #f3ac6d;
+  --audit-chat-border:  #7a5327;
+  --audit-decision-bg:     #132a28;
+  --audit-decision-text:   #5fd9cb;
+  --audit-decision-border: #275c54;
+  --audit-moderation-bg:     #2e1515;
+  --audit-moderation-text:   #f2918a;
+  --audit-moderation-border: #6b2a26;
+  --audit-embedding-bg:    #201a30;
+  --audit-embedding-text:  #c4a9f7;
+  --audit-embedding-border:#4d3d75;
+  --audit-image-bg:        #12262c;
+  --audit-image-text:      #6fd6ec;
+  --audit-image-border:    #2c5560;
+  --audit-video-bg:        #2c1725;
+  --audit-video-text:      #f18cbb;
+  --audit-video-border:    #6b3450;
+  --audit-audio-bg:        #142a1d;
+  --audit-audio-text:      #7fe3a3;
+  --audit-audio-border:    #2f6144;
+  --audit-document-bg:     #2b2712;
+  --audit-document-text:   #e8d271;
+  --audit-document-border: #5c5121;
+
+  /* Focus */
+  --focus-ring:    #5b9bdc;
+
+  /* Neutral buttons */
+  --neutral-100:   #182437;
+  --neutral-200:   #2a3750;
+  --neutral-text:  #cdd9ec;
+
+  /* Spacing scale (4px base) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+
+  /* Radii */
+  --radius-sm:  8px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-pill: 999px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.24);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.32);
+  --shadow-lg:  0 12px 40px rgba(0, 0, 0, 0.40);
+  --shadow-xl:  0 20px 50px rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", "Consolas", monospace;
+  --text-xs:  0.75rem;
+  --text-sm:  0.8125rem;
+  --text-base: 0.875rem;
+  --text-md:  0.9375rem;
+  --text-lg:  1.125rem;
+  --text-xl:  1.375rem;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 180ms ease;
+
+  /* Side rail */
+  --rail-w:           244px;
+  --rail-w-collapsed: 68px;
+  --rail-ink:         rgba(233, 233, 234, 0.78);
+  --rail-ink-dim:     rgba(233, 233, 234, 0.56);
+  --rail-icon:        rgba(233, 233, 234, 0.92);
+  --rail-label:       rgba(233, 233, 234, 0.90);
+  --rail-line:        rgba(255, 255, 255, 0.08);
+  --rail-active-bg:   rgba(91, 155, 220, 0.20);
+  --rail-active-glow: rgba(141, 192, 238, 0.14);
+  --rail-hover-bg:    rgba(255, 255, 255, 0.05);
+  --workbar-h:        80px;
+
+  /* Shared table column roles. Fluid columns divide the remaining width. */
+  --table-col-selection: 42px;
+  --table-col-id:        9rem;
+  --table-col-version:   8rem;
+  --table-col-status:    9rem;
+  --table-col-number:    10rem;
+  --table-col-date:      14rem;
+  --table-col-label:     14rem;
+  --table-col-actions:   9rem;
+  --table-col-fluid:     14rem;
+}
+
+/* ============================================================
+   Light theme — overrides the dark defaults above.
+   ============================================================ */
+
+:root[data-theme="light"] {
+  --ink:           #0f1d33;
+  --ink-secondary: #3d4f6f;
+  --ink-muted:     #637189;
+  --surface:       #ffffff;
+  --surface-raised:#ffffff;
+  --surface-sunken:#f5f6f8;
+  --surface-subtle:#f7f8fa;
+  --surface-translucent: rgba(255, 255, 255, 0.88);
+  --border:        #e4e7ec;
+  --border-light:  #eef0f3;
+
+  --canvas:        #ffffff;
+  --panel:         #ffffff;
+  --panel-hover:   #f7f8fa;
+  --panel-active:  #ffffff;
+  --panel-border-active: #b9cce5;
+  --panel-accent:  #3b82c4;
+  --row-alt:       #fafbfc;
+  --th-bg:         #f7f8fa;
+
+  --rail-bg:       #ffffff;
+  --rail-border:   #e4e7ec;
+  --checkbox-border: #8b93a1;
+  --rail-ink:         rgba(15, 29, 51, 0.68);
+  --rail-ink-dim:     rgba(15, 29, 51, 0.48);
+  --rail-icon:        rgba(15, 29, 51, 0.82);
+  --rail-label:       rgba(15, 29, 51, 0.90);
+  --rail-line:        rgba(15, 29, 51, 0.08);
+  --rail-active-bg:   rgba(59, 130, 196, 0.12);
+  --rail-active-glow: rgba(59, 130, 196, 0.10);
+  --rail-hover-bg:    rgba(15, 29, 51, 0.045);
+
+  --brand-200:     #b7d5f2;
+  --brand-300:     #8dbdec;
+  --brand-400:     #4d94dd;
+  --brand-500:     #2b6cb0;
+  --brand-600:     #1f5a96;
+  --brand-700:     #16497c;
+  --brand-50:      #eaf2fb;
+
+  --danger-500:    #c4382a;
+  --danger-600:    #a32d21;
+  --danger-50:     #fef2f1;
+  --danger-text:   #7a1f18;
+
+  --success-50:    #ecfdf5;
+  --success-500:   #10b981;
+  --success-text:  #065f46;
+
+  --warning-50:    #fffbeb;
+  --warning-500:   #f59e0b;
+  --warning-text:  #92400e;
+  --warning-border:#fde68a;
+
+  --success-border: #a7f3d0;
+  --danger-border:  #fecaca;
+
+  --audit-chat-bg:      #fff7ed;
+  --audit-chat-bg-strong: #ffedd5;
+  --audit-chat-text:    #9a3412;
+  --audit-chat-border:  #fdba74;
+  --audit-decision-bg:     #ecfdf5;
+  --audit-decision-text:   #0f766e;
+  --audit-decision-border: #5eead4;
+  --audit-moderation-bg:     #fef2f2;
+  --audit-moderation-text:   #b91c1c;
+  --audit-moderation-border: #fca5a5;
+  --audit-embedding-bg:    #f5f3ff;
+  --audit-embedding-text:  #6d28d9;
+  --audit-embedding-border:#c4b5fd;
+  --audit-image-bg:        #ecfeff;
+  --audit-image-text:      #0e7490;
+  --audit-image-border:    #67e8f9;
+  --audit-video-bg:        #fdf2f8;
+  --audit-video-text:      #be185d;
+  --audit-video-border:    #f9a8d4;
+  --audit-audio-bg:        #f0fdf4;
+  --audit-audio-text:      #15803d;
+  --audit-audio-border:    #86efac;
+  --audit-document-bg:     #fefce8;
+  --audit-document-text:   #a16207;
+  --audit-document-border: #fde047;
+
+  --focus-ring:    #3b82f6;
+
+  --neutral-100:   #ffffff;
+  --neutral-200:   #dfe5ee;
+  --neutral-text:  #1e3a5f;
+
+  --shadow-sm:  0 1px 3px rgba(15, 29, 51, 0.06);
+  --shadow-md:  0 4px 16px rgba(15, 29, 51, 0.08);
+  --shadow-lg:  0 12px 40px rgba(15, 29, 51, 0.10);
+  --shadow-xl:  0 20px 50px rgba(15, 29, 51, 0.18);
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  line-height: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   App Shell
+   ============================================================ */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app-shell.rail-collapsed {
+  grid-template-columns: var(--rail-w-collapsed) minmax(0, 1fr);
+}
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--sp-4);
+  top: -40px;
+  background: var(--ink);
+  color: #fff;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  z-index: 1200;
+}
+
+.skip-link:focus {
+  top: var(--sp-4);
+}
+
+.app-main {
+  display: grid;
+  gap: var(--sp-6);
+  align-content: start;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-6) var(--sp-10);
+}
+
+.toast-region {
+  position: sticky;
+  top: var(--workbar-h);
+  z-index: 30;
+  display: grid;
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--sp-3) var(--sp-6) 0;
+}
+
+.toast-region:empty {
+  display: none;
+}
+
+/* ============================================================
+   Side Rail — grouped vertical navigation
+   ============================================================ */
+
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--rail-bg);
+  border-right: 1px solid var(--rail-border);
+  color: var(--rail-ink);
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--workbar-h);
+  padding: var(--sp-4) var(--sp-4);
+}
+
+.rail-logo {
+  display: block;
+  min-width: 0;
+  line-height: 0;
+}
+
+.brand-logo {
+  height: 1.75rem;
+  width: auto;
+  max-width: 100%;
+}
+
+/* Shown only when the rail is narrow, where the wordmark won't fit. */
+.brand-mark {
+  display: none;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.rail-version {
+  margin: 0;
+  flex: 0 0 auto;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--rail-label);
+  white-space: nowrap;
+}
+
+.rail-nav {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-2) var(--sp-3) var(--sp-5);
+}
+
+.rail-group + .rail-group {
+  margin-top: var(--sp-5);
+}
+
+.rail-group-label {
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border-left: 2px solid var(--brand-400);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rail-label);
+}
+
+.rail-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 38px;
+  padding: var(--sp-2) var(--sp-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--rail-ink);
+  text-decoration: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.rail-link-icon {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--rail-icon);
+}
+
+.rail-link-icon svg,
+.rail-collapse-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+
+.rail-link-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rail-link:hover:not(.active) {
+  background: var(--rail-hover-bg);
+  color: var(--rail-label);
+}
+
+.rail-link.active {
+  background: var(--rail-active-bg);
+  color: var(--rail-label);
+  font-weight: 600;
+}
+
+.rail-link.active .rail-link-icon {
+  color: var(--rail-label);
+}
+
+/* The lit node, centred on the trace. */
+.rail-link.active::before {
+  content: "";
+  position: absolute;
+  left: var(--sp-2);
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: var(--radius-pill);
+  background: var(--rail-active-bg);
+  box-shadow: 0 0 0 4px var(--rail-active-glow);
+}
+
+/* The default focus ring is a mid blue — too close to the rail to read. */
+.rail :focus-visible {
+  outline-color: var(--brand-300);
+}
+
+.rail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-top: 1px solid var(--rail-line);
+}
+
+.rail-footer .rail-version {
+  margin: 0 0 0 var(--sp-2);
+}
+
+.rail-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-3);
+  width: auto;
+  min-height: 36px;
+  padding: var(--sp-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--rail-ink-dim);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.rail-collapse-btn:hover:not(:disabled) {
+  background: var(--rail-hover-bg);
+  color: var(--rail-ink);
+  box-shadow: none;
+}
+
+.rail-collapse-btn:active:not(:disabled) {
+  background: var(--rail-hover-bg);
+  transform: none;
+  box-shadow: none;
+}
+
+.rail-collapse-icon {
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+  transition: transform var(--transition-base);
+}
+
+/* ============================================================
+   Side Rail — collapsed (icon-only) state
+   ============================================================ */
+
+.rail-collapsed .rail-brand {
+  padding: var(--sp-5) var(--sp-2) var(--sp-4);
+  justify-content: center;
+}
+
+.rail-collapsed .brand-logo {
+  display: none;
+}
+
+.rail-collapsed .brand-mark {
+  display: block;
+}
+
+.rail-collapsed .rail-version,
+.rail-collapsed .rail-link-label {
+  display: none;
+}
+
+.rail-collapsed .rail-nav,
+.rail-collapsed .rail-footer {
+  padding-left: var(--sp-2);
+  padding-right: var(--sp-2);
+}
+
+.rail-collapsed .rail-footer {
+  justify-content: center;
+}
+
+.rail-collapsed .rail-link,
+.rail-collapsed .rail-collapse-btn {
+  justify-content: center;
+  gap: 0;
+}
+
+.rail-collapsed .rail-link.active {
+  box-shadow: inset 0 0 0 1px var(--rail-active-glow);
+}
+
+/* Collapsed-rail flyout label. A single shared, `position: fixed` element
+   (appended to <body>, not inside .rail-link) positioned via JS on
+   hover/focus - .rail-nav has overflow-y: auto, which also clips the x-axis,
+   so a tooltip nested in a link there is cut off at the rail edge no matter
+   its z-index. Fixed positioning escapes that clipping container entirely. */
+.rail-flyout-tooltip {
+  position: fixed;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 60;
+  transition: opacity var(--transition-fast);
+}
+
+.rail-flyout-tooltip.visible {
+  opacity: 1;
+}
+
+.rail-collapsed .rail-link.active::before {
+  left: 50%;
+  margin-left: -10px;
+}
+
+.rail-collapsed .rail-collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* Group boundaries survive as hairlines when the labels go. */
+.rail-collapsed .rail-group-label {
+  height: 1px;
+  width: 20px;
+  margin: 0 auto var(--sp-2);
+  padding: 0;
+  border-left: 0;
+  overflow: hidden;
+  color: transparent;
+  background: var(--rail-line);
+}
+
+/* ============================================================
+   Workbar — current location and account
+   ============================================================ */
+
+.workbar {
+  position: sticky;
+  top: 0;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: var(--workbar-h);
+  padding: var(--sp-3) var(--sp-6);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--border-light);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .workbar {
+    background: var(--surface-translucent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+.workbar-heading {
+  min-width: 0;
+}
+
+.workbar-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* The selected tab's rail icon, repeated under the rail item that lit it.
+   Sized below the heading's cap height so it reads as a mark, not a glyph. */
+.workbar-title-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--panel-accent);
+}
+
+.workbar-title-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.workbar-context {
+  margin: 0 0 var(--sp-1);
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.page-description {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-6) 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.workbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.workbar-user {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 22ch;
+}
+
+.workbar-logout {
+  min-height: 36px;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
+
+.stack {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* Author display rules (e.g. .stack's display:grid) otherwise beat the UA
+   default [hidden]{display:none}, since author styles win regardless of
+   specificity — leaving a toggled-hidden element visible. */
+[hidden] {
+  display: none !important;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--sp-4);
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+/* ============================================================
+   Panels
+   ============================================================ */
+
+.panel {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: calc(var(--workbar-h) + var(--sp-4));
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-sm);
+  animation: rise-in 240ms ease-out;
+  transition: background var(--transition-base), border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Keep focus on the individual control; only explicitly active panels
+   receive the leading accent. */
+.panel:focus-within,
+.panel.is-active {
+  background: var(--panel-active);
+  border-color: var(--panel-border-active);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel.is-active {
+  box-shadow: var(--shadow-sm), inset 3px 0 0 var(--panel-accent);
+}
+
+/* Panels that respond to a click say so before you commit to one. */
+.panel.is-interactive {
+  cursor: pointer;
+}
+
+.panel.is-interactive:hover:not(:focus-within):not(.is-active) {
+  background: var(--panel-hover);
+  border-color: var(--panel-border-active);
+}
+
+.panel h2 {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.panel h3 {
+  margin: var(--sp-4) 0 var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-light);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+
+label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-base);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-width: 0;
+  width: 100%;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 2.75rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: var(--sp-2);
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: auto;
+  padding: var(--sp-1);
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+.secret-field {
+  position: relative;
+  width: 100%;
+  min-width: min(100%, 26rem);
+}
+
+.secret-field code {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 5rem 0.7rem 0.75rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.copy-btn {
+  position: absolute;
+  right: calc(var(--sp-2) + 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+.copy-btn:hover:not(:disabled),
+.copy-btn:active:not(:disabled) {
+  background: transparent;
+  color: var(--ink-secondary);
+  box-shadow: none;
+}
+
+.password-toggle:hover:not(:disabled),
+.password-toggle:active:not(:disabled) {
+  background: transparent;
+  color: var(--ink-secondary);
+  box-shadow: none;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover,
+select:hover,
+textarea:hover {
+  border-color: #b8c4d6;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--brand-50);
+  outline: none;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%236b7a96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-3) center;
+  padding-right: var(--sp-8);
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Adapter create-form combobox — styled replacement for a bare <input list>
+   (native <datalist> popups ignore the page theme entirely). */
+.adapter-combobox {
+  position: relative;
+}
+
+.adapter-combobox-panel {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--sp-1);
+  max-height: 15rem;
+  overflow-y: auto;
+  animation: adapter-combobox-in var(--transition-fast);
+}
+
+@keyframes adapter-combobox-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adapter-combobox-panel { animation: none; }
+}
+
+.adapter-combobox-option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.adapter-combobox-option:hover,
+.adapter-combobox-option.is-active {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.adapter-combobox-option strong {
+  color: var(--brand-600);
+  font-weight: 700;
+}
+
+.adapter-combobox-option.is-active strong {
+  color: var(--brand-700);
+}
+
+/* A configured value is only ever offered here once it's enabled (see
+   _enabled_inference_providers / _enabled_config_section_names) — the dot marks that. */
+.adapter-combobox-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success-500);
+}
+
+.markdown-preview-shell {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  min-height: 100%;
+}
+
+.markdown-preview-header {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.markdown-preview {
+  padding: var(--sp-3);
+  min-height: 212px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.markdown-preview-toggle {
+  min-height: 32px;
+  padding: 0.35rem 0.75rem;
+  font-size: var(--text-xs);
+}
+
+.markdown-preview-collapsed {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.markdown-preview-expanded {
+  max-height: none;
+  overflow: visible;
+}
+
+.markdown-preview.is-empty,
+.markdown-preview.is-loading {
+  color: var(--ink-muted);
+}
+
+.markdown-preview.is-error {
+  color: var(--danger-text);
+}
+
+.markdown-preview > :first-child {
+  margin-top: 0;
+}
+
+.markdown-preview > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.markdown-preview p,
+.markdown-preview ul,
+.markdown-preview ol,
+.markdown-preview blockquote,
+.markdown-preview pre,
+.markdown-preview table {
+  margin: 0 0 var(--sp-3);
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  padding-left: 1.25rem;
+}
+
+.markdown-preview li + li {
+  margin-top: 0.25rem;
+}
+
+.markdown-preview code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92em;
+  background: var(--surface-sunken);
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.3rem;
+}
+
+.markdown-preview pre {
+  overflow: auto;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3);
+}
+
+.markdown-preview pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-preview blockquote {
+  padding-left: var(--sp-3);
+  border-left: 3px solid var(--brand-200);
+  color: var(--ink-secondary);
+}
+
+.markdown-preview a {
+  color: var(--brand-600);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-preview th {
+  background: var(--th-bg);
+  font-weight: 700;
+}
+
+.markdown-preview hr {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: var(--sp-3) 0;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  align-items: end;
+}
+
+.inline-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.admin-create-form {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.admin-create-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.api-key-create-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(180px, 1fr) minmax(180px, 1fr);
+  align-items: end;
+}
+
+/* The allowlist is intentionally compact: it is an optional restriction,
+   not a full-width form field, and its companion action should not stretch
+   across the form's grid column. */
+.api-key-allowed-users-select {
+  width: 50%;
+}
+
+/* Native multi-selects otherwise fall back to a gray selected state on some
+   platforms. Keep selected allowlist entries aligned with the panel's blue
+   selection treatment. */
+.api-key-allowed-users-select option:checked {
+  background: linear-gradient(var(--brand-200), var(--brand-200));
+  color: var(--ink);
+}
+
+.api-key-clear-users-btn {
+  justify-self: start;
+}
+
+/* Keep edit actions where a user finishes the form, rather than between the
+   read-only preview and the fields being edited. */
+.api-key-edit-actions {
+  justify-content: flex-start;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-light);
+}
+
+.persona-create-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(96px, 0.4fr) minmax(180px, 1fr);
+  align-items: end;
+}
+
+/* Tool-skill forms are longer than most admin forms. A narrow heading rail and
+   grouped controls make the sequence easy to scan without stretching inputs
+   across the full-width panel. */
+.skill-form {
+  width: min(100%, 74rem);
+  gap: 0;
+}
+
+.skill-form label.stack {
+  gap: var(--sp-1);
+}
+
+.skill-tooltip-field,
+.tooltip-field {
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.skill-label-row,
+.field-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 1.35rem;
+}
+
+.skill-help,
+.help-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+button.skill-help-button,
+button.help-button {
+  width: 17px;
+  height: 17px;
+  min-height: 17px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+button.skill-help-button:hover:not(:disabled),
+button.skill-help-button:focus-visible,
+button.help-button:hover:not(:disabled),
+button.help-button:focus-visible {
+  border-color: var(--brand-400);
+  background: var(--brand-50);
+  box-shadow: none;
+  color: var(--brand-700);
+  transform: none;
+}
+
+.skill-help-tooltip,
+.help-tooltip {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  width: max-content;
+  max-width: min(17rem, calc(100vw - 2rem));
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  box-shadow: var(--shadow-md);
+  color: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-3px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  white-space: normal;
+}
+
+.skill-help:hover .skill-help-tooltip,
+.skill-help:focus-within .skill-help-tooltip,
+.help-tooltip-wrap:hover .help-tooltip,
+.help-tooltip-wrap:focus-within .help-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-priority-field .skill-help-tooltip,
+.skill-enabled-field .skill-help-tooltip,
+.field-label-row-end .help-tooltip {
+  right: 0;
+  left: auto;
+}
+
+.skill-form-section,
+.form-section {
+  display: grid;
+  grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+  gap: var(--sp-5);
+  padding: var(--sp-5) 0;
+}
+
+.skill-form-section:first-child,
+.form-section:first-child {
+  padding-top: 0;
+}
+
+.skill-form-section + .skill-form-section,
+.form-section + .form-section {
+  border-top: 1px solid var(--border-light);
+}
+
+.skill-form-section-heading h3,
+.form-section-heading h3 {
+  margin: 0 0 var(--sp-1);
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.skill-form-section-heading p,
+.form-section-heading p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.skill-basics-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 2fr) minmax(8rem, 0.7fr) minmax(10rem, 0.85fr);
+  align-items: end;
+  gap: var(--sp-4);
+}
+
+.skill-basics-grid-edit {
+  grid-template-columns: minmax(14rem, 2fr) minmax(7rem, 0.65fr) minmax(9rem, 0.8fr) max-content;
+}
+
+.skill-name-field {
+  min-width: 0;
+}
+
+.skill-description-field {
+  grid-column: 1 / -1;
+}
+
+.skill-version-field,
+.skill-priority-field {
+  min-width: 0;
+}
+
+.skill-enabled-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  align-self: end;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+.skill-enabled-title {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.skill-enabled-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+}
+
+.skill-body-input {
+  min-height: 20rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+@media (max-width: 980px) {
+  .skill-basics-grid,
+  .skill-basics-grid-edit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .skill-name-field,
+  .skill-description-field {
+    grid-column: 1 / -1;
+  }
+
+  .skill-enabled-field {
+    align-self: end;
+    justify-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .skill-form-section,
+  .form-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .skill-basics-grid,
+  .skill-basics-grid-edit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-name-field,
+  .skill-description-field {
+    grid-column: auto;
+  }
+}
+
+/* Finish editing where the author finishes the form. This keeps the Save and
+   Cancel actions immediately above the destructive controls, rather than
+   separating them from the last editable field. */
+.skill-edit-actions {
+  margin-top: var(--sp-2);
+}
+
+.user-create-grid {
+  grid-template-columns: minmax(220px, 320px) minmax(220px, 320px);
+  align-items: end;
+  justify-content: start;
+}
+
+.role-picker {
+  min-width: 0;
+}
+
+.role-picker-options {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.role-picker-options:focus-within {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--brand-50);
+}
+
+.role-picker-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-height: 52px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.role-picker-section {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.role-picker-section-scoped {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.role-picker-section-admin .role-picker-option {
+  border-color: #c5d5e8;
+  background: var(--surface);
+}
+
+.role-picker-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.role-picker-divider::before,
+.role-picker-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.role-picker-option:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.role-picker-option:has(input:checked) {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+}
+
+.role-picker-option input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  margin-top: 3px;
+  padding: 0;
+  border: 1px solid #9caec5;
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.role-picker-option input[type="checkbox"]:checked {
+  border-color: var(--brand-500);
+  background-color: var(--brand-500);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.1 4.7 8.5 9.8 3.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.role-picker-option input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.role-picker-option.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.role-picker-option.is-disabled:hover {
+  border-color: transparent;
+  background: transparent;
+}
+
+.role-picker-option.is-disabled input[type="checkbox"] {
+  cursor: not-allowed;
+}
+
+.role-picker-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.role-picker-option-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.role-picker-option-description {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.user-reset-form label {
+  max-width: 320px;
+}
+
+.admin-create-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.adapter-checkbox-field {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+/* `.admin-create-form-grid label` (0,1,1) otherwise beats `.adapter-checkbox-field`
+   alone (0,1,0) and forces these checkboxes into column layout, stacking the box
+   above its label instead of beside it. */
+.admin-create-form-grid label.adapter-checkbox-field {
+  flex-direction: row;
+  justify-self: start;
+}
+
+.adapter-checkbox-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.adapter-checkbox-question {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+/* Checkbox dropdown used for "available skills"/"MCP servers" style
+   multi-select questions — a themed variant of .styled-select (see its
+   rules above) that stays open across picks and tracks several values. */
+.multiselect-option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: normal;
+}
+
+.multiselect-option input[type="checkbox"] {
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.multiselect-option.is-disabled {
+  cursor: not-allowed;
+  color: var(--ink-muted);
+}
+
+/* Replaces the trigger's value label with an explanation while disabled
+   (e.g. "Enable opportunistic MCP tool calling above…"), so a dimmed,
+   unopenable picker doesn't read as broken. */
+.multiselect-trigger:disabled {
+  color: var(--ink-muted);
+}
+
+/* Every boolean question in the create form lands here instead of the two-column
+   grid — a checkbox is a fraction of a text field's width, so mixed into that grid
+   it leaves a half-empty cell beside it every time. Grouped and wrapped, on/off
+   switches read as one settings cluster instead of debris between fields. */
+.adapter-options-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-3) var(--sp-6);
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.adapter-options-group.is-empty {
+  display: none;
+}
+
+.adapter-options-group-label {
+  flex: 0 0 100%;
+  margin-bottom: calc(var(--sp-2) * -1);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.adapter-options-group .adapter-checkbox-field,
+.adapter-options-group .adapter-checkbox-question {
+  flex: 1 1 220px;
+}
+
+.admin-create-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  /* Separate adjacent actions and keep them on one baseline. Without the gap a
+     Cancel/confirm pair renders edge-to-edge, reading as a single control. */
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-1);
+  border-top: 1px solid var(--border-light);
+}
+
+.admin-create-form-actions button {
+  min-width: 140px;
+}
+
+.user-create-form-actions,
+.api-key-create-form-actions,
+.adapter-create-form-actions {
+  justify-content: flex-start;
+}
+
+.inline-form input,
+.inline-form select {
+  min-width: 140px;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+button {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  white-space: nowrap;
+  background: var(--brand-500);
+  color: #fff;
+}
+
+button:hover:not(:disabled) {
+  background: var(--brand-600);
+  box-shadow: var(--shadow-sm);
+}
+
+button:active:not(:disabled) {
+  background: var(--brand-700);
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: rgba(255, 255, 255, 1);
+  border-radius: 50%;
+  display: inline-block;
+  animation: buttonSpin 0.7s linear infinite;
+}
+
+button.danger {
+  background: var(--danger-500);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--danger-600);
+}
+
+button.danger:active:not(:disabled) {
+  background: #8b2419;
+}
+
+/* .btn--neutral is the icon-button equivalent of .secondary — same neutral
+   surface, used by refreshButton() and the config-editor "Reload" actions so
+   they read as secondary next to a primary Save, not as a second primary. */
+button.secondary,
+button.btn--neutral {
+  background: var(--neutral-100);
+  color: var(--neutral-text);
+  border: 1px solid var(--neutral-200);
+}
+
+button.secondary:hover:not(:disabled),
+button.btn--neutral:hover:not(:disabled) {
+  background: var(--neutral-200);
+  border-color: var(--border);
+}
+
+button.secondary:active:not(:disabled),
+button.btn--neutral:active:not(:disabled) {
+  background: var(--surface-sunken);
+}
+
+.btn--icon {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+
+.btn--icon svg {
+  flex: 0 0 auto;
+}
+
+/* Destructive icon button for per-row actions. Stays on the neutral surface at
+   rest so a long table doesn't read as a column of red blocks, then commits to
+   danger on hover/focus — restrained until the intent is there. Pair with
+   .secondary, not .danger. */
+button.btn--icon-danger:hover:not(:disabled),
+button.btn--icon-danger:focus-visible:not(:disabled) {
+  background: var(--danger-500);
+  border-color: var(--danger-500);
+  color: #fff;
+}
+
+button.btn--icon-danger:active:not(:disabled) {
+  background: var(--danger-600);
+  border-color: var(--danger-600);
+  color: #fff;
+}
+
+.action-panel button {
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--text-sm);
+  min-height: 44px;
+}
+
+/* ============================================================
+   Status & Error Messages
+   ============================================================ */
+
+.status,
+.error {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  animation: rise-in 200ms ease-out;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  box-shadow: var(--shadow-md);
+}
+
+.status {
+  background: var(--success-50);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.error {
+  background: var(--danger-50);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.message-body {
+  flex: 1;
+}
+
+.message-dismiss {
+  min-height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.message-dismiss:hover:not(:disabled),
+.message-dismiss:active:not(:disabled) {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Explicit colgroups reserve short-value columns; prose absorbs extra space.
+   Higher specificity also preserves the computed minimum on mobile. */
+table.sized-table,
+.table-wrap table.sized-table {
+  table-layout: fixed;
+  min-width: var(--table-min-width);
+}
+
+.sized-table td {
+  overflow-wrap: anywhere;
+}
+
+.sized-table .th-sort {
+  white-space: normal;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overscroll-behavior-x: contain;
+}
+
+.table-wrap:focus-visible {
+  outline-offset: 3px;
+}
+
+.table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-wrap tbody tr:hover {
+  background: var(--brand-50);
+}
+
+th {
+  padding: var(--sp-3) var(--sp-4);
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+  background: var(--th-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Sortable headers: the button inherits the header cell's type styling, so
+   a sortable column reads identically to a fixed one until you hover it. */
+th:has(.th-sort) {
+  padding: 0;
+}
+
+.th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  width: 100%;
+  min-height: 0;
+  padding: var(--sp-3) var(--sp-4);
+  justify-content: flex-start;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  white-space: nowrap;
+}
+
+th[style*="text-align:right"] .th-sort {
+  justify-content: flex-end;
+}
+
+th[style*="text-align:center"] .th-sort {
+  justify-content: center;
+}
+
+.th-sort:hover:not(:disabled) {
+  background: var(--brand-50);
+  color: var(--ink-secondary);
+  box-shadow: none;
+}
+
+.th-sort:active:not(:disabled) {
+  background: var(--brand-50);
+  transform: none;
+  box-shadow: none;
+}
+
+.th-sort.is-sorted {
+  color: var(--brand-600);
+}
+
+/* The chevron is revealed on hover or focus, so nine idle columns don't
+   each advertise themselves. */
+.th-sort-icon {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.25;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.th-sort:hover .th-sort-icon,
+.th-sort:focus-visible .th-sort-icon,
+.th-sort.is-sorted .th-sort-icon {
+  opacity: 1;
+}
+
+td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--row-alt);
+}
+
+.selectable-row {
+  cursor: pointer;
+  transition: none;
+}
+
+.selectable-row:hover {
+  background: var(--brand-50) !important;
+}
+
+.selected-row {
+  background: var(--brand-50) !important;
+}
+
+.selected-row > td:first-child {
+  background-image: linear-gradient(to right, var(--brand-500) 0 3px, transparent 3px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ============================================================
+   Stacked Tab Layout & Pagination
+   ============================================================ */
+
+.tab-stacked-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-6);
+}
+
+.panel-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 44px;
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.panel-header-row h2 {
+  margin-bottom: 0;
+}
+
+/* Keeps the period/filter/refresh toolbar pinned to the right edge even when
+   it wraps onto its own line below the title, instead of falling back to the
+   flex row's start. */
+.feedback-page-header .monitoring-toolbar-right {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+/* Costs has more toolbar controls than Feedback (two selects alongside the
+   period buttons), so it always reserves the toolbar its own line above the
+   title instead of only falling back there when the row runs out of width. */
+.costs-page-header {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.costs-page-header .monitoring-toolbar-right {
+  justify-content: flex-end;
+}
+
+.panel-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+/* Keep the account action clear of both the panel edge and summary card. */
+.account-panel .panel-header-row {
+  padding-right: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.collapsible-panel-body {
+  margin-top: var(--sp-4);
+}
+
+/* The blocked-identities table follows the (collapsible) add-rule form, whose
+   action row would otherwise sit flush against the table header. Spacing lives
+   here rather than as a bottom margin on .collapsible-panel-body, which is the
+   last child in the My Account and Reset Password panels and would gain dead
+   space below it. */
+.blacklist-rules-wrap {
+  margin-top: var(--sp-4);
+}
+
+.create-launch-row {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: var(--sp-2);
+}
+
+.bulk-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-3) 0 var(--sp-2);
+}
+
+/* Search and list actions share one baseline, then wrap on small screens. */
+.list-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+
+.list-toolbar > .stack {
+  flex: 1 1 240px;
+  max-width: 440px;
+  gap: var(--sp-2);
+}
+
+.list-toolbar > .admin-create-form-grid {
+  flex: 1 1 360px;
+  margin: 0;
+}
+
+.list-toolbar .bulk-action-row {
+  margin-left: auto;
+  padding: 0;
+}
+
+.list-toolbar .create-launch-btn {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #fff;
+}
+
+.list-toolbar .create-launch-btn:hover:not(:disabled) {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+}
+
+.list-toolbar input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 44px;
+}
+
+.list-toolbar > .users-search-input,
+.list-toolbar > .compact-search-input {
+  flex: 0 1 20rem;
+  width: 20rem;
+  max-width: 100%;
+}
+
+.selection-col {
+  width: 42px;
+  min-width: 42px;
+  max-width: 42px;
+  text-align: center;
+}
+
+.selection-col input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border: 1px solid var(--checkbox-border);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: none;
+  box-shadow: none;
+}
+
+.selection-col input[type="checkbox"]:hover {
+  border-color: var(--brand-500);
+}
+
+.selection-col input[type="checkbox"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.selection-col input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.selection-col input[type="checkbox"]:checked {
+  border-color: var(--brand-500);
+  background: var(--brand-500);
+}
+
+.selection-col input[type="checkbox"]:checked::before {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.selection-col input[type="checkbox"]:indeterminate {
+  border-color: var(--brand-500);
+  background: var(--brand-500);
+}
+
+.selection-col input[type="checkbox"]:indeterminate::before {
+  content: "";
+  width: 9px;
+  height: 2px;
+  background: #fff;
+  border-radius: 999px;
+}
+
+.selection-col input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.character-count {
+  align-self: end;
+  text-align: right;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.character-count.near-limit {
+  color: var(--danger-text);
+}
+
+.create-launch-btn {
+  min-height: 38px;
+  padding: var(--sp-2) var(--sp-3);
+  gap: var(--sp-2);
+}
+
+.create-launch-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) 0 0;
+  gap: var(--sp-3);
+  margin-top: 0;
+  font-size: var(--text-sm);
+}
+
+.pagination-info {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 36px;
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  background: var(--neutral-100);
+  color: var(--ink-secondary);
+  border: 1px solid var(--neutral-200);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.pagination-btn:hover:not(:disabled):not(.active) {
+  background: var(--neutral-200);
+}
+
+.pagination-btn.active {
+  background: var(--brand-500);
+  color: #fff;
+  border-color: var(--brand-500);
+  cursor: default;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+  padding: 0 var(--sp-1);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  user-select: none;
+}
+
+/* ============================================================
+   Key/Detail Summary Cards
+   ============================================================ */
+
+.key-summary {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface-raised);
+}
+
+.mfa-qr {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  padding: var(--sp-2);
+}
+
+/* A 6-digit code is a fixed-width token, not prose - stretching its input to
+   the panel's full measure invites someone to keep typing past it. Cap the
+   width to what the value actually needs and set it apart from a normal text
+   field (spaced, monospaced) the way a one-time-code input reads everywhere
+   else. Left-aligned, not centered: centering puts the empty-field caret in
+   the middle, which reads as though typing should start there. */
+.mfa-code-input {
+  max-width: 8.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  letter-spacing: 0.4em;
+}
+
+/* This section's action buttons sit directly under a single left-aligned
+   field, not a wide multi-column form - flex-end here would strand the
+   button under empty space instead of near what it acts on. */
+.mfa-form-actions {
+  justify-content: flex-start;
+  border-top: none;
+  padding-top: 0;
+}
+
+.mfa-form-actions button {
+  min-width: 0;
+}
+
+/* .secret-field normally reserves room for a reveal button *and* a copy
+   button (API keys); the enrollment secret only ever needs the one, so its
+   copy button sits where the reveal button would otherwise be. It also
+   defaults to the panel's full measure - a base32 secret is a fixed-length
+   token, not prose, so cap its width to what the value needs instead of
+   stranding the copy icon out at the panel's far edge. */
+.secret-field--single-action {
+  max-width: 20rem;
+  min-width: 0;
+}
+
+.secret-field--single-action code {
+  padding-right: 2.75rem;
+}
+
+.secret-field--single-action .copy-btn {
+  right: var(--sp-2);
+}
+
+/* Each code is a fixed-length token, not prose - same reasoning as the
+   manual-entry secret: cap the block to what the values need instead of
+   stretching it to the panel's full measure. */
+.mfa-recovery-codes-wrap {
+  position: relative;
+  max-width: 20rem;
+}
+
+.mfa-recovery-codes {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  padding: var(--sp-3);
+  padding-right: 2.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  /* Override the base `pre` rule's dark-panel styling (background #0c1929,
+     a pale blue-on-navy text color) - on this light surface that pale color
+     reads as barely-there low-contrast text. */
+  background: var(--surface-raised);
+  color: var(--ink);
+  user-select: text;
+}
+
+.mfa-recovery-codes-wrap .copy-btn {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+}
+
+/* This warns that the codes are shown exactly once - it must read clearly,
+   not fade into a routine hint the way .muted's lighter, smaller text does. */
+.mfa-recovery-warning {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.key-summary p {
+  margin: var(--sp-1) 0;
+  font-size: var(--text-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.key-summary strong {
+  color: var(--ink-muted);
+  font-weight: 500;
+  min-width: 72px;
+}
+
+.key-summary-key-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: start;
+  margin: var(--sp-1) 0;
+  font-size: var(--text-sm);
+}
+
+.api-key-secret-controls {
+  width: 50%;
+  min-width: 0;
+}
+
+.api-key-secret-actions,
+.api-key-rename-control {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.api-key-secret-actions {
+  margin-top: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.api-key-rename-control {
+  flex: 1 1 16rem;
+}
+
+.api-key-rename-control input {
+  min-width: 0;
+}
+
+.api-key-secret-controls .test-result {
+  margin-top: var(--sp-2);
+}
+
+.detail-title {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.detail-action-row {
+  margin-top: var(--sp-3);
+}
+
+/* ============================================================
+   API key expiration controls
+   ============================================================ */
+
+.api-key-filter-grid {
+  grid-template-columns: minmax(0, 20rem) minmax(200px, 14rem);
+  align-items: end;
+}
+
+.list-toolbar > .api-key-filter-grid {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+.expiration-fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.expiration-fieldset legend {
+  font-weight: 600;
+  padding: 0 var(--sp-1);
+}
+
+.expiration-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
+
+label.expiration-choice-row-item {
+  align-items: center;
+  margin: 0;
+  width: auto;
+}
+
+.expiration-choice-row-item input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.expiration-date-input {
+  width: auto;
+  max-width: 15rem;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+/* Flatpickr theming to match the panel, plus the Done row it has no
+   built-in equivalent of (the native picker's calendar has no visible way
+   to close after choosing a time). */
+.flatpickr-calendar {
+  font-family: inherit;
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(15, 29, 51, 0.12));
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month,
+.flatpickr-weekdays {
+  color: var(--ink);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+}
+
+.flatpickr-day.today {
+  border-color: var(--brand-400, var(--brand-500));
+}
+
+.flatpickr-time input:focus,
+.flatpickr-time .flatpickr-am-pm:focus {
+  background: var(--brand-50);
+}
+
+.flatpickr-done-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--border);
+}
+
+.flatpickr-done-btn {
+  padding: var(--sp-1) var(--sp-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--brand-500);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.flatpickr-done-btn:hover {
+  background: var(--brand-600, var(--brand-500));
+}
+
+.expiration-cell {
+  white-space: normal;
+  text-align: center;
+}
+
+.expiration-value {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.expiration-details,
+.expiration-primary {
+  min-width: 0;
+}
+
+.expiration-details {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.expiration-secondary {
+  color: var(--ink-secondary);
+}
+
+.api-key-expiration-section {
+  margin-top: var(--sp-3);
+}
+
+.api-key-expiration-section .info-row {
+  justify-content: flex-start;
+  gap: var(--sp-4);
+}
+
+.api-key-expiration-section .info-label {
+  min-width: 8rem;
+}
+
+.api-key-renew-form {
+  margin-top: var(--sp-3);
+}
+
+@media (max-width: 680px) {
+  .expiration-date-input {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.role-editor {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border-light);
+}
+
+/* ============================================================
+   Badges
+   ============================================================ */
+
+.badge-ok,
+.badge-fail {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-ok {
+  background: var(--success-50);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.badge-fail {
+  background: var(--danger-50);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.test-result {
+  min-height: 44px;
+  min-width: min(100%, 24rem);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+
+.test-result:empty {
+  display: none;
+}
+
+.test-result-ok,
+.test-result-fail {
+  border-style: solid;
+  align-items: flex-start;
+}
+
+.test-result-ok {
+  background: var(--success-50);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.test-result-fail {
+  background: var(--danger-50);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.key-created-banner {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--danger-border);
+  border-radius: 6px;
+  background: var(--danger-50);
+  color: var(--danger-text);
+  font-size: 0.9em;
+}
+
+.test-result-icon {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="light"] .test-result-icon {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.test-result-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.test-result-copy strong {
+  font-size: var(--text-sm);
+  line-height: 1.2;
+}
+
+.test-result-copy span {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.status-active {
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.status-inactive {
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Checkbox Rows
+   ============================================================ */
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  padding: var(--sp-1) 0;
+}
+
+.check-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand-500);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Quota Section
+   ============================================================ */
+
+.quota-section {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.quota-info-grid .info-row {
+  justify-content: flex-start;
+  gap: var(--sp-3);
+}
+
+.quota-info-grid .info-label {
+  flex: 0 0 10rem;
+}
+
+.quota-info-grid .info-value {
+  min-width: 9rem;
+}
+
+.quota-inline-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.quota-inline-number {
+  width: min(100%, 14rem);
+}
+
+.quota-inline-toggle {
+  padding: 0;
+}
+
+.quota-priority-control {
+  display: grid;
+  grid-template-columns: auto minmax(10rem, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.quota-priority-inline {
+  flex: 1 1 18rem;
+}
+
+.quota-priority-label {
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.quota-edit-actions {
+  justify-content: flex-start;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-light);
+}
+
+/* ============================================================
+   Ops — Action Bar
+   ============================================================ */
+
+.ops-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ops-action-bar select {
+  width: auto;
+  min-width: 160px;
+  max-width: 240px;
+}
+
+.ops-action-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  margin: 0 var(--sp-1);
+}
+
+/* ============================================================
+   Ops — Log Viewer v2
+   ============================================================ */
+
+.log-panel-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.log-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.log-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.log-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.log-filename {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  background: var(--surface-sunken);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.log-updated {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.log-count {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.log-search-input {
+  width: auto;
+  min-width: 160px;
+  max-width: 220px;
+  font-size: var(--text-xs);
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 34px;
+  border-radius: var(--radius-pill);
+}
+
+.styled-select-trigger.log-file-select {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: var(--sp-1) var(--sp-8) var(--sp-1) var(--sp-3);
+  min-height: 30px;
+  border-radius: var(--radius-sm);
+  max-width: 280px;
+  width: auto;
+}
+
+/* Costs toolbar selects ("group by" / call type): wide enough that the
+   longest option label (e.g. "adapter_name") never clips against the
+   chevron. */
+.styled-select-trigger.select-input {
+  width: auto;
+  min-width: 11rem;
+}
+
+.log-level-bar {
+  display: flex;
+  gap: 2px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.log-level-btn {
+  padding: var(--sp-1) var(--sp-2);
+  min-height: 30px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: none;
+}
+
+.log-level-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+
+.log-level-btn:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.log-level-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Terminal body. Uses the app's own theme tokens rather than a fixed navy
+   console palette, so it matches the admin theme in both light and dark
+   mode (pitch black in dark, matching the rest of the UI, white/light in
+   light mode) instead of always looking like a dark terminal. */
+.log-terminal {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  padding: var(--sp-2) 0;
+  min-height: 400px;
+  max-height: calc(100vh - 260px);
+  overflow: auto;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border: 1px solid var(--border);
+  border-top: none;
+}
+
+.log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  padding: 1px var(--sp-3);
+  transition: background 80ms ease;
+}
+
+.log-line:hover {
+  background: var(--panel-hover);
+}
+
+.log-lineno {
+  flex: 0 0 44px;
+  text-align: right;
+  padding-right: var(--sp-3);
+  color: var(--ink-muted);
+  user-select: none;
+  font-size: 11px;
+}
+
+.log-badge {
+  flex: 0 0 52px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 0;
+  border-radius: 3px;
+  margin-right: var(--sp-2);
+}
+
+.log-badge-error   { background: var(--danger-50); color: var(--danger-text); }
+.log-badge-warning { background: var(--warning-50); color: var(--warning-text); }
+.log-badge-info    { background: var(--brand-50); color: var(--brand-600); }
+.log-badge-debug   { background: var(--surface-sunken); color: var(--ink-muted); }
+
+.log-text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log-level-error .log-text { color: var(--danger-text); }
+.log-level-warning .log-text { color: var(--warning-text); }
+.log-level-debug .log-text { color: var(--ink-muted); }
+
+.log-highlight {
+  background: var(--warning-500);
+  color: #1a1400;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.log-scroll-anchor {
+  height: 0;
+  overflow: hidden;
+}
+
+.log-panel-v2 {
+  position: relative;
+}
+
+.log-jump-banner {
+  position: sticky;
+  bottom: var(--sp-2);
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  margin: 0 auto;
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-500);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  z-index: 10;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.log-jump-banner:hover {
+  background: var(--brand-600);
+}
+.log-jump-banner.hidden {
+  display: none;
+}
+
+.danger-zone {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid #f5c2bd;
+  border-radius: var(--radius-md);
+  background: var(--danger-50);
+}
+
+.danger-zone p {
+  margin: 0;
+  color: var(--danger-text);
+  font-size: var(--text-sm);
+}
+
+.danger-zone button.danger,
+.danger-zone .inline-form button.danger,
+.detail-action-row button.danger,
+.bulk-action-row button.danger {
+  width: fit-content;
+  min-width: 140px;
+  max-width: 100%;
+  justify-self: start;
+  align-self: flex-start;
+}
+
+.bulk-action-row button.danger {
+  width: 180px;
+  white-space: nowrap;
+}
+
+.danger-zone .inline-form {
+  align-items: flex-start;
+}
+
+/* ============================================================
+   Server Lifecycle Overlay
+   ============================================================ */
+.server-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-translucent);
+  backdrop-filter: blur(6px);
+  animation: overlayFadeIn 0.3s ease;
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes buttonSpin {
+  to { transform: rotate(360deg); }
+}
+.server-overlay-card {
+  text-align: center;
+  max-width: 380px;
+  padding: var(--sp-6);
+}
+.server-overlay-spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--sp-4);
+  border: 4px solid var(--border);
+  border-top-color: var(--brand-500);
+  border-radius: 50%;
+  animation: overlaySpin 0.8s linear infinite;
+}
+.server-overlay-spinner.stopped {
+  animation: none;
+  border-top-color: var(--ink-muted);
+}
+.server-overlay-spinner.done {
+  animation: none;
+  border-color: var(--success-500);
+  border-top-color: var(--success-500);
+}
+@keyframes overlaySpin {
+  to { transform: rotate(360deg); }
+}
+.server-overlay-title {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+.server-overlay-detail {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+.server-overlay-elapsed {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Code / Pre Blocks
+   ============================================================ */
+
+pre {
+  background: #0c1929;
+  color: #c0d4f0;
+  padding: var(--sp-4);
+  border-radius: var(--radius-md);
+  overflow: auto;
+  max-height: 320px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  border: 1px solid #1e2d47;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--surface-sunken);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+code.plain-code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* ============================================================
+   Overview Cards
+   ============================================================ */
+
+.info-grid {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.info-row:nth-child(even) {
+  background: var(--surface-raised);
+}
+
+.info-row .info-label {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.info-row .info-value {
+  font-weight: 600;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.info-row .info-value.status-ok {
+  color: var(--success-text);
+}
+
+.info-row .info-value.status-warn {
+  color: #b45309;
+}
+
+/* ============================================================
+   Loading Skeleton
+   ============================================================ */
+
+.skeleton {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--surface-sunken) 25%, var(--border-light) 50%, var(--surface-sunken) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-line:nth-child(2) { width: 85%; }
+.skeleton-line:nth-child(3) { width: 60%; }
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   Empty States
+   ============================================================ */
+
+.empty-state {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--ink-muted);
+}
+
+.empty-state-icon {
+  font-size: 2rem;
+  margin-bottom: var(--sp-2);
+  opacity: 0.4;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* ============================================================
+   Dialogs
+   ============================================================ */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 20, 37, 0.5);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: var(--sp-4);
+  animation: fade-in 150ms ease-out;
+}
+
+.confirm-dialog {
+  width: min(460px, 96vw);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--sp-6);
+  animation: dialog-in 200ms ease-out;
+}
+
+.dialog-body {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.dialog-field {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.confirm-dialog p {
+  margin: 0 0 var(--sp-5);
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+}
+
+.dialog-inline-error:empty {
+  display: none;
+}
+
+.dialog-inline-error {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--danger-50);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+/* ============================================================
+   Muted & Utility Text
+   ============================================================ */
+
+.muted {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.noscript-panel {
+  max-width: 640px;
+  margin: var(--sp-10) auto;
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* Below this width the rail defaults to icon-only. That's seeded in JS
+   (railCollapsed defaults to true on first load at this width, absent a
+   stored preference) and rendered through the ordinary .rail-collapsed
+   styling used at any width — so, unlike a forced CSS override here, the
+   collapse button stays reachable and a visitor who explicitly expands the
+   rail on a narrow screen keeps that choice. */
+
+@media (max-width: 800px) {
+  .panel {
+    padding: var(--sp-4);
+  }
+
+  .list-toolbar > .stack {
+    max-width: none;
+  }
+
+  .list-toolbar .bulk-action-row {
+    margin-left: 0;
+  }
+
+  .app-main {
+    padding: var(--sp-4) var(--sp-4) var(--sp-8);
+  }
+
+  .toast-region {
+    padding: var(--sp-3) var(--sp-4) 0;
+  }
+
+  .workbar {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .page-description {
+    padding: var(--sp-4) var(--sp-4) 0;
+  }
+
+  .workbar-user {
+    display: none;
+  }
+
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination-bar {
+    flex-direction: column;
+    gap: var(--sp-2);
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .pagination-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inline-form label {
+    flex-direction: column;
+  }
+
+  .inline-form input,
+  .inline-form select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .admin-create-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .api-key-create-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .api-key-allowed-users-select {
+    width: 100%;
+  }
+
+  .api-key-secret-controls {
+    width: 100%;
+  }
+
+  .quota-priority-control {
+    grid-template-columns: 1fr;
+  }
+
+  .persona-create-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-create-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-create-form-actions {
+    justify-content: stretch;
+    /* A three-button row (e.g. Cancel/Preview/Create) no longer fits one line
+       at this width even with stretched widths — let it wrap instead of
+       overflowing the panel. */
+    flex-wrap: wrap;
+  }
+
+  .admin-create-form-actions button {
+    width: 100%;
+  }
+
+  .table-wrap table {
+    min-width: 640px;
+  }
+
+  .ops-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ops-action-bar select {
+    max-width: none;
+  }
+
+  .ops-action-divider {
+    width: 100%;
+    height: 1px;
+    margin: var(--sp-1) 0;
+  }
+
+  .log-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .log-header-right {
+    flex-wrap: wrap;
+  }
+
+  .log-search-input {
+    min-width: 0;
+    flex: 1;
+  }
+
+}
+
+/* ============================================================
+   Motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   Monitoring — Overview Tab
+   ============================================================ */
+
+.monitoring-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.monitoring-toolbar-left,
+.monitoring-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.status-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.status-dot.connected {
+  background: var(--success-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success-500) 20%, transparent);
+}
+
+.status-dot.disconnected {
+  background: var(--danger-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger-500) 20%, transparent);
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.time-window-btn {
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.time-window-btn:hover:not(:disabled) {
+  border-color: var(--brand-500);
+  color: var(--brand-600);
+  background: var(--brand-50);
+  box-shadow: none;
+}
+
+.time-window-btn:active:not(:disabled) {
+  background: var(--brand-50);
+  box-shadow: none;
+  transform: none;
+}
+
+.time-window-btn[aria-pressed="true"] {
+  background: var(--brand-50);
+  border-color: var(--brand-500);
+  color: var(--brand-600);
+}
+
+.monitoring-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neutral-200);
+  color: var(--neutral-text);
+  background: var(--neutral-100);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.monitoring-export-btn:hover:not(:disabled) {
+  border-color: var(--brand-500);
+  color: var(--brand-600);
+  background: var(--brand-50);
+}
+
+/* Metric cards */
+.metric-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--sp-3);
+}
+
+.metric-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-sm);
+  border-top: 3px solid var(--border);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.metric-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.metric-card[data-state="healthy"],
+.metric-card[data-state="live"] {
+  border-top-color: var(--success-500);
+}
+
+.metric-card[data-state="warning"] {
+  border-top-color: var(--warning-500);
+}
+
+.metric-card[data-state="critical"] {
+  border-top-color: var(--danger-500);
+}
+
+.metric-card .metric-sparkline {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-top: var(--sp-2);
+  overflow: visible;
+}
+
+.metric-card .metric-sparkline path.spark-area {
+  fill: var(--spark-accent, var(--ink-muted));
+  opacity: 0.12;
+}
+
+.metric-card .metric-sparkline path.spark-line {
+  fill: none;
+  stroke: var(--spark-accent, var(--ink-muted));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.metric-card[data-state="healthy"] .metric-sparkline,
+.metric-card[data-state="live"] .metric-sparkline { --spark-accent: var(--success-500); }
+.metric-card[data-state="warning"] .metric-sparkline { --spark-accent: var(--warning-500); }
+.metric-card[data-state="critical"] .metric-sparkline { --spark-accent: var(--danger-500); }
+
+.metric-card-header,
+.metric-reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.metric-reading {
+  justify-content: flex-start;
+  margin-top: var(--sp-2);
+}
+
+.metric-card .metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.metric-card .metric-unit {
+  font-size: var(--text-md);
+  margin-left: 0.15rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.metric-card .metric-label {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.metric-status {
+  flex-shrink: 0;
+  padding: 0.1rem var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  background: var(--surface-raised);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.metric-card[data-state="healthy"] .metric-status,
+.metric-card[data-state="live"] .metric-status {
+  color: var(--success-text);
+  background: var(--success-50);
+  border-color: var(--success-border);
+}
+
+.metric-card[data-state="warning"] .metric-status {
+  color: var(--warning-text);
+  background: var(--warning-50);
+  border-color: var(--warning-border);
+}
+
+.metric-card[data-state="critical"] .metric-status {
+  color: var(--danger-text);
+  background: var(--danger-50);
+  border-color: var(--danger-border);
+}
+
+.metric-card .metric-sub {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-top: var(--sp-1);
+}
+
+.metric-card .metric-change {
+  min-height: 1.2em;
+  margin-top: var(--sp-1);
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.metric-card .metric-change[data-direction="neutral"] {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* Progress bars */
+.monitoring-progress-track {
+  height: 3px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: var(--sp-3);
+}
+
+.monitoring-progress-bar {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.35s ease;
+}
+
+.monitoring-progress-bar.green  { background: var(--success-500); }
+.monitoring-progress-bar.amber  { background: var(--warning-500); }
+.monitoring-progress-bar.red    { background: var(--danger-500); }
+.monitoring-progress-bar.sky    { background: var(--brand-400); }
+.monitoring-progress-bar.muted  { background: var(--border); }
+
+/* Chart cards */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--sp-3);
+}
+
+.chart-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-card h3 {
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.chart-card canvas {
+  width: 100% !important;
+  height: 240px !important;
+}
+
+/* Doughnuts need a square drawing area; a full-width, fixed-height canvas
+   turns the ring into an ellipse on wider cards. */
+.feedback-donut-wrap {
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.feedback-donut-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Shared inline notice banner (truncated feedback windows, stale cost
+   pricing, ...) - same warning semantics as .settings-banner, token-driven
+   instead of each caller hardcoding its own inline border/background. */
+.admin-warning-banner {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--warning-50);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-border);
+  font-size: var(--text-sm);
+}
+
+/* Recent-negative-feedback prose columns (prompt/response/comment): a
+   visible two-line clamp means truncation is obvious without hovering,
+   unlike relying on the `title` attribute alone. */
+.feedback-cell-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 28rem;
+}
+
+/* Cost share can have ten legend entries. Give Chart.js enough vertical
+   layout space for the wrapped legend without shrinking it into the ring. */
+.cost-share-donut-wrap {
+  width: min(100%, 360px);
+  height: 320px;
+  aspect-ratio: auto;
+}
+
+/* Monitoring badges */
+.monitoring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  text-transform: capitalize;
+}
+
+.monitoring-badge.green {
+  background: var(--success-50);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.monitoring-badge.amber {
+  background: var(--warning-50);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+
+.monitoring-badge.red {
+  background: var(--danger-50);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.monitoring-badge.muted {
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  border-color: var(--border);
+}
+
+/* Adapter health section */
+.adapter-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+}
+
+.monitoring-adapter-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color var(--transition-fast);
+}
+
+.monitoring-adapter-card:hover {
+  border-color: var(--brand-500);
+}
+
+.monitoring-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: auto;
+}
+
+.monitoring-table {
+  min-width: 100%;
+}
+
+.monitoring-table tbody tr:hover {
+  background: var(--surface-raised);
+}
+
+.monitoring-table-primary {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.monitoring-table-code {
+  display: inline-block;
+  max-width: min(100%, 42rem);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.monitoring-status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.monitoring-status-icon {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.monitoring-status-icon.green { background: var(--success-500); }
+.monitoring-status-icon.amber { background: var(--warning-500); }
+.monitoring-status-icon.red { background: var(--danger-500); }
+.monitoring-status-icon.muted { background: var(--ink-muted); }
+
+.monitoring-status-label {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  text-transform: capitalize;
+}
+
+/* Datasource pool cards — keep Ref badge inside card when paths are long */
+.monitoring-datasource-card {
+  min-width: 0;
+}
+
+.monitoring-ds-card-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.monitoring-ds-card-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.monitoring-ds-card-type {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.monitoring-ds-card-path {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.monitoring-ds-card-ref {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.monitoring-summary-card {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.monitoring-summary-card-compact {
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.monitoring-summary-card .label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.monitoring-summary-card .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.monitoring-summary-card-compact .value {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.monitoring-summary-card .hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.monitoring-summary-card-compact .label,
+.monitoring-summary-card-compact .hint {
+  font-size: 0.68rem;
+}
+
+.adapter-health-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+}
+
+.monitoring-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.monitoring-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  flex: 1;
+  min-width: 140px;
+}
+
+.monitoring-search-field input {
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-height: auto;
+  font-size: var(--text-sm);
+  width: 100%;
+}
+
+.monitoring-search-field input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.monitoring-search-field:focus-within {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--brand-50);
+}
+
+.state-filter {
+  padding: var(--sp-1) var(--sp-3);
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  background: var(--surface);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.state-filter:hover {
+  border-color: var(--brand-500);
+  color: var(--ink);
+}
+
+.state-filter.active {
+  background: var(--brand-50);
+  border-color: var(--brand-500);
+  color: var(--brand-600);
+}
+
+.method-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.method-get    { background: var(--success-50); color: var(--success-text); }
+.method-post   { background: var(--brand-50); color: var(--neutral-text); }
+.method-put    { background: var(--warning-50); color: var(--warning-text); }
+.method-delete { background: var(--danger-50); color: var(--danger-text); }
+
+/* Monitoring section headers */
+.monitoring-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4) var(--sp-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.monitoring-section h3 {
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  border: none;
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Collapsible monitoring sections use <details>/<summary> so secondary
+   panels (pipeline, datasource pool, cache health, thread pools) can be
+   tucked away without losing their element ids/content. */
+details.monitoring-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-3);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+details.monitoring-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.monitoring-section:not([open]) > summary {
+  margin-bottom: 0;
+}
+
+details.monitoring-section > summary h3 {
+  margin: 0;
+}
+
+details.monitoring-section > summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+details.monitoring-section:not([open]) > summary::after {
+  transform: rotate(-45deg);
+}
+
+details.monitoring-section > summary:hover::after {
+  border-color: var(--brand-500);
+}
+
+.monitoring-section .section-subtitle {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-top: -0.5rem;
+  margin-bottom: var(--sp-3);
+}
+
+.monitoring-stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-sm);
+  padding: var(--sp-1) 0;
+}
+
+.monitoring-stats-row .stats-label {
+  color: var(--ink-muted);
+}
+
+.monitoring-stats-row .stats-value {
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* Thread pool cards grid */
+.thread-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+}
+
+.thread-pool-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+}
+
+.thread-pool-card h4 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .metric-card .metric-value {
+    font-size: 1.5rem;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+
+  .monitoring-progress-bar {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Settings Tab
+   ============================================================ */
+
+/* Ace Editor wrapper */
+.settings-ace-wrap {
+  width: 100%;
+  height: 600px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.settings-ace-wrap .ace_editor {
+  border-radius: var(--radius-md);
+}
+
+/* ace/theme/tomorrow_night ships its own dark grey (#1d1f21), not the app's
+   pitch-black dark surface - override it here rather than in the theme file
+   so the YAML editors match the rest of the dark UI. Light mode keeps the
+   theme's own (light) background untouched. */
+:root[data-theme="dark"] .settings-ace-wrap .ace_editor,
+:root[data-theme="dark"] .settings-ace-wrap .ace_gutter,
+:root[data-theme="dark"] .settings-ace-wrap .ace_scroller,
+:root[data-theme="dark"] .settings-ace-wrap .ace_gutter-active-line {
+  background-color: var(--surface);
+}
+
+.settings-banner {
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--warning-50);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-border);
+  font-size: var(--text-sm);
+}
+
+/* Settings uses the same master-detail pattern as MCP: grouped navigation
+   remains on the left while one editable YAML section fills the detail pane. */
+.settings-view {
+  min-width: 0;
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.settings-nav-panel {
+  position: sticky;
+  top: calc(var(--workbar-h) + var(--sp-4));
+  max-height: calc(100vh - var(--workbar-h) - var(--sp-6));
+  overflow-y: auto;
+}
+
+.settings-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--sp-3);
+}
+
+.settings-search-input {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-6) var(--sp-2) var(--sp-3);
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.settings-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Keep this field free of browser-supplied search controls; it has its own
+   clear button when text is present. */
+.settings-search-input::-webkit-search-decoration,
+.settings-search-input::-webkit-search-results-button,
+.settings-search-input::-webkit-search-results-decoration {
+  display: none;
+}
+
+button.settings-search-clear {
+  position: absolute;
+  right: var(--sp-1);
+  display: flex;
+  padding: var(--sp-1);
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+button.settings-search-clear:hover:not(:disabled) {
+  background: var(--panel-hover);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.settings-search-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.settings-search-status {
+  margin: calc(-1 * var(--sp-2)) 0 var(--sp-2);
+  padding: 0 var(--sp-2);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.settings-search-empty {
+  margin: 0;
+  padding: var(--sp-2);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+button.settings-nav-toggle-all {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+button.settings-nav-toggle-all:hover:not(:disabled) {
+  background: var(--panel-hover);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.settings-nav-toggle-all-chevron {
+  display: flex;
+  transition: transform 0.15s ease;
+}
+
+.settings-nav-toggle-all-chevron svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Collapsed-all state points the chevron right, like a closed tree; expand-all rotates it down. */
+button.settings-nav-toggle-all:not(.is-all-expanded) .settings-nav-toggle-all-chevron {
+  transform: rotate(-90deg);
+}
+
+.settings-nav {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: stretch;
+  text-align: left;
+}
+
+.settings-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+button.settings-nav-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+button.settings-nav-group-header:hover:not(:disabled) {
+  background: var(--panel-hover);
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+.settings-nav-group-chevron {
+  display: flex;
+  transition: transform 0.15s ease;
+}
+
+.settings-nav-group-chevron svg {
+  width: 13px;
+  height: 13px;
+}
+
+.settings-nav-group.is-collapsed .settings-nav-group-chevron {
+  transform: rotate(-90deg);
+}
+
+.settings-nav-group.is-collapsed .settings-nav-list {
+  display: none;
+}
+
+.settings-nav-group-title {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.settings-nav-list {
+  display: grid;
+  gap: 2px;
+  position: relative;
+  margin-left: var(--sp-3);
+  padding-left: var(--sp-3);
+  border-left: 1px solid var(--border);
+}
+
+.settings-nav-item {
+  display: grid;
+  gap: 1px;
+  align-items: start;
+  justify-items: start;
+  justify-content: start;
+  position: relative;
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-weight: 500;
+}
+
+.settings-nav-item::before {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--sp-3) - 1px);
+  width: var(--sp-3);
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+.settings-nav-item:hover:not(.is-selected) {
+  background: var(--panel-hover);
+  border-color: var(--border-light);
+  box-shadow: none;
+}
+
+.settings-nav-item:active:not(.is-selected) {
+  transform: none;
+  box-shadow: none;
+}
+
+.settings-nav-item.is-selected,
+.settings-nav-item.is-selected:hover:not(:disabled),
+.settings-nav-item.is-selected:active:not(:disabled) {
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+  box-shadow: none;
+  transform: none;
+}
+
+.settings-nav-item__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-nav-item__match {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--ink-muted);
+  font-weight: 400;
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-nav-item__match-line {
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.settings-detail {
+  min-width: 0;
+}
+
+/* ============================================================
+   MCP tab — external MCP servers and the tools they expose
+
+   Stacked list-then-detail (.tab-stacked-layout), like the other list tabs.
+   The inherited defaults live on the separate MCP Settings tab.
+   ============================================================ */
+
+/* Keep the text action and the icon-only refresh control on one shared
+   flex baseline. Without this wrapper's flex layout, inline button baseline
+   alignment makes the two controls visibly stagger at larger zoom levels. */
+.mcp-list-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.mcp-name-cell,
+.mcp-status-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.mcp-status-cell .mcp-dot {
+  margin-top: 0;
+}
+
+/* Compact icon-only ping control, sized to sit in a table row without
+   inheriting the base button's 44px min-height/solid-brand look — a quiet
+   ghost circle, not a second call-to-action competing with row selection. */
+.mcp-list-ping {
+  align-self: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+.mcp-list-ping:hover:not(:disabled) {
+  background: var(--panel-hover);
+  color: var(--ink);
+  border-color: var(--border-light);
+  box-shadow: none;
+}
+
+.mcp-list-ping:active:not(:disabled) {
+  background: var(--neutral-200);
+  transform: none;
+  box-shadow: none;
+}
+
+.mcp-list-ping svg {
+  width: 13px;
+  height: 13px;
+}
+
+.mcp-ping-icon.is-spinning {
+  animation: buttonSpin 0.8s linear infinite;
+  display: inline-flex;
+}
+
+/* Transport is a fact about the server, not a status, so it is set in mono
+   rather than given a colour that would compete with the status dot. */
+.mcp-transport {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.mcp-checked-at {
+  color: var(--ink-muted);
+}
+
+.mcp-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  /* Centred on the name's 18px line box: (18 - 8) / 2. */
+  margin-top: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-muted);
+}
+
+.mcp-dot--up      { background: var(--success-500); }
+.mcp-dot--down    { background: var(--danger-500); }
+.mcp-dot--unknown { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
+.mcp-dot--off     { background: transparent; box-shadow: inset 0 0 0 1.5px var(--border); }
+.mcp-dot--on      { background: var(--success-500); }
+.mcp-dot--checking {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--brand-600);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* OAuth credential status takes the dot over from plain reachability
+   whenever it has something to say — see mcpServerRowStatus. These read as
+   distinct from --down (a connectivity fact) because the fix here is "log
+   in again," not "check the network." */
+.mcp-dot--not-logged-in { background: transparent; box-shadow: inset 0 0 0 1.5px var(--warning-500); }
+.mcp-dot--needs-relogin { background: var(--danger-500); }
+
+/* A small pill naming OAuth credential health, independent of the
+   connectivity dot — the two are separate signals (see
+   docs/roadmap/mcp-oauth-admin-panel.md, "Two separate status fields") and
+   are never collapsed into one indicator. */
+.mcp-oauth-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.mcp-oauth-pill--ready         { background: var(--success-50); color: var(--success-text); border: 1px solid var(--success-border); }
+.mcp-oauth-pill--not-logged-in { background: var(--warning-50); color: var(--warning-text); border: 1px solid var(--warning-border); }
+.mcp-oauth-pill--needs-relogin { background: var(--danger-50); color: var(--danger-text); border: 1px solid var(--danger-border); }
+
+.mcp-oauth-notice {
+  margin-top: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+.mcp-oauth-notice--warning { border: 1px solid var(--warning-border); background: var(--warning-50); color: var(--warning-text); }
+.mcp-oauth-notice--danger  { border: 1px solid var(--danger-border); background: var(--danger-50); color: var(--danger-text); }
+.mcp-oauth-notice code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.mcp-auth-switch-warning {
+  margin-top: var(--sp-1);
+  margin-bottom: var(--sp-1);
+  font-size: var(--text-xs);
+  color: var(--warning-text);
+}
+
+.mcp-auth-mode-toggle {
+  display: inline-flex;
+  gap: var(--sp-1);
+}
+.mcp-auth-mode-btn.is-active {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
+}
+
+.mcp-oauth-fields {
+  display: grid;
+  gap: 2px;
+}
+
+.mcp-oauth-secret-control {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.mcp-auth-clear-secret {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+/* ----- Detail ----- */
+
+.mcp-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.mcp-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.mcp-detail-title h2 {
+  margin-bottom: var(--sp-1);
+}
+
+.mcp-detail-title p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.mcp-server-name {
+  font-family: var(--font-mono);
+}
+
+.mcp-endpoint {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.mcp-notice {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.mcp-tools-header,
+.mcp-settings-header {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-light);
+}
+
+.mcp-tools-header h3,
+.mcp-settings-header h3 {
+  margin: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Sentence case against the uppercase h3: this is a readout, not a heading. */
+.mcp-settings-summary {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.mcp-settings-summary.has-overrides {
+  color: var(--brand-600);
+  font-weight: 600;
+}
+
+.mcp-tools-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.mcp-last-checked {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.mcp-ping-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 36px;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.mcp-tools-empty {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--text-sm);
+}
+
+.mcp-tools {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.mcp-tool {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.mcp-tool-name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.mcp-tool-desc {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.mcp-tool-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+}
+
+.mcp-param {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.mcp-param.is-required {
+  color: var(--ink-secondary);
+}
+
+.mcp-server-instructions {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.mcp-server-instructions-label {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.mcp-server-instructions-text {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.mcp-tool-title-hint {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.mcp-tool-annotations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0 0;
+}
+
+.mcp-tool-annotation-badge {
+  padding: 1px var(--sp-2);
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.mcp-unreachable {
+  margin-top: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  background: var(--danger-50);
+  color: var(--danger-text);
+}
+
+.mcp-unreachable strong {
+  font-size: var(--text-sm);
+}
+
+.mcp-unreachable p {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--text-xs);
+}
+
+/* ----- The provenance ledger -----
+   Each row states its effective value and where that value came from. An
+   overridden row lights its leading edge with the same accent this system
+   already uses for "the panel you are working in", so departures from the
+   defaults are countable down the left margin without reading a word. */
+
+.mcp-ledger {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--sp-2);
+}
+
+/* The control and provenance columns are fixed, not auto. An auto third
+   column is sized by its own row, so "override + Use default" is far wider
+   than "inherited 30s" and every row would place its input at a different x. */
+.mcp-setting-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 11rem;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+.mcp-setting-row.is-override {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--panel-accent);
+}
+
+.mcp-setting-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1, 4px);
+  min-width: 0;
+}
+
+.mcp-setting-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mcp-setting-hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* Left-aligned so the number inputs and the toggles share a leading edge. */
+.mcp-setting-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.mcp-number {
+  width: 100%;
+  min-width: 0;
+  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
+/* url/token rows need room for a real value, unlike the fixed-width numeric
+   settings column, so they get their own wider control column. */
+.mcp-connection-row {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 2fr) 6rem;
+}
+
+.mcp-url-control {
+  gap: var(--sp-2);
+}
+
+/* .mcp-url-protocol lands on the trigger button (via createSelect's
+   className), but the flex item sizing this row actually cares about is its
+   .styled-select wrapper — width: 100% by default, sized for a full-width
+   form field, which is not what a two-value http/https picker needs. A
+   fixed width (not auto/min-width) on both the wrapper and its trigger
+   avoids relying on the two nested flex items to agree on a content-based
+   size — that agreement is exactly what several browsers get wrong, which
+   is what clipped the chevron entirely at auto/min-width. */
+.mcp-url-control .styled-select {
+  flex: 0 0 auto;
+  width: 8rem;
+}
+
+.mcp-url-protocol {
+  width: 100%;
+  /* Sitting right next to a plain text input, this needs its own visual
+     cue that it's a picker, not just another text box. */
+  background: var(--surface-raised);
+}
+
+.mcp-url-protocol .styled-select-chevron {
+  display: none;
+}
+
+/* Keep the affordance on the trigger itself rather than relying on the
+   shared SVG's flex sizing inside this intentionally compact select. */
+.mcp-url-protocol::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  margin-right: var(--sp-1);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.mcp-url-control .styled-select.is-open .mcp-url-protocol::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.mcp-url-rest {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mcp-test-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-1) 0;
+}
+
+.mcp-test-status {
+  font-size: var(--text-sm);
+}
+
+.mcp-test-status.is-ok    { color: var(--success-500); }
+.mcp-test-status.is-error { color: var(--danger-500); }
+
+.mcp-text {
+  width: 100%;
+  min-width: 0;
+  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+.styled-select-trigger.mcp-text {
+  padding: var(--sp-1) var(--sp-8) var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* env/headers editors hold a variable number of rows, so the control column
+   stacks rows vertically instead of the single-line layout other connection
+   fields use. */
+.mcp-kv-editor {
+  align-items: start;
+}
+
+.mcp-kv-rows {
+  display: grid;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.mcp-kv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+/* The value cell stacks its input above a counter, making that column
+   taller than a plain key input or remove button. Rather than centering
+   each column's full height (which floats the shorter columns' controls
+   above the value input), every column reserves the same counter-sized
+   spacer, so all three inputs/buttons land on one shared line regardless
+   of which column also carries a counter underneath. */
+.mcp-kv-value-cell,
+.mcp-kv-key-cell,
+.mcp-kv-btn-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mcp-kv-btn-cell {
+  align-items: center;
+}
+
+.mcp-kv-counter,
+.mcp-kv-counter-spacer {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  height: 1.4em;
+}
+
+.mcp-kv-counter {
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.mcp-kv-counter.is-near-limit {
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+/* Round icon buttons for adding/removing key-value rows — a plus/minus
+   glyph reads faster than "Add"/"Remove" labels at this row density and
+   avoids the visual weight of full text buttons repeated per row. Colors
+   match the .btn--neutral treatment used elsewhere in the panel (e.g.
+   refreshButton) so these don't introduce a new button style. */
+button.mcp-kv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-100);
+  color: var(--neutral-text);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+
+button.mcp-kv-btn:hover:not(:disabled) {
+  background: var(--neutral-200);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+button.mcp-kv-btn:active:not(:disabled) {
+  background: var(--surface-sunken);
+  transform: scale(0.92);
+}
+
+.mcp-kv-icon {
+  display: inline-flex;
+}
+
+.mcp-kv-limit-hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.mcp-args-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  resize: vertical;
+}
+
+.mcp-provenance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.mcp-provenance.is-override {
+  color: var(--brand-600);
+  font-weight: 600;
+}
+
+.mcp-revert {
+  min-height: 0;
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.mcp-revert:hover:not(:disabled) {
+  background: var(--neutral-100);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.mcp-revert:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.mcp-settings-header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.mcp-override-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  cursor: help;
+}
+
+.mcp-override-legend-swatch {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  border-radius: 1px;
+  background: var(--panel-accent);
+}
+
+.mcp-save-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border-light);
+}
+
+
+@media (max-width: 900px) {
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-nav-panel {
+    position: static;
+    max-height: none;
+  }
+
+  .settings-nav {
+    gap: var(--sp-3);
+  }
+}
+
+/* Below this the three fixed columns no longer fit, so the control and its
+   provenance drop under the label rather than overflowing the panel. */
+@media (max-width: 620px) {
+  .mcp-setting-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--sp-2) var(--sp-3);
+  }
+
+  .mcp-setting-copy {
+    grid-column: 1 / -1;
+  }
+
+  .mcp-provenance {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-setting-row {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Adapters tab                                                       */
+/* ------------------------------------------------------------------ */
+.adapter-info-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.adapter-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xs);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+}
+
+.adapter-chip .chip-label {
+  color: var(--ink-muted);
+  margin-right: 0.3em;
+  font-weight: 500;
+}
+
+.adapter-file-badge {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.adapter-ace-wrap {
+  width: 100%;
+  height: 500px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.adapter-ace-wrap .ace_editor {
+  border-radius: var(--radius-md);
+}
+
+/* See the matching override in .settings-ace-wrap - same theme, same fix. */
+:root[data-theme="dark"] .adapter-ace-wrap .ace_editor,
+:root[data-theme="dark"] .adapter-ace-wrap .ace_gutter,
+:root[data-theme="dark"] .adapter-ace-wrap .ace_scroller,
+:root[data-theme="dark"] .adapter-ace-wrap .ace_gutter-active-line {
+  background-color: var(--surface);
+}
+
+.adapter-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 42px;
+  min-width: 42px;
+  height: 24px;
+  min-height: 24px;
+  padding: 2px;
+  border: 1px solid #c8d3e2;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #dfe6f1 0%, #cfd8e6 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 1px 2px rgba(15, 29, 51, 0.08);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.adapter-toggle.on {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  border-color: #149245;
+}
+
+.adapter-toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adapter-toggle:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d6deea 0%, #c4cfde 100%);
+  border-color: #b7c3d5;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 2px 4px rgba(15, 29, 51, 0.12);
+  transform: none;
+}
+
+.adapter-toggle.on:hover:not(:disabled) {
+  background: linear-gradient(180deg, #20ba59 0%, #15803d 100%);
+  border-color: #117238;
+}
+
+.adapter-toggle:active:not(:disabled) {
+  transform: none;
+  box-shadow: inset 0 1px 2px rgba(15, 29, 51, 0.14);
+}
+
+.adapter-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.adapter-toggle-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
+  box-shadow: 0 1px 3px rgba(15, 29, 51, 0.24);
+  transition: transform 150ms ease;
+}
+
+.adapter-toggle.on .adapter-toggle-knob {
+  transform: translateX(18px);
+}
+
+.adapter-toggle-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.persona-id-col {
+  white-space: nowrap;
+}
+
+.persona-api-keys-col {
+  overflow-wrap: anywhere;
+}
+
+.skills-intro {
+  max-width: 76ch;
+  margin: 0 0 var(--sp-4);
+}
+
+/* ============================================================
+   Audit Ledger (Audit tab)
+   ============================================================ */
+
+/* The dossier only joins the layout after a row is selected. Until then the
+   ledger has the full panel width available for readable table columns. */
+.audit-view {
+  align-items: start;
+}
+
+/* Below the breakpoint the dossier stacks under the table and is scrolled to
+   on selection; this keeps it clear of the sticky workbar when it lands. */
+.audit-view__detail {
+  scroll-margin-top: calc(var(--workbar-h) + var(--sp-4));
+}
+
+@media (min-width: 1280px) {
+  /* The dossier is a fixed-width field list, so it takes a fixed column and
+     every remaining pixel goes to the ledger — the table is what needs room. */
+  .audit-view.audit-view--detail-open {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .audit-view__detail {
+    position: sticky;
+    top: calc(var(--workbar-h) + var(--sp-5));
+    max-height: calc(100vh - var(--workbar-h) - var(--sp-10));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.audit-view__filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 220px)) minmax(260px, 1fr);
+  align-items: end;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  margin-bottom: var(--sp-3);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.audit-view__filter-field {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.audit-view__filter-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ============================================================
+   Styled Select — themed replacement for native <select>
+   ============================================================
+   A native select's open popup is rendered by the OS, not the page, so on
+   platforms with a dark system theme it shows up as an unstyled dark menu
+   no matter how the closed control is themed. This renders the listbox
+   from page markup instead, so it always matches the panel it lives in. */
+
+.styled-select {
+  position: relative;
+  width: 100%;
+}
+
+/* The log viewer's file picker sits inline among fixed-size toolbar
+   buttons, not stretched across a form column, so its wrapper must not
+   claim the row's remaining space the way a form-field select does. */
+.styled-select:has(.log-file-select),
+.styled-select:has(.select-input) {
+  width: auto;
+}
+
+.styled-select-trigger {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px var(--sp-8) 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.styled-select-trigger:hover:not(:disabled) {
+  border-color: #b8c4d6;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.styled-select-trigger:active:not(:disabled) {
+  transform: none;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.styled-select-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.styled-select.is-open .styled-select-trigger {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--brand-50);
+}
+
+.styled-select-trigger:disabled {
+  background-color: var(--surface-sunken);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.styled-select-value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.styled-select-chevron {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 8px;
+  color: var(--ink-secondary);
+  transition: transform var(--transition-fast);
+}
+
+.styled-select.is-open .styled-select-chevron {
+  transform: rotate(180deg);
+}
+
+.styled-select-listbox {
+  position: absolute;
+  top: calc(100% + var(--sp-1));
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: var(--sp-1);
+  list-style: none;
+  max-height: 15rem;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  animation: adapter-combobox-in var(--transition-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .styled-select-listbox { animation: none; }
+}
+
+.styled-select-option {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.styled-select-option:hover,
+.styled-select-option.is-active {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+
+.styled-select-option[aria-selected="true"] {
+  font-weight: 600;
+  color: var(--brand-600);
+}
+
+/* Sticky filter box at the top of a searchable listbox — stays visible while
+   the options below it scroll, so it reads as the way into the list rather
+   than one more row inside it. */
+.styled-select-search-row {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0 0 var(--sp-1);
+  background: var(--surface);
+  cursor: default;
+}
+
+.styled-select-search {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font: inherit;
+}
+
+.styled-select-search:focus {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--brand-50);
+  outline: none;
+}
+
+.styled-select-empty {
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  cursor: default;
+}
+
+.audit-view__search {
+  min-width: 220px;
+}
+
+/* The 3-fixed-column-plus-search strip only fits a full page-width layout.
+   Once the ledger sits in its own panel — whether stacked full-width on a
+   narrower screen or split beside the dossier at 1280px+ — wrap to 2
+   columns rather than letting the filter strip overflow its panel. */
+@media (min-width: 640px) {
+  .audit-view__filters {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+  }
+
+  .audit-view__search {
+    min-width: 0;
+  }
+}
+
+.audit-view__search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.audit-view__search-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.audit-view__table-wrap {
+  min-height: 120px;
+}
+
+.audit-view__pager {
+  margin-top: var(--sp-3);
+}
+
+.audit-view__pager:empty {
+  display: none;
+}
+
+/* Table */
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.audit-table th {
+  text-align: left;
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--th-bg);
+}
+
+.audit-table td {
+  padding: var(--sp-3);
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+  font-size: var(--text-sm);
+}
+
+.audit-table tbody tr.audit-row {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.audit-table tbody tr.audit-row:hover {
+  background: var(--surface-raised);
+}
+
+.audit-table tbody tr.audit-row--source-chat:hover {
+  background: var(--audit-chat-bg);
+}
+
+.audit-table tbody tr.audit-row--active,
+.audit-table tbody tr.audit-row--active:hover {
+  background: var(--brand-50);
+}
+
+.audit-table tbody tr.audit-row:focus-visible {
+  outline: none;
+  background: var(--brand-50);
+  box-shadow: inset 3px 0 0 var(--brand-500);
+}
+
+.audit-table tbody tr.audit-row--source-chat.audit-row--active,
+.audit-table tbody tr.audit-row--source-chat.audit-row--active:hover {
+  background: var(--audit-chat-bg-strong);
+}
+
+.audit-col-time {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  width: 1%;
+}
+
+.audit-col-event {
+  min-width: 220px;
+}
+
+.audit-event-type {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.audit-event-meta,
+.audit-dossier__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: 6px;
+}
+
+.audit-source-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.audit-source-badge--admin {
+  color: var(--brand-700);
+  background: var(--brand-50);
+  border-color: var(--brand-200);
+}
+
+.audit-source-badge--chat {
+  color: var(--audit-chat-text);
+  background: var(--audit-chat-bg);
+  border-color: var(--audit-chat-border);
+}
+
+.audit-source-badge--decision {
+  color: var(--audit-decision-text);
+  background: var(--audit-decision-bg);
+  border-color: var(--audit-decision-border);
+}
+
+.audit-source-badge--moderation {
+  color: var(--audit-moderation-text);
+  background: var(--audit-moderation-bg);
+  border-color: var(--audit-moderation-border);
+}
+
+.audit-source-badge--embedding {
+  color: var(--audit-embedding-text);
+  background: var(--audit-embedding-bg);
+  border-color: var(--audit-embedding-border);
+}
+
+.audit-source-badge--image {
+  color: var(--audit-image-text);
+  background: var(--audit-image-bg);
+  border-color: var(--audit-image-border);
+}
+
+.audit-source-badge--video {
+  color: var(--audit-video-text);
+  background: var(--audit-video-bg);
+  border-color: var(--audit-video-border);
+}
+
+.audit-source-badge--audio {
+  color: var(--audit-audio-text);
+  background: var(--audit-audio-bg);
+  border-color: var(--audit-audio-border);
+}
+
+.audit-source-badge--document {
+  color: var(--audit-document-text);
+  background: var(--audit-document-bg);
+  border-color: var(--audit-document-border);
+}
+
+.audit-event-action {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.audit-actor-name {
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.audit-actor-anon {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.audit-actor-role {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.audit-col-resource {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  max-width: 260px;
+}
+
+.audit-col-status {
+  text-align: center;
+  width: 1%;
+}
+
+.audit-status-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.audit-col-tokens,
+.audit-col-cost {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.audit-status-code {
+  display: block;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.audit-status-cell .badge {
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Dossier */
+.audit-view__detail h2 {
+  margin-top: 0;
+}
+
+/* The dossier's waiting state is prose to be read, not a centred notice in the
+   middle of a table, so it sets flush with the headings above and below it. */
+.audit-view__detail .empty-state {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4) 0;
+  text-align: left;
+}
+
+.audit-dossier__close {
+  margin-left: auto;
+}
+
+.audit-dossier__headline {
+  padding: var(--sp-3) 0 var(--sp-2);
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: var(--sp-3);
+}
+
+.audit-dossier__event-type {
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.audit-dossier__action {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.audit-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-3);
+}
+
+.audit-verdict::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.audit-verdict--success {
+  color: var(--success-text);
+  background: var(--success-50);
+  border-color: var(--success-border);
+}
+
+.audit-verdict--failure {
+  color: var(--danger-text);
+  background: var(--danger-50);
+  border-color: var(--danger-border);
+}
+
+.audit-section-heading {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.audit-section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.audit-dossier__payload {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.audit-dossier__payload-block {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.audit-dossier__payload-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.audit-field-grid {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr);
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+}
+
+.audit-field-grid dt {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-top: 2px;
+  font-weight: 600;
+}
+
+.audit-field-grid dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.audit-dossier__summary-note {
+  margin: var(--sp-1) 0 var(--sp-2);
+  font-style: italic;
+}
+
+.audit-dossier__summary {
+  background: var(--surface-sunken);
+  border-left: 3px solid var(--ink);
+  padding: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+@media (max-width: 980px) {
+  .audit-view__filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .workbar {
+    gap: var(--sp-2);
+    padding-inline: var(--sp-3);
+  }
+
+  .workbar-actions {
+    gap: var(--sp-1);
+    flex-shrink: 0;
+  }
+
+  .workbar-title {
+    font-size: var(--text-base);
+  }
+
+  .workbar-title-icon {
+    display: none;
+  }
+
+  .workbar-context {
+    font-size: 0.625rem;
+    letter-spacing: 0;
+  }
+}

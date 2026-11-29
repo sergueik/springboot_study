@@ -1,0 +1,64 @@
+# Dedicated image generation adapter — converts text prompts to images via DALL-E 3 or Imagen 3
+  # Handled by ImageGenerationStep; LLMInferenceStep is skipped for this adapter type.
+adapters:
+  - name: "image-generator"
+    enabled: true
+    type: "image_generation"
+    datasource: "none"
+    adapter: "multimodal"
+    implementation: "implementations.passthrough.multimodal.MultimodalImplementation"
+    image_provider: "gemini"            # Optional adapter override; omit to use config/image.yaml
+    rewrite_provider: "openai"          #Text LLM used to enrich prompts before image generation
+    rewrite_model: "gpt-5.4-mini"       # Text LLM used to enrich prompts before image generation
+
+    # Optional: clients may request any of these image models at runtime via the
+    # "model" field. If omitted, the adapter always uses image_provider/config/image.yaml
+    # defaults. Each entry may carry provider-specific overrides (size/quality/aspect_ratio/
+    # output_format/style/n), which take precedence over config/image.yaml for that request only.
+    allowed_image_models:
+      - name: "gpt-image-2"
+        provider: "openai"
+        model: "gpt-image-2"
+        size: "1024x1024"
+        quality: "auto"
+      - name: "gemini-flash-image"
+        provider: "gemini"
+        model: "gemini-3.1-flash-image"
+        aspect_ratio: "1:1"
+      - name: "ollama-z-image"
+        provider: "ollama"
+        model: "x/z-image-turbo"
+        size: "1024x1024"
+      - name: "xai-image"
+        provider: "xai"
+        model: "grok-imagine-image-quality"
+        aspect_ratio: "1:1"
+      - name: "openrouter-seedream"
+        provider: "openrouter"
+        model: "bytedance-seed/seedream-4.5"
+
+    capabilities:
+      expose_as_skill: true
+      skill_name: "Image"
+      skill_description: "Generate images from text descriptions using AI (imagine, Imagen, or Ollama)"
+      # Phrases that boost the skill-intent embedding pre-filter (auto-routing).
+      routing_examples:
+        - "draw a picture of"
+        - "generate an image of"
+        - "create an image"
+        - "paint a"
+        - "make a picture"
+        - "illustrate"
+      retrieval_behavior: "none"
+      formatting_style: "clean"
+      supports_threading: false
+      supports_file_ids: false
+      supports_session_tracking: true
+      requires_api_key_validation: false
+      requires_authenticated_user: false # Override auth.require_authenticated_user; leave off for this public skill adapter
+      optional_parameters:
+        - "session_id"
+
+    config:
+      storage_backend: "filesystem"
+      storage_root: "./uploads"

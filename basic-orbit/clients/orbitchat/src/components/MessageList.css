@@ -1,0 +1,317 @@
+.orbit-gradient-logo {
+  filter: brightness(0) saturate(100%);
+  -webkit-filter: brightness(0) saturate(100%);
+}
+
+.orbit-gradient-logo {
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  mix-blend-mode: screen;
+}
+
+.message-list {
+  /* Prevent scroll animation conflicts during streaming */
+  scroll-behavior: auto;
+  /* Prevent layout shifts from causing scroll jumps */
+  overflow-anchor: auto;
+  --orbit-assistant-bubble-max: 100%;
+  --orbit-user-bubble-max: min(100%, 72%);
+  --orbit-markdown-max: 100%;
+}
+
+.message-list .message-bubble {
+  width: 100%;
+  max-width: var(--orbit-assistant-bubble-max);
+}
+
+.message-list .message-bubble.message-bubble-user {
+  width: auto;
+  max-width: var(--orbit-user-bubble-max);
+  margin-left: auto;
+}
+
+.message-list .message-markdown {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  font-size: clamp(0.9rem, 0.875rem + 0.18vw, 1rem);
+  line-height: 1.65;
+  /* Avoid container-level horizontal scrollbar; let child content own overflow */
+  overflow-x: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown {
+  font-size: clamp(0.875rem, 0.85rem + 0.14vw, 0.9375rem);
+  line-height: 1.6;
+}
+
+/* The bubble background is always the blue accent, in both themes, so
+   markdown text inside it must stay white regardless of the app theme —
+   overriding the global .prose rules that otherwise hardcode #353740. */
+.message-list .message-bubble.message-bubble-user .message-markdown p,
+.message-list .message-bubble.message-bubble-user .message-markdown li,
+.message-list .message-bubble.message-bubble-user .message-markdown h1,
+.message-list .message-bubble.message-bubble-user .message-markdown h2,
+.message-list .message-bubble.message-bubble-user .message-markdown h3,
+.message-list .message-bubble.message-bubble-user .message-markdown h4,
+.message-list .message-bubble.message-bubble-user .message-markdown h5,
+.message-list .message-bubble.message-bubble-user .message-markdown h6,
+.message-list .message-bubble.message-bubble-user .message-markdown strong,
+.message-list .message-bubble.message-bubble-user .message-markdown em,
+.message-list .message-bubble.message-bubble-user .message-markdown blockquote,
+.message-list .message-bubble.message-bubble-user .message-markdown th,
+.message-list .message-bubble.message-bubble-user .message-markdown td {
+  color: #ffffff;
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown a {
+  color: #eef3ff;
+  text-decoration-color: rgba(238, 243, 255, 0.5);
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown pre,
+.message-list .message-bubble.message-bubble-user .message-markdown code {
+  background-color: rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown blockquote {
+  background-color: rgba(0, 0, 0, 0.12);
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown th,
+.message-list .message-bubble.message-bubble-user .message-markdown td {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown thead,
+.message-list .message-bubble.message-bubble-user .message-markdown tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.message-list .message-bubble.message-bubble-user .message-markdown tbody tr:hover,
+.message-list .message-bubble.message-bubble-user .message-markdown tbody tr:active {
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+.message-list .message-markdown p,
+.message-list .message-markdown li,
+.message-list .message-markdown blockquote {
+  max-width: 72ch;
+}
+
+.message-list .message-bubble-assistant .message-markdown p,
+.message-list .message-bubble-assistant .message-markdown li,
+.message-list .message-bubble-assistant .message-markdown blockquote {
+  max-width: 72ch;
+}
+
+.message-list .message-markdown h1,
+.message-list .message-markdown h2,
+.message-list .message-markdown h3 {
+  line-height: 1.2;
+}
+
+/* Hide scrollbar on mobile for cleaner look, but keep functionality */
+@media (max-width: 767px) {
+  .message-list {
+    --orbit-assistant-bubble-max: 100%;
+    --orbit-user-bubble-max: min(100%, 92%);
+    --orbit-markdown-max: 100%;
+  }
+
+  .message-list .message-markdown {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+    overflow-x: visible;
+  }
+
+  .message-list .message-markdown::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .message-list .message-markdown::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .message-list .message-markdown::-webkit-scrollbar-thumb {
+    background-color: rgba(128, 128, 128, 0.3);
+    border-radius: 2px;
+  }
+
+  /* Ensure charts, tables, and pre blocks can scroll */
+  .message-list .message-markdown pre,
+  .message-list .message-markdown table,
+  .message-list .message-markdown .recharts-wrapper,
+  .message-list .message-markdown svg {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Give charts some breathing room */
+  .message-list .message-markdown .recharts-wrapper {
+    min-width: 300px;
+  }
+}
+
+@media (min-width: 768px) {
+  .message-list {
+    --orbit-assistant-bubble-max: 100%;
+    --orbit-user-bubble-max: min(100%, 70%);
+    --orbit-markdown-max: 100%;
+  }
+
+  .message-list .message-markdown {
+    max-width: var(--orbit-markdown-max);
+    overflow-x: visible;
+  }
+}
+
+@media (min-width: 1280px) {
+  .message-list {
+    --orbit-user-bubble-max: min(100%, 68%);
+  }
+}
+
+/* Streaming content is intentionally not animated. ReactMarkdown can mount a
+   completed block while the response is arriving; an entrance transition here
+   makes each reconciliation look like a flash or jump. */
+
+/* Thread replies scroll container */
+.thread-replies-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  overflow-anchor: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+}
+
+.thread-replies-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.thread-replies-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thread-replies-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(128, 128, 128, 0.3);
+  border-radius: 2px;
+}
+
+/* Thread markdown wrapper - ensures consistent horizontal scrolling for tables and wide content */
+.thread-markdown-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: visible;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.975rem;
+  line-height: 1.65;
+}
+
+/* The thread reply bubble background is always the blue accent, in both
+   themes, so markdown text inside it must stay white regardless of the app
+   theme — overriding the global .prose rules that otherwise hardcode #353740
+   (same override applied to the main conversation's user bubble). */
+.thread-markdown-wrapper-user .message-markdown p,
+.thread-markdown-wrapper-user .message-markdown li,
+.thread-markdown-wrapper-user .message-markdown h1,
+.thread-markdown-wrapper-user .message-markdown h2,
+.thread-markdown-wrapper-user .message-markdown h3,
+.thread-markdown-wrapper-user .message-markdown h4,
+.thread-markdown-wrapper-user .message-markdown h5,
+.thread-markdown-wrapper-user .message-markdown h6,
+.thread-markdown-wrapper-user .message-markdown strong,
+.thread-markdown-wrapper-user .message-markdown em,
+.thread-markdown-wrapper-user .message-markdown blockquote,
+.thread-markdown-wrapper-user .message-markdown th,
+.thread-markdown-wrapper-user .message-markdown td {
+  color: #ffffff;
+}
+
+.thread-markdown-wrapper-user .message-markdown a {
+  color: #eef3ff;
+  text-decoration-color: rgba(238, 243, 255, 0.5);
+}
+
+.thread-markdown-wrapper-user .message-markdown pre,
+.thread-markdown-wrapper-user .message-markdown code {
+  background-color: rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+}
+
+.thread-markdown-wrapper-user .message-markdown blockquote {
+  background-color: rgba(0, 0, 0, 0.12);
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+
+.thread-markdown-wrapper-user .message-markdown th,
+.thread-markdown-wrapper-user .message-markdown td {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.thread-markdown-wrapper-user .message-markdown thead,
+.thread-markdown-wrapper-user .message-markdown tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.thread-markdown-wrapper-user .message-markdown tbody tr:hover,
+.thread-markdown-wrapper-user .message-markdown tbody tr:active {
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+/* Ensure tables in threads have proper styling */
+.thread-markdown-wrapper th,
+.thread-markdown-wrapper td {
+  min-width: 12rem;
+  vertical-align: top;
+}
+
+.thread-markdown-wrapper .markdown-content table,
+.thread-markdown-wrapper table {
+  overflow-x: auto !important;
+  scrollbar-gutter: auto;
+}
+
+.thread-markdown-wrapper .markdown-content {
+  overflow: visible; /* Prevent container-level scrollbar above thread composer */
+}
+
+.thread-markdown-wrapper .markdown-content table::-webkit-scrollbar,
+.thread-markdown-wrapper table::-webkit-scrollbar {
+  height: 8px;
+}
+
+.thread-markdown-wrapper .markdown-content table::-webkit-scrollbar-track,
+.thread-markdown-wrapper table::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+}
+
+.thread-markdown-wrapper .markdown-content table::-webkit-scrollbar-thumb,
+.thread-markdown-wrapper table::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+}
+
+.dark .thread-markdown-wrapper .markdown-content table::-webkit-scrollbar-track,
+.dark .thread-markdown-wrapper table::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dark .thread-markdown-wrapper .markdown-content table::-webkit-scrollbar-thumb,
+.dark .thread-markdown-wrapper table::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.thread-markdown-wrapper .prose {
+  max-width: 100%;
+}

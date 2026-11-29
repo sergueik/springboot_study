@@ -1,0 +1,138 @@
+# Intent Retriever Adapters
+# These adapters use intent classification to generate queries from natural language
+# Supports SQL, DuckDB, PostgreSQL, Elasticsearch, MongoDB, HTTP APIs, and Firecrawl
+
+adapters:
+  - name: "intent-sql-sqlite-hr"
+    enabled: true
+    type: "retriever"
+    datasource: "sqlite"
+    adapter: "intent"
+    implementation: "retrievers.implementations.intent.IntentSQLiteRetriever"
+    database: "examples/intent-templates/sql-intent-template/sqlite/hr/hr.db"
+    # Provider overrides - intent adapters benefit from powerful models
+    inference_provider: "ollama_cloud"    # Cloud LLM for complex intent classification
+    model: "gpt-oss:120b"
+    embedding_provider: "ollama"
+    embedding_model: "nomic-embed-text:latest"
+    # reranker_provider: "ollama"           # Optional: Jina AI reranker for template relevance
+    # Optional: clients may request any of these models at runtime via the "model" field.
+    # If omitted, the adapter always uses the model defined above.
+    allowed_models:
+      - name: "llama-cpp-gemma4"
+        provider: "llama_cpp"
+        model: "gemma4-e2b-direct-cpu"
+      - name: "gpt-oss:120b"
+        provider: "ollama_cloud"
+        model: "gpt-oss:120b"
+      - name: "ollama-nemotron-3"
+        provider: "ollama_cloud"
+        model: "nemotron-3-ultra"
+      - name: "claude-sonnet-4-5"
+        provider: "anthropic"
+        model: "claude-sonnet-5-5"
+      - name: "gemini-3.1-pro-preview"
+        provider: "gemini"
+        model: "gemini-3.1-pro-preview"
+      - name: "nemotron-3-ultra"
+        provider: "openrouter"
+        model: "nvidia/nemotron-3-ultra-550b-a55b"
+    capabilities:
+      expose_as_skill: true
+      skill_name: "HR"
+      skill_description: "HR skill"
+      retrieval_behavior: "always"
+      formatting_style: "standard"
+      supports_charts: true       # Emit chart-formatting instructions when the turn looks chart-related
+      supports_file_ids: false
+      supports_session_tracking: false
+      supports_threading: true
+      supports_followup_rewrite: true  # Rewrite follow-ups ("what about Ottawa") against the prior intent turn
+      requires_api_key_validation: true
+      # Auto-route these from plain natural language (e.g. "make a pdf of
+      # this") without requiring the client to send skill=<name> — matches
+      # the same list as available_skills below, so both the "/" picker and
+      # an autocomplete-suggested phrase reach the skill.
+      auto_routable_skills:
+        - "Image"
+        - "Video"
+        - "PDF"
+        - "Word"
+        - "Excel"
+        - "PowerPoint"
+      available_skills:
+        - "Image"
+        - "Video"
+        - "PDF"
+        - "Word"
+        - "Excel"
+        - "PowerPoint"
+      auto_skill_routing: true
+      supports_autocomplete: true
+      context_format: "toon"  # Options: markdown_table, toon, csv (default: pipe-separated)
+      context_max_tokens: 8000
+      numeric_precision:
+        decimal_places: 2
+    config:
+      # SQLite database path is configured in datasources.yaml
+      check_same_thread: false  # Allow multi-threaded access
+
+      # Path to the domain definition file
+      domain_config_path: "examples/intent-templates/sql-intent-template/sqlite/hr/hr-domain.yaml"
+      template_library_path:
+        - "examples/intent-templates/sql-intent-template/sqlite/hr/hr-templates.yaml"
+
+      # Name for the vector store collection for templates
+      template_collection_name: "hr_intent_templates"
+      # Store configuration - references stores.yaml
+      store_name: "chroma"
+      confidence_threshold: 0.4
+
+      # Maximum templates to consider
+      max_templates: 5
+
+      # Return top N results
+      return_results: 10
+
+      # Graceful degradation: ask a disambiguation/slot-fill question
+      # instead of guessing or failing outright. Off by default; requires a
+      # stable X-Session-ID per conversation for the follow-up turn to resume
+      # against the pinned template. See docs/adapters/playbook-intent-clarification.md.
+      clarification_enabled: true
+      clarification_high_threshold: 0.65
+      clarification_ambiguity_gap: 0.05
+      clarification_max_rounds: 2
+      clarification_ttl_seconds: 300
+
+      # Template loading settings
+      reload_templates_on_start: false  # Whether to reload templates on startup
+      force_reload_templates: false  # Force reload even if templates exist in storage
+
+      # Unified retriever features
+      use_connection_pool: false  # SQLite doesn't support traditional pooling (file-based)
+      pool_size: 1  # Not applicable for SQLite
+      connection_timeout: 30  # Connection timeout in seconds
+
+      # Query monitoring (automatically provided by unified base)
+      enable_query_monitoring: true
+      query_timeout: 5000  # 5 seconds
+
+  - name: "hr-realtime-voice"
+    enabled: false
+    type: "openai_realtime"
+    datasource: "none"
+    adapter: "conversational"
+    implementation: "implementations.passthrough.conversational.ConversationalImplementation"
+    capabilities:
+      retrieval_behavior: "none"
+      supports_realtime_audio: true
+      supports_interruption: true
+    config:
+      realtime_model: "gpt-realtime"
+      realtime_voice: "marin"
+      enable_input_transcription: true
+      grounding_adapter: "intent-sql-sqlite-hr"
+      grounding_tool_name: "lookup_hr_information"
+      grounding_tool_description: "Look up employee, department, role, and HR facts."
+      grounding_max_rows: 3
+      grounding_max_answer_chars: 600

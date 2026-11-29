@@ -1,0 +1,90 @@
+"""
+Supabase Datasource Implementation
+"""
+
+import logging
+from ...base.base_datasource import BaseDatasource
+
+logger = logging.getLogger(__name__)
+
+
+class SupabaseDatasource(BaseDatasource):
+    """Supabase database datasource implementation."""
+    
+    @property
+    def datasource_name(self) -> str:
+        """Return the name of this datasource for config lookup."""
+        return 'supabase'
+    
+    async def initialize(self) -> None:
+        """Initialize the Supabase database connection."""
+        supabase_config = self.config.get('datasources', {}).get('supabase', {})
+        
+        try:
+            import psycopg
+            from psycopg.rows import dict_row
+        except ImportError as e:
+            self._client = None
+            self._initialized = False
+            raise RuntimeError("psycopg is required for SupabaseDatasource") from e
+
+        # Extract connection parameters
+        host = supabase_config.get('host', 'localhost')
+        port = supabase_config.get('port', 5432)
+        database = supabase_config.get('database', 'postgres')
+        username = supabase_config.get('username', 'postgres')
+        password = supabase_config.get('password', '')
+        sslmode = supabase_config.get('sslmode', 'require')  # Supabase requires SSL
+
+        try:
+            logger.debug(f"Initializing Supabase connection to {host}:{port}/{database}")
+
+            # Create connection
+            self._client = psycopg.connect(
+                host=host,
+                port=port,
+                dbname=database,
+                user=username,
+                password=password,
+                sslmode=sslmode,
+                row_factory=dict_row
+            )
+            
+            # Test the connection
+            cursor = self._client.cursor()
+            cursor.execute("SELECT version();")
+            version = cursor.fetchone()
+            cursor.close()
+            
+            if version:
+                logger.debug(f"Supabase connection successful: {version['version']}")
+            
+            self._initialized = True
+            
+        except Exception as e:
+            logger.error(f"Failed to connect to Supabase database: {e!s}")
+            logger.error(f"Connection details: {host}:{port}/{database} (user: {username})")
+            raise
+    
+    async def health_check(self) -> bool:
+        """Perform a health check on the Supabase connection."""
+        if not self._initialized or not self._client:
+            return False
+            
+        try:
+            cursor = self._client.cursor()
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+            cursor.close()
+            return True
+        except Exception as e:  # noqa: BLE001 - postgres driver boundary; health check must fail safe
+            logger.error(f"Supabase health check failed: {e}")
+            return False
+    
+    async def close(self) -> None:
+        """Close the Supabase connection."""
+        if self._client:
+            self._client.close()
+            self._client = None
+            self._initialized = False
+            logger.info("Supabase connection closed")

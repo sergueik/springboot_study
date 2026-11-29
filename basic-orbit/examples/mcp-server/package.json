@@ -1,0 +1,29 @@
+{
+  "name": "orbit-business-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sample Streamable HTTP MCP server for ORBIT mcp_clients.yaml testing.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "sla": "node src/sla-server.js",
+    "sla:dev": "node --watch src/sla-server.js",
+    "smoke": "node src/smoke-test.js",
+    "lint": "node --check src/server.js src/sla-server.js src/data.js src/smoke-test.js",
+    "build": "npm run lint && esbuild src/server.js src/sla-server.js --outdir=dist --bundle --platform=node --format=esm --packages=external"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@modelcontextprotocol/sdk": "^1.23.0",
+    "esbuild": "^0.25.0",
+    "express": "^5.1.0",
+    "pm2": "^5.4.3",
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
+

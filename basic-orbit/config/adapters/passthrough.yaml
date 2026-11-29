@@ -1,0 +1,133 @@
+# Passthrough/Conversational Adapters
+# These adapters provide conversational capabilities without retrieval
+# Includes voice chat, multilingual assistants, and local TTS options
+
+adapters:
+  - name: "simple-chat"
+    enabled: true
+    type: "passthrough"
+    datasource: "none"
+    adapter: "conversational"
+    implementation: "implementations.passthrough.conversational.ConversationalImplementation"
+    # Provider overrides (optional - use when you want different providers than global defaults)
+    inference_provider: "ollama_cloud"  # Override default inference provider
+    model: "gpt-oss:120b"         # Specific model for this adapter (default / fallback)
+    tts_provider: "openrouter"          # TTS provider for audio output (see tts.yaml)
+
+    # Optional generation parameter overrides - fall back to config/inference.yaml
+    # defaults for the resolved inference_provider when omitted. Useful since context
+    # windows vary widely across models (e.g. a small local LLM vs. Claude's 1M tokens).
+    # context_window: 200000  # Also reshapes the conversation-history token budget
+    # max_tokens: 4096
+    # temperature: 0.3         # Omitted automatically for models that reject it (e.g. gpt-5.x, o-series)
+    # effort: "low"            # Claude/OpenAI/Mistral/Gemini/xAI reasoning effort; ignored by providers that don't support it
+
+    # Optional: clients may request any of these models at runtime via the "model" field.
+    # If omitted, the adapter always uses the model defined above. Each entry may also
+    # carry its own optional temperature/max_tokens/context_window/effort overrides, which
+    # take precedence over the adapter-level overrides above for that request only (also
+    # reshapes the conversation-history token budget for that turn, same as context_window
+    # above).
+    allowed_models:
+      - name: "mistral"
+        provider: "mistral"
+        model: "mistral-small-2603"
+        context_window: 32768
+        max_tokens: 1024
+        effort: "none"          # Maps to reasoning_effort (none | high)
+      - name: "minimax-m3"
+        provider: "ollama_cloud"
+        model: "minimax-m3"
+        context_window: 1000000
+        max_tokens: 128000
+      - name: "grok-4.3"
+        provider: "xai"
+        model: "grok-4.3"
+        context_window: 1000000
+        max_tokens: 16000
+        effort: "low"           # Maps to reasoning_effort; ignored for models that don't support it (e.g. grok-4.3)
+      - name: "openai"
+        provider: "openai"
+        model: "gpt-5.4-mini"
+        context_window: 400000
+        max_tokens: 128000
+        effort: "low"           # Maps to reasoning_effort; ignored for non-reasoning models
+      - name: "gpt-oss:120b"
+        provider: "ollama_cloud"
+        model: "gpt-oss:20b"
+        context_window: 131072
+        max_tokens: 32768
+      - name: "claude-sonnet-5"
+        provider: "anthropic"
+        model: "claude-sonnet-5"
+        context_window: 1000000  # e.g. Claude's extended-context variant
+        max_tokens: 64000
+        effort: "low"           # Ignored for Claude models that don't support the effort parameter
+      - name: "gemini"
+        provider: "gemini"
+        model: "gemini-3.6-flash"
+        context_window: 1048576
+        max_tokens: 65536
+        effort: "low"           # Maps to thinking_level (minimal | low | medium | high)
+      - name: "nemotron-3-ultra"
+        provider: "openrouter"
+        model: "nvidia/nemotron-3-ultra-550b-a55b"
+        context_window: 1048576
+        max_tokens: 65536
+
+    # Capabilities: Pure passthrough - no retrieval
+    capabilities:
+      # ORBIT-only skills: auto-routed from natural language, NOT user-invokable.
+      # They're intentionally kept out of available_skills, so the / picker won't
+      # show them and an explicit skill=<name> for one of these is rejected.
+      auto_routable_skills:
+        - "Image"
+        - "Audio"
+        - "Video"
+        - "PDF"
+        - "Word"
+        - "Excel"
+        - "PowerPoint"
+        - "CSV"
+        - "Markdown"
+        - "web-search"
+      # Explicitly-invokable skills (via / picker or skill=). These are NOT
+      # auto-routable (retrieval/intent skills + the explicit mcp-agent skill),
+      # so they stay here to remain reachable at all.
+      available_skills:
+        - "mcp-agent"
+        - "Image"
+        - "HR"
+        - "business-analytics"
+        - "customer-orders"
+      supports_charts: true
+      retrieval_behavior: "none"         # No context retrieval (pure conversational)
+      formatting_style: "standard"       # Standard formatting (not used since no retrieval)
+      supports_file_ids: false           # Does not support file filtering
+      supports_session_tracking: false   # Does not need session tracking
+      requires_api_key_validation: true # No API key validation needed
+      requires_authenticated_user: false # Override auth.require_authenticated_user; leave off for this public chat adapter
+      # Surface reachable skills' routing_examples (e.g. "search the web for",
+      # "make a pdf of") as chat-input autocomplete suggestions. Since this adapter
+      # has no retriever templates of its own, autocomplete draws entirely on the
+      # routing_examples of the skills listed in auto_routable_skills/available_skills
+      # above, rather than on nl_examples. See docs/autocomplete-architecture.md.
+      supports_autocomplete: true
+      # Automatic skill intent detection: infer a skill (PDF, Image, web-search, ...)
+      # from plain natural language without the client sending skill=<name>.
+      # Requires skill_routing.auto_detect: true in config.yaml to take effect.
+      # NOTE: this adapter also has mcp_tools below — skill detection runs first,
+      # so a matched skill preempts the MCP loop for that turn (retrieval skills
+      # and mcp-agent are never auto-routed). See docs/adapters/auto-skill-intent-detection.md
+      auto_skill_routing: true
+      # Opportunistic MCP tool calling: the model may call these tools on any
+      # turn without the client sending skill:"mcp-agent" — no adapter swap,
+      # same thread throughout. Requires mcp_clients.enabled: true in
+      # config/mcp_clients.yaml AND allow_opportunistic: true on each server
+      # listed below (settable per server, or as a shared default).
+      # See docs/adapters/mcp-agent.md#opportunistic-mode.
+      mcp_tools: true
+      mcp_servers:
+        - "business-sample"
+        - "filesystem"
+        - "github"
