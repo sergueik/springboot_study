@@ -1,10 +1,15 @@
 ### Info
 
-The OfficeIMO – Free cross-platform Microsoft Word .NET library
+demo of the scenario [Inspect application objects and VBA](https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access#inspect-application-objects-and-vba)
+supported by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
+
+### Background
+
+The [OfficeIMO](https://officeimo.com/) – Free cross-platform Microsoft Word .NET library
 
 Assemblies for COM-free .NET app for creating, reading, editing, converting, rendering, and extracting Office, Visio, CHM, PDF, and other formants also including email, OneNote
 
-### Usage
+#### Download Dependencies
 
 To install [OfficeIMO Studio](https://officeimo.com/downloads):
 ```sh
@@ -77,7 +82,631 @@ curl -skLo ~/Downloads/officimo.excel.opendocument.3.1.0.zip https://www.nuget.o
 > NOTE: the earliers release on nuget is only 7/14/2026. The downnlevel __.Net Framework__ supported is __4.7.2__
 Based on age of the product and the timeline of their nuget package releases the team is quite likely be [vibe coders](https://en.wikipedia.org/wiki/Vibe_coding)
 
+### Build Container
+
+```sh
+docker pull mcr.microsoft.com/dotnet/sdk:8.0-alpine
+docker pull mcr.microsoft.com/dotnet/runtime:8.0-alpine
+```
+```sh
+export IMAGE=test
+docker build -f Dockerfile -t $IMAGE .
+```
+```text
+Step 1/12 : FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+ ---> 5e56dd94b4c2
+Step 2/12 : WORKDIR /source
+ ---> Running in 2714571de2f4
+Removing intermediate container 2714571de2f4
+ ---> a8e4428b0bf3
+Step 3/12 : ARG PROJECT=AccessVBAInspect
+ ---> Running in f28058550fc5
+Removing intermediate container f28058550fc5
+ ---> 1af4c139ac0d
+Step 4/12 : COPY example/${PROJECT}/${PROJECT}.csproj ./${PROJECT}/${PROJECT}.csproj
+ ---> b3763578e817
+Step 5/12 : RUN dotnet restore ./${PROJECT}/${PROJECT}.csproj --runtime linux-musl-x64
+ ---> Running in d164acb0de3d
+  Determining projects to restore...
+  Restored /source/AccessVBAInspect/AccessVBAInspect.csproj (in 50.38 sec).
+Removing intermediate container d164acb0de3d
+ ---> e4b2bffbcd9c
+Step 6/12 : COPY example ./
+ ---> 68f83cfab6ea
+Step 7/12 : WORKDIR /source/${PROJECT}
+ ---> Running in db8261d14ce9
+Removing intermediate container db8261d14ce9
+ ---> 44d2e4d30cfa
+Step 8/12 : RUN dotnet build -c Release -o /app
+ ---> Running in bfcdf2b98eb5
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  AccessVBAInspect -> /app/AccessVBAInspect.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.12
+Removing intermediate container bfcdf2b98eb5
+ ---> 11b5a10d645c
+Step 9/12 : RUN dotnet publish --no-self-contained --runtime linux-musl-x64  --configuration Release --output /app/linux-musl-x64 --no-restore
+ ---> Running in 96a6513f2989
+  AccessVBAInspect -> /source/AccessVBAInspect/bin/Release/net8.0/linux-musl-x64/AccessVBAInspect.dll
+  AccessVBAInspect -> /app/linux-musl-x64/
+Removing intermediate container 96a6513f2989
+ ---> 3c5e71831670
+Step 10/12 : FROM mcr.microsoft.com/dotnet/runtime:8.0-alpine AS publish
+ ---> 3fa529c25dbf
+Step 11/12 : WORKDIR /app
+ ---> Running in bf72f0ebf538
+Removing intermediate container bf72f0ebf538
+ ---> 0a4c21842cc4
+Step 12/12 : COPY --from=build /app .
+ ---> 46f28d9ce673
+Successfully built 46f28d9ce673
+Successfully tagged test:latest
+```
+* if you like to use upstream project fixture
+```sh
+git clone --depth 1 https://github.com/EvotecIT/OfficeIMO ../OfficeIMO
+find ../OfficeIMO/ -iname '*.accdb'
+cp ../OfficeIMO/OfficeIMO.Access.Tests/Fixtures/Application/objects-ace12.accdb application.accdb
+```
+```sh
+export IMAGE=test
+export WORKDIR=$(pwd)
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
+```
+
+
+```sh
+export IMAGE=test
+export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
+export WORKDIR=/c/Users/${USERNAME}/data
+cp application.accdb ${WORKDIR}
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect --help
+```
+
+```text
+Description:
+  Examine Access file. Extract Modules, Queries, References, Forms
+
+Usage:
+  AccessVBAInspect <files>... [options]
+
+Arguments:
+  <files>  files to examine
+
+Options:
+  --extract <extract>  Content to extract. Specify additional content by
+                       repetition. Accepted values:
+                       Modules,Forms,Queries,References
+  -?, -h, --help       Show help and usage information
+  --version            Show version information
+
+```
+
+```sh
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect application.accdb --extract Forms --extract Queries --extract Modules
+```
+```text
+AccessVBAInspect Exctacting: Forms,Queries,Modules
+Modules:
+Attribute VB_Name = "FixtureModule"
+Option Compare Database
+
+Option Compare Database
+Option Explicit
+
+Public Function FixtureValue() As Long
+  FixtureValue = 42
+End Function
+
+Public Function FixtureDescription() As String
+  FixtureDescription = "Generated by PowerShell COM automation"
+End Function
+
+Forms:
+Form1:
+Forms/0/Blob: 1788 bytes
+Forms/0/TypeInfo: 123 bytes
+Forms/0/BlobDelta: 0 bytes
+Forms/0/PropData: 13 bytes
+Queries:
+Query: qdfNew
+SELECT Id, FixtureName, FixtureValue
+FROM [FixtureTable];
+Query: ~sq_fForm1
+SQL unavailable
+Status: Success
+```
+
+
+### Fixtures
+
+|Fixture|Contents|Extraction target|
+|-------|--------|-----------------|
+|`basic.accdb`|One table, one form|Object inventory|
+|`broken.accdb`|Module, Database with error|Object inventory|
+|`vba.accdb`|Standard module, functions|VBA source|
+|`references.accdb`|VBA project references|GUIDs, versions, paths|
+|`controls.accdb`|Form with textbox, button, label|Control metadata|
+|`queries.accdb`|Select, parameter, action queries|Query definitions|
+|`relationships.accdb`|Two related tables|Relationship metadata|
+
+The generator script can run from Powershell ISE or in console
+
+```powershell
+. .\generate_fixture.ps1
+```
+
+```
+export IMAGE=test
+export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
+export WORKDIR=/c/Users/${USERNAME}/data
+cp ~/Downloads/generated-fixture.accdb ${WORKDIR}/application.accdb
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
+```
+```text
+export IMAGE=test
+export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
+export WORKDIR=/c/Users/${USERNAME}/data
+cp application.accdb ${WORKDIR}
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
+
+```
+```text
+Created: C:\Users\sergueik\AppData\Local\Temp\generated-fixture.accdb
+```
+when run this pops the confirmation from Access applicaton:
+
+![Capture Confirmation](screenshots/capture-confirmation.png) litreally offering
+
+```text
+Save As
+Module Name:
+FixtureModule
+```
+
+and refusing to close until confirmed. Confirm the dialog. The notes below apply to when the dialog is not confirmed but `msaccess.exe` is forcibly closed
+
+the file is locked
+
+```cmd
+pushd %TEMP%
+copy generated-fixture.accdb e:\
+The process cannot access the file because it is being used by another process.
+        0 fimle(s) copied.
+
+```
+
+killing the Access makes file possible to copy, and opening  it again confirms it is still featuring FixtureTable and Form1
+![Capure Access](screenshots/capture-access.png)
+but the file is probably corrupt:
+
+
+```sh
+base64 -d < fixtures/broken.accdb.base64 > $WORKDIR/broken.accdb
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect broken.accdb --extract Modules --extract Forms --extract Forms  --extract Queries
+```
+```text
+File: /data/broken.accdb
+Extract: 4 targets
+Unhandled exception: System.IO.InvalidDataException: Native Access table row count disagrees with its owned live records.
+   at OfficeIMO.Access.AccessNativeRowCursor.ReadCore(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeRowCursor.cs:line 46
+   at OfficeIMO.Access.AccessNativeRowCursor.Read(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeRowCursor.cs:line 31
+   at OfficeIMO.Access.AccessNativeDatabase.ReadAceStorage(AccessNativeTable table, Dictionary`2 streams, CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.ApplicationStorage.cs:line 21
+   at OfficeIMO.Access.AccessNativeDatabase.ReadApplicationStorage(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.ApplicationStorage.cs:line 11
+   at OfficeIMO.Access.AccessNativeDatabase.LoadApplicationObjects(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.Application.cs:line 17
+   at OfficeIMO.Access.AccessNativeDatabase.LoadCatalog(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.Catalog.cs:line 71
+   at OfficeIMO.Access.AccessDocument.FromBytes(Byte[] bytes, AccessLoadOptions options, CancellationToken cancellationToken, String path) in /_/OfficeIMO.Access/AccessDocument.Lifecycle.cs:line 54
+   at OfficeIMO.Access.AccessDocument.Load(String path, AccessLoadOptions options, CancellationToken cancellationToken) in /_/OfficeIMO.Access/AccessDocument.Lifecycle.cs:line 64
+   at AccessVBAInspect.Program.InspectFiles(FileInfo[] files, ExtractionTarget[] targets) in /source/AccessVBAInspect/Program.cs:line 25
+   at AccessVBAInspect.Program.<>c__DisplayClass1_0.<Main>b__0(ParseResult parseResult) in /source/AccessVBAInspect/Program.cs:line 70
+   at System.CommandLine.Invocation.AnonymousSynchronousCommandLineAction.Invoke(ParseResult parseResult)
+   at System.CommandLine.Invocation.InvocationPipeline.Invoke(ParseResult parseResult)
+Status: Error
+```
+alternatively
+```sh
+base64 -d < fixtures/broken.accdb.base64 > $WORKDIR/broken.accdb
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect broken.accdb --extract Modules --extract Forms --extract Forms  --extract Queries
+```
+```text
+File: /data/broken.accdb
+Extract: 4 targets
+Unhandled exception: System.InvalidOperationException: Failed to calculate the result.
+ ---> System.IO.InvalidDataException: Native Access table row count disagrees with its owned live records.
+   at OfficeIMO.Access.AccessNativeRowCursor.ReadCore(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeRowCursor.cs:line 46
+   at OfficeIMO.Access.AccessNativeRowCursor.Read(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeRowCursor.cs:line 31
+   at OfficeIMO.Access.AccessNativeDatabase.ReadAceStorage(AccessNativeTable table, Dictionary`2 streams, CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.ApplicationStorage.cs:line 21
+   at OfficeIMO.Access.AccessNativeDatabase.ReadApplicationStorage(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.ApplicationStorage.cs:line 11
+   at OfficeIMO.Access.AccessNativeDatabase.LoadApplicationObjects(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.Application.cs:line 17
+   at OfficeIMO.Access.AccessNativeDatabase.LoadCatalog(CancellationToken cancellation) in /_/OfficeIMO.Access/Native/AccessNativeDatabase.Catalog.cs:line 71
+   at OfficeIMO.Access.AccessDocument.FromBytes(Byte[] bytes, AccessLoadOptions options, CancellationToken cancellationToken, String path) in /_/OfficeIMO.Access/AccessDocument.Lifecycle.cs:line 54
+   at OfficeIMO.Access.AccessDocument.Load(String path, AccessLoadOptions options, CancellationToken cancellationToken) in /_/OfficeIMO.Access/AccessDocument.Lifecycle.cs:line 64
+   at AccessVBAInspect.Program.InspectFiles(FileInfo[] files, ExtractionTarget[] targets) in /source/AccessVBAInspect/Program.cs:line 29
+   --- End of inner exception stack trace ---
+   at AccessVBAInspect.Program.InspectFiles(FileInfo[] files, ExtractionTarget[] targets) in /source/AccessVBAInspect/Program.cs:line 59
+   at AccessVBAInspect.Program.<>c__DisplayClass1_0.<Main>b__0(ParseResult parseResult) in /source/AccessVBAInspect/Program.cs:line 83
+   at System.CommandLine.Invocation.AnonymousSynchronousCommandLineAction.Invoke(ParseResult parseResult)
+   at System.CommandLine.Invocation.InvocationPipeline.Invoke(ParseResult parseResult)
+Status: Error
+```
+after repair and compact in Access the error disappears
+
+
+```sh
+docker run -it -w  /source/AccessVBAInspect -v /c/Users/$USERNAME/data:/source/AccessVBAInspect test /app/AccessVBAInspect
+```
+```text
+Form1:
+Forms/0/Blob: 1616 bytes
+Forms/0/TypeInfo: 68 bytes
+Forms/0/BlobDelta: 0 bytes
+Forms/0/PropData: 13 bytes
+stdole: *\G{00020430-0000-0000-C000-000000000046}#2.0#0#C:\Windows\System32\stdole2.tlb#OLE Automation
+DAO: *\G{4AC9E1DA-5BAD-4AC7-86E3-24F4CDCECA28}#c.0#0#C:\Program Files\Common Files\Microsoft Shared\OFFICE15\ACEDAO.DLL#Microsoft Office 15.0 Access database engine Object Library
+```
+
+
+```sh
+export WORKDIR=/c/Users/${USERNAME}/data
+
+curl -skLo $WORKDIR/Access_Example_VBA.accdb https://github.com/Access-projects/
+```
+```text
+Access-examples/raw/refs/heads/master/Access_Example_VBA.accdb
+```sh
+ls -hl $WORKDIR/Access_Example_VBA.accdb
+```
+```text
+-rw-r--r-- 1 kouzm 197609 3.3M Nov 29 18:19 /c/Users/kouzm/Data/Access_Example_VBA.accdb
+```
+```sh
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect Access_Example_VBA.accdb --extract Modules --extract Forms --extract Forms  --extract Queries | tee result.txt
+```
+or run Program version:
+
+```cmd
+cd program\Program\bin\Debug
+copy %USERPROFILE%\Data\Access_Example_VBA.accdb .
+.\AccessVBAInspect.exe -inputfile=Access_Example_VBA.accdb -extract=Forms,Modules,Queries 2> result.txt
+```
+
+```text
+Opened 1977 bytes: 254 streams
+33 Modules:
+Attribute VB_Name = "modFileFunctions"
+Option Compare Database
+'--------------------------------------------------------------------------------------------------------------------
+' Purpose:              Creates a filter string from the passed in arguments.
+'
+' Ver.  Date            Author              Details
+' 1.00  01-JAN-2001     Microsoft           Initial version.
+'--------------------------------------------------------------------------------------------------------------------
+Option Explicit
+
+'API Functions
+Private Declare Function GetOpenFileName Lib "comdlg32.dll" Alias _
+    "GetOpenFileNameA" (pOpenfilename As OPENFILENAME) As Boolean
+...
+// 10K omitted
+59 Queries:
+Query: ~sq_c220_Location_List_dst~sq_ccboTRAP_TYPE_ID
+SELECT TRAP_TYPE_TB.TRAP_TYPE_ID, TRAP_TYPE_TB.TRAP_TYPE_NAME
+FROM [TRAP_TYPE_TB]
+ORDER BY TRAP_TYPE_TB.TRAP_TYPE_NAME;
+Query: ~sq_czzz210_Trap_Pull_Data_Entry_frm~sq_csfr211_Pull_List_sfr
+SELECT TRAP_PULL_TB.*
+FROM [TRAP_PULL_TB]
+WHERE (((TRAP_PULL_TB.TRAP_PULL_DATE)=Forms![210_Trap_Pull_dst]!txtTRAP_PULL_DATE));
+Query: ~sq_d510~sq_dChild52
+SQL unavailable
+Query: ~sq_d510~sq_dChild55
+SQL unavailable
+...
+13 Forms:
+001_About_frm: 
+Forms/12/Blob: 167568 bytes
+Forms/12/PropData: 22 bytes
+Forms/12/TypeInfo: 620 bytes
+Forms/12/BlobDelta: 0 bytes
+002_Splash_Screen_frm: 
+Forms/8/Blob: 160169 bytes
+Forms/8/PropData: 22 bytes
+Forms/8/TypeInfo: 217 bytes
+Forms/8/BlobDelta: 0 bytes
+...
+```
+
+### Build Console Appication
+
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg  
+curl -skLo ~/Downloads/OfficeIMO.Core.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Core.3.6.0.nupkg
+curl -skLo ~/Downloads/OfficeIMO.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.3.6.0.nupkg
+```
+```sh
+unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
+```
+```text
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      483  2026-11-06 10:53   _rels/.rels
+     1463  2026-11-06 10:53   OfficeIMO.Access.nuspec
+     4670  2026-11-05 10:20   CAPABILITIES.md
+     6956  2026-11-05 10:20   OfficeIMO.png
+    17606  2026-11-05 10:20   README.md
+    29896  2026-11-05 10:20   SUPPORT.md
+     5705  2026-11-05 10:20   operations.json
+     1084  2026-11-05 10:21   Licenses/Polyfill-LICENSE.txt
+   291808  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.xml
+   297440  2026-11-06 09:53   lib/net472/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/net472/OfficeIMO.Access.xml
+   291808  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.xml
+   296928  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.xml
+      780  2026-11-06 10:53   [Content_Types].xml
+      783  2026-11-06 10:53   package/services/metadata/core-properties/nuget.psmdcp
+    13114  2026-11-06 11:04   .signature.p7s
+
+```
+```sh
+rm -fr ../packages/OfficeIMO*
+mkdir -p ../packages/{OfficeIMO.Access,OfficeIMO.Core,OfficeIMO}.3.6.0
+unzip -u ~/Downloads/OfficeIMO.Access.3.6.0.nupkg lib/net472/OfficeIMO.Access.dll -d ../packages/OfficeIMO.Access.3.6.0
+unzip -u ~/Downloads/OfficeIMO.3.6.0.nupkg lib/net472/OfficeIMO.dll -d ../packages/OfficeIMO.3.6.0
+unzip -u ~/Downloads/OfficeIMO.Core.3.6.0.nupkg lib/net472/OfficeIMO.Core.dll -d ../packages/OfficeIMO.Core.3.6.0
+find ../packages -type f
+```
+```
+../packages/NUnit.2.6.4/lib/nunit.framework.dll
+../packages/NUnit.2.6.4/lib/nunit.framework.xml
+../packages/NUnit.2.6.4/license.txt
+../packages/NUnit.2.6.4/NUnit.2.6.4.nupkg
+../packages/OfficeIMO.3.6.0/lib/net472/OfficeIMO.dll
+../packages/OfficeIMO.Access.3.6.0/lib/net472/OfficeIMO.Access.dll
+../packages/OfficeIMO.Core.3.6.0/lib/net472/OfficeIMO.Core.dll
+../packages/repositories.config
+```
+Run in console, or in debugger
+
+```cmd
+AccessVBAInspect.exe -help
+```
+```text
+Usage: AccessVBAInspect -extract=[Modules,Forms,Queries,References] -inputfile=<filename> -outputfile=<filename>
+```
+```cmd
+AccessVBAInspect.exe -inputfilename=application.accdb -extract=Modules,Forms,Queries
+```
+```text
+Opened 1079 bytes: 16 streams
+Modules:
+Attribute VB_Name = "FixtureModule"
+Option Compare Database
+
+Option Compare Database
+Option Explicit
+
+Public Function FixtureValue() As Long
+  FixtureValue = 42
+End Function
+
+Public Function FixtureDescription() As String
+  FixtureDescription = "Generated by PowerShell COM automation"
+End Function
+
+stdole: *\G{00020430-0000-0000-C000-000000000046}#2.0#0#C:\Windows\System32\stdole2.tlb#OLE Automation
+DAO: *\G{4AC9E1DA-5BAD-4AC7-86E3-24F4CDCECA28}#c.0#0#C:\Program Files\Common Files\Microsoft Shared\OFFICE15\ACEDAO.DLL#Microsoft Office 15.0 Access database engine Object Library
+Forms:
+Form1: 
+Forms/0/Blob: 1788 bytes
+Forms/0/TypeInfo: 123 bytes
+Forms/0/BlobDelta: 0 bytes
+Forms/0/PropData: 13 bytes
+Queries:
+Query: qdfNew
+SELECT Id, FixtureName, FixtureValue
+FROM [FixtureTable];
+Query: ~sq_fForm1
+SQL unavailable
+```
+### Bookkeeping
+
+```sh
+find program -type f -iname '*cs' |xargs -IX sh -c 'iconv -c -f UTF-8 -t ASCII $0 > /tmp/$(basename $0) ; mv /tmp/$(basename $0) $0;' X
+```
+```
+find program -type f -iname '*.cs' -exec sh -c '
+  for f do
+    iconv -c -f UTF-8 -t ASCII "$f" > "$f.tmp" &&
+    mv "$f.tmp" "$f"
+  done
+' sh {} +
+```
+
+### Misc.
+#### Background: Why Opening an old Access application can feel like stepping through a time portal.
+
+#### The Rise, Fall, and Survival of Microsoft's Business Application Empires
+
+#### A short history of Visual Basic, FoxPro, and Microsoft Access
+
+*Or: How three different visions of Windows business computing fought for a place in the enterprise — and how one of them managed to survive.*
+
+#### Prologue: When Windows became a business platform
+
+There was a time when building a Windows business application was a serious undertaking.
+
+The operating system provided the stage, but the tools for turning business requirements into working software were still evolving. Companies needed databases, accounting systems, inventory applications, customer-management solutions, reporting tools, and countless specialized applications that did not fit neatly into the offerings of large software vendors.
+
+Microsoft would eventually become the center of this universe. But the road to that position was neither straightforward nor particularly peaceful.
+
+Three technologies would play important roles in this transformation: Visual Basic, FoxPro, and Access.
+
+They were not interchangeable products. They represented different philosophies of application development, different technical strengths, and different communities of developers.
+
+Their stories are worth examining together.
+
+#### Act I: Visual Basic — The democratization of Windows development
+
+Visual Basic arrived at a remarkable moment.
+
+Windows was becoming an increasingly important business computing environment, but traditional Windows programming was demanding. Developers had to deal with APIs, message loops, resource management, and a considerable amount of infrastructure before producing anything useful.
+
+Visual Basic changed the economics of that process.
+
+Suddenly, a developer could place a button on a form, attach an event handler, connect application logic, and produce a working graphical application without first mastering the entire Windows programming model.
+
+The Visual Basic development environment made application construction almost theatrical: controls appeared on the screen, properties could be adjusted interactively, and code brought the interface to life.
+
+It was not merely a programming language. It was a new working relationship between the developer and the operating system.
+
+Visual Basic became an enormous success. It enabled professional developers, departmental programmers, consultants, and technically inclined business users to build applications at a pace that had previously been difficult to achieve.
+
+Then came the next revolution.
+
+The arrival of the .NET platform changed the landscape. Classic Visual Basic, particularly the enormously popular VB6 generation, was not simply carried forward unchanged. Developers faced a migration to a new runtime, a new framework, and a different programming model.
+
+The language survived in the form of VB.NET, but the old development ecosystem never quite retained its original identity.
+
+The story of Visual Basic is therefore both a triumph and a cautionary tale: a technology can transform an industry and still lose the particular form in which its community first learned to love it.
+
+#### Act II: FoxPro — The formidable contender
+
+FoxPro came from a different tradition.
+
+Its roots were in the xBase database world, where data processing, indexing, querying, and business-oriented application development were central concerns.
+
+It was not merely a convenient way to display records in a graphical interface. It was a serious development environment for building data-intensive applications.
+
+Microsoft's acquisition of Fox Software brought FoxPro into its portfolio. Over time, Visual FoxPro developed into a sophisticated environment combining database capabilities, an object-oriented programming model, and Windows application development.
+
+For organizations that understood its strengths, FoxPro was an extremely productive platform.
+
+It could support substantial business applications, often with relatively modest infrastructure requirements.
+
+But technical capability and corporate destiny are two different things.
+
+Microsoft's strategic direction increasingly centered on other platforms and technologies. Visual FoxPro eventually reached the end of its development lifecycle.
+
+The product did not disappear because its users suddenly stopped finding it useful. Its installed base and the continued existence of legacy applications tell a more complicated story.
+
+FoxPro's fate illustrates an uncomfortable truth about enterprise software:
+
+**A product can be technically successful, commercially useful, and deeply embedded in business operations — and still lose its place in the vendor's future strategy.**
+
+For developers maintaining older business systems, that distinction is not academic. It determines how long the software must continue to work, how its data must be preserved, and what happens when the original development environment is no longer available.
+
+#### Act III: Microsoft Access — From underdog to business application workhorse
+
+Access had a different trajectory.
+
+Its initial proposition was relatively approachable: provide users with a desktop relational database and an integrated environment for creating queries, forms, reports, and applications.
+
+What initially looked like a convenient database tool gradually became something much more consequential.
+
+Access combined several capabilities that were traditionally distributed across different products:
+
+- Relational database management.
+- A visual query designer.
+- Form-based user interfaces.
+- Report generation.
+- Application logic through Visual Basic for Applications.
+- Integration with the wider Microsoft Office environment.
+
+This combination was exceptionally powerful.
+
+A business user could begin with a collection of tables and queries, add forms for data entry, construct reports, and gradually turn the database into a working departmental application.
+
+A sufficiently experienced developer could take the same environment considerably further.
+
+Access became a bridge between the individual productivity tool and the conventional enterprise application.
+
+It was particularly effective in the space between a spreadsheet and a large centralized information system — a space occupied by an astonishing number of real business processes.
+
+That is perhaps its most important historical achievement.
+
+Access did not need to replace every enterprise platform. It needed to make the construction of useful business applications accessible to a much larger population of people.
+
+And it did.
+
+#### Act IV: The long afterlife of business software
+
+There is a recurring pattern in enterprise computing.
+
+A vendor announces a new direction. Development tools change. Runtimes become obsolete. Support policies evolve. Products disappear from marketing materials.
+
+But business applications do not necessarily disappear with them.
+
+The organization still needs the inventory application. The accounting department still needs its reporting database. The operational team still relies on the custom workflow built years earlier.
+
+The original developer may have retired. The documentation may be incomplete. The source code may exist in an old repository, on a network share, or on a workstation nobody wants to reboot.
+
+The application nevertheless remains part of the business.
+
+This is where the history of Visual Basic, FoxPro, and Access becomes relevant to modern software engineering.
+
+Their legacy is not confined to nostalgia or historical curiosity. It survives in the files, databases, macros, forms, reports, and automation artifacts that organizations still need to understand.
+
+#### Epilogue: Why OfficeIMO matters
+
+The OfficeIMO project approaches this legacy from a practical engineering perspective.
+
+Microsoft Office documents are not simply passive containers of text. They can contain structured information, executable logic, application metadata, embedded objects, and references to other parts of the Office ecosystem.
+
+A spreadsheet may contain VBA modules. An Access database may contain forms, queries, references, and application code. A document or presentation may carry more information than is immediately visible to its reader.
+
+Understanding these artifacts is an important part of preserving institutional knowledge.
+
+The goal is not to resurrect every obsolete development environment or reproduce every historical application.
+
+It is to make the accumulated knowledge accessible.
+
+Extraction, inspection, inventory, and conversion provide a path from undocumented legacy artifacts toward something that can be searched, analyzed, documented, and eventually maintained.
+
+In that sense, OfficeIMO is working on a problem created by the very success of the Microsoft business application ecosystem.
+
+Millions of useful solutions were built. Many outlived their original developers and sometimes even their original platforms.
+
+The software may be old.
+
+The business knowledge trapped inside it is not.
+
+**The history of these technologies is therefore not simply a story of products that rose and fell. It is a story of applications that survived their creators, their development environments, and sometimes their vendors' strategic decisions.**
+
+And those applications are still waiting to be understood.
+
+The real subject is Microsoft's extraordinary strategic turbulence around the turn of the millennium — and Visual Basic as one of the earliest casualties of Microsoft's attempt to reinvent almost everything at once
+
+
+Microsoft was exceptionally capable of creating successful technology, but during this period it was also exceptionally capable of abandoning successful technology in pursuit of something that was supposed to be even better.
+
+
+the success of .NET as a technology platform does not establish the success of Microsoft's transition strategy for the people and businesses invested in Visual Basic.
+
+Those are two different measures, and I was conflating them.
+
+You are also making a stronger accusation than simply saying Microsoft discontinued an old product:
+
+Microsoft took a productive ecosystem, decided that its future did not fit the new architectural vision, and effectively told its participants that they would have to find their own way into the new world.
+
+The fact that Microsoft gave the replacement the name Visual Basic .NET arguably made the break more painful. It suggested continuity while changing important assumptions about the language, runtime, programming model, and application architecture.
+
 
 ### See Also:
 
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
+  * https://github.com/VerifyTests/Verify.OfficeIMO
+ 
+  * [Microsoft Access Examples](https://github.com/Access-projects/Access-examples) - examples of VBA, queries, macros, forms, reports and ribbon XML in an Microsoft Access database file
+
+----
+
+### Author
+[Serguei Kouzmine](kouzmine_serguei@yahoo.com)
