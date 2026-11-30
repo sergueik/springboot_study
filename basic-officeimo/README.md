@@ -354,7 +354,7 @@ DAO: *\G{4AC9E1DA-5BAD-4AC7-86E3-24F4CDCECA28}#c.0#0#C:\Program Files\Common Fil
 ```sh
 export WORKDIR=/c/Users/${USERNAME}/data
 
-curl -skLo $WORKDIR/Access_Example_VBA.accdb https://github.com/Access-projects/
+curl -skLo $WORKDIR/Access_Example_VBA.accdb https://github.com/Access-projects/Access-examples/raw/refs/heads/master/Access_Example_VBA.accdb
 ```
 ```text
 Access-examples/raw/refs/heads/master/Access_Example_VBA.accdb
@@ -363,6 +363,13 @@ ls -hl $WORKDIR/Access_Example_VBA.accdb
 ```
 ```text
 -rw-r--r-- 1 kouzm 197609 3.3M Nov 29 18:19 /c/Users/kouzm/Data/Access_Example_VBA.accdb
+```
+```sh
+file $WORKDIR/Access_Example_VBA.accdb 
+```
+```text
+Access_Example_VBA.accdb: Microsoft Access Database
+
 ```
 ```sh
 docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect Access_Example_VBA.accdb --extract Modules --extract Forms --extract Forms  --extract Queries | tee result.txt
@@ -531,7 +538,29 @@ find program -type f -iname '*.cs' -exec sh -c '
 ```
 
 ### Misc.
-#### Background: Why Opening an old Access application can feel like stepping through a time portal.
+
+**Background**: Why Opening an old Access application can feel like stepping through a time portal.
+
+__Microsoft Access__ was marketed primarily as a desktop database for business users. Yet, looking beneath the surface, it reveals something much closer to a fully integrated development environment — debugger, report designer, table designer, forms, queries, and programmable application logic.
+
+Access is an especially interesting survivor.
+
+It retains much of the philosophy of the FoxPro/dBASE era: the database is not just a storage engine; it is the application, its interface, its reporting system, and often its business logic
+
+Underneath the apparently unremarkable desktop database may be a considerable amount of intellectual property: years of accumulated business knowledge, operational decisions, data relationships, and executable logic
+
+Access was essentially an IDE for a non-programmer target audience, without necessarily calling itself an IDE
+
+![Capture Access Debugger in Action](screenshots/capture-access-ide.png)
+
+executable application logic, inspection, and troubleshooting
+
+
+![Capture Access Report Bulder in Action](screenshots/capture-access-report-builder.png)
+visual construction of application output
+
+![Capture Access Table Designer in Action](screenshots/capture-access-table-designer.png)
+structural design of the underlying data model
 
 #### The Rise, Fall, and Survival of Microsoft's Business Application Empires
 
