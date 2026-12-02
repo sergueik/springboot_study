@@ -99,7 +99,6 @@ namespace Program {
 								property.Name,
 								property.PropertyType.Name));
 						}
-
 						foreach (AccessStorageStream stream in obj.Streams)
 							Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
 					}

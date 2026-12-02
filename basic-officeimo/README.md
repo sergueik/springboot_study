@@ -19,79 +19,6 @@ The [OfficeIMO](https://officeimo.com/) – Free cross-platform Microsoft Word .
 
 Assemblies for COM-free .NET app for creating, reading, editing, converting, rendering, and extracting Office, Visio, CHM, PDF, and other formants also including email, OneNote
 
-#### Download Dependencies
-
-To install [OfficeIMO Studio](https://officeimo.com/downloads):
-```sh
-curl -skLo ~/Downloads/offesimo-stidio.deb https://github.com/EvotecIT/OfficeIMO/releases/download/Studio-v0.1.9767/officeimo-studio_0.1.9767_amd64.deb
-```
-
-To install Nuget dependencies (preserve the original filename - this may be reconsidered if your tool chain requires `.zip` extension):
-
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Chm.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Chm.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Chm.Markdown.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Chm.Markdown.3.6.0.nupkg
-``` 
-
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Word.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Word.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.PowerPoint.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.PowerPoint.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Excel.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg  
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Pdf.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Pdf.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Visio.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Visio.3.6.0.nupkg
-```
-
-```sh
-curl -skLo ~/Downloads/OfficeIMO-v3.6.0-src.tar.gz https://github.com/EvotecIT/OfficeIMO/archive/refs/tags/OfficeIMO-v3.6.0.tar.gz
-```
-
-```sh
-unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
-```
-```text
-  Length      Date    Time    Name
----------  ---------- -----   ----
-      483  2026-11-06 10:53   _rels/.rels
-     1463  2026-11-06 10:53   OfficeIMO.Access.nuspec
-     4670  2026-11-05 10:20   CAPABILITIES.md
-     6956  2026-11-05 10:20   OfficeIMO.png
-    17606  2026-11-05 10:20   README.md
-    29896  2026-11-05 10:20   SUPPORT.md
-     5705  2026-11-05 10:20   operations.json
-     1084  2026-11-05 10:21   Licenses/Polyfill-LICENSE.txt
-   291808  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.xml
-   297440  2026-11-06 09:53   lib/net472/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/net472/OfficeIMO.Access.xml
-   291808  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.xml
-   296928  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.xml
-      780  2026-11-06 10:53   [Content_Types].xml
-      783  2026-11-06 10:53   package/services/metadata/core-properties/nuget.psmdcp
-    13114  2026-11-06 11:04   .signature.p7s
-
-```
-alternatively pull the dependency from nuget or its mirror - this may give slightly older versions:
-```sh
-curl -skLo ~/Downloads/officimo.excel.opendocument.3.1.0.zip https://www.nuget.org/api/v2/package/OfficeIMO.Excel.OpenDocument/3.1.0
-```
-> NOTE: the earliers release on nuget is only 7/14/2026. The downnlevel __.Net Framework__ supported is __4.7.2__
-Based on age of the product and the timeline of their nuget package releases the team is quite likely be [vibe coders](https://en.wikipedia.org/wiki/Vibe_coding)
-
 ### Build Container
 
 ```sh
@@ -795,6 +722,7 @@ Reports/6/TypeInfo: 694 bytes
 Reports/6/BlobDelta: 0 bytes
 ...
 ```
+<<<<<<< HEAD
 ### Metaphor
 ```vbscript
   try {
@@ -959,6 +887,149 @@ The anticipated concentration of generic technical automation, relative to genui
 Access and Excel artifacts present a different opportunity. Although these are also legacy or retired platforms, their schemas, queries, VBA modules, macros, formulas and relationships often expose business concepts and operational rules much closer to the surface.
 
 Consequently, there is a stronger case for accelerating their inventory and maximizing the breadth of static extraction. The objective is to capture potentially valuable institutional knowledge while it remains accessible, independently of whether the original execution platforms are retained.
+=======
+### Shell
+
+In Microsoft Access VBA, the DoCmd object runs built-in Access actions—such as opening forms, closing windows, running SQL queries, and navigating records—from code. You call methods using the syntax DoCmd.MethodName [arguments]
+
+#### Download Dependencies
+
+To install [OfficeIMO Studio](https://officeimo.com/downloads):
+```sh
+curl -skLo ~/Downloads/offesimo-stidio.deb https://github.com/EvotecIT/OfficeIMO/releases/download/Studio-v0.1.9767/officeimo-studio_0.1.9767_amd64.deb
+```
+
+To install Nuget dependencies (preserve the original filename - this may be reconsidered if your tool chain requires `.zip` extension):
+
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Chm.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Chm.3.6.0.nupkg
+```
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Chm.Markdown.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Chm.Markdown.3.6.0.nupkg
+``` 
+
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Word.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Word.3.6.0.nupkg
+```
+```sh
+curl -skLo ~/Downloads/OfficeIMO.PowerPoint.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.PowerPoint.3.6.0.nupkg
+```
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Excel.3.6.0.nupkg
+```
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg  
+```
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Pdf.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Pdf.3.6.0.nupkg
+```
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Visio.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Visio.3.6.0.nupkg
+```
+
+```sh
+curl -skLo ~/Downloads/OfficeIMO-v3.6.0-src.tar.gz https://github.com/EvotecIT/OfficeIMO/archive/refs/tags/OfficeIMO-v3.6.0.tar.gz
+```
+
+```sh
+unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
+```
+```text
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      483  2026-11-06 10:53   _rels/.rels
+     1463  2026-11-06 10:53   OfficeIMO.Access.nuspec
+     4670  2026-11-05 10:20   CAPABILITIES.md
+     6956  2026-11-05 10:20   OfficeIMO.png
+    17606  2026-11-05 10:20   README.md
+    29896  2026-11-05 10:20   SUPPORT.md
+     5705  2026-11-05 10:20   operations.json
+     1084  2026-11-05 10:21   Licenses/Polyfill-LICENSE.txt
+   291808  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.xml
+   297440  2026-11-06 09:53   lib/net472/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/net472/OfficeIMO.Access.xml
+   291808  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.xml
+   296928  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.dll
+    84341  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.xml
+      780  2026-11-06 10:53   [Content_Types].xml
+      783  2026-11-06 10:53   package/services/metadata/core-properties/nuget.psmdcp
+    13114  2026-11-06 11:04   .signature.p7s
+
+```
+alternatively pull the dependency from nuget or its mirror - this may give slightly older versions:
+```sh
+curl -skLo ~/Downloads/officimo.excel.opendocument.3.1.0.zip https://www.nuget.org/api/v2/package/OfficeIMO.Excel.OpenDocument/3.1.0
+```
+> NOTE: the earliers release on nuget is only 7/14/2026. The downnlevel __.Net Framework__ supported is __4.7.2__
+Based on age of the product and the timeline of their nuget package releases the team is quite likely be [vibe coders](https://en.wikipedia.org/wiki/Vibe_coding)
+
+### Troubleshooting
+
+The `$access.CurrentDb()` in VB Script  powershell script looks like an 
+ordinary method call, but it crosses several COM boundaries, 
+one of those boundaries involves __Data Access Objects__ (__DAO__), 
+not just the `Access.Application` __Access Automation__ object .
+
+The error observed:
+```text
+0x80029C4A  TYPE_E_CANTLOADLIBRARY
+Error loading type library / DLL
+```
+
+is particularly revealing. NOTE the error does not capture the name of the missing DLL - 
+one has to write custom code to find out.
+
+It usually means that COM has found a type-library registration  - 
+
+```text
+
+    Hive: HKEY_LOCAL_MACHINE\SOFTWARE\CLASSES\CLSID\{00000100-0000-0010-8000-00AA006D2EA4}
+
+
+Name                           Property
+----                           --------
+InprocServer32                 (default)      : C:\Program Files\Common
+                               Files\Microsoft Shared\DAO\dao360.dll
+                               Assembly       : dao, Version=10.0.4504.0,
+                               Culture=neutral,
+                                                PublicKeyToken=31bf3856ad364e35
+                               Class          : dao.DBEngineClass
+                               RuntimeVersion : v1.0.3705
+                               ThreadingModel : Apartment
+```
+or similar (each managed assembly, naturally has own CSSID, runtime version and token ) - there are RTM releases 10....15 and differences between 32-and 64-bit installlations. 
+but cannot load the corresponding type library or one of its dependencies.
+
+In other words, Access can be successfully instantiated, while a subsequent operation fails because a different component in the Access object model cannot be resolved.
+other popular statement which attempt to engage DAO are `Database.Execute` and `CreateQueryDef`.
+use and `$docmd.runSQL(CREATE VIEW)`
+Access.Application COM activation does not guarantee successful DAO object-model activation. Methods such as CurrentDb() cross an additional COM interoperability boundary, involving DAO and its associated type-library and runtime registrations. Consequently, a working Access.Application instance can coexist with a failure to obtain a DAO.Database object.
+
+also, the
+
+Microsoft documents `CurrentProject` as exposing these collections:
+|Object	|Collection|
+|----|----|
+|Forms	|AllForms|
+|Reports	|AllReports|
+|Macros	|AllMacros|
+|Modules	|AllModules|
+
+For queries, there is also `CurrentData.AllQueries`
+
+
+### Fallback
+
+|Object|	Extract?|	Reason|
+|------|--------|-------|
+|Queries	|Yes	|SQL, source tables, joins, criteria and expressions|
+|Modules	|Yes	|VBA source, procedures, declarations|
+|Macros	|Yes	|Actions, arguments, conditions and execution flow|
+|Forms	|Optional	|Event bindings, control names, record sources, VBA references|
+|Reports	|Probably not	|Primarily presentation and layout metadata|
+>>>>>>> 1ed4644dcd07c933f719b2ec2479c24e3b603f6c
 
 ### See Also:
 
@@ -966,6 +1037,8 @@ Consequently, there is a stronger case for accelerating their inventory and maxi
   * https://github.com/VerifyTests/Verify.OfficeIMO
  
   * [Microsoft Access Examples](https://github.com/Access-projects/Access-examples) - examples of VBA, queries, macros, forms, reports and ribbon XML in an Microsoft Access database file
+  * former [VBA support on Microsoft Q&A](https://github.com/OfficeDev/VBA-content) (NOTE: Sorry, in the browser, github by defult truncates the `access/VBA/access-VBA/articles` [directory](https://github.com/OfficeDev/VBA-content/tree/master/VBA/Access-VBA/articles) listing to 1,000 files. 3,735 entries were omitted from the directory)
+  * new [location](https://github.com/MicrosoftDocs/VBA-Docs)
 
 ----
 

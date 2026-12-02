@@ -58,7 +58,12 @@ try {
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-object-dao
   # Create a table using DAO - returned DAO Database object variable
   # https://learn.microsoft.com/en-us/office/vba/api/access.application.currentdb
+  # https://learn.microsoft.com/en-us/office/vba/api/access.docmd
+  # https://github.com/OfficeDev/VBA-content/blob/master/VBA/Access-VBA/articles/docmd-runcommand-method-access.md
   $db = $access.CurrentDb()
+  # NOTE: potential excepion:
+  #   
+  # create database using Access DoCmd SQL instead of DAO  
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-execute-method-dao
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/recordsetoptionenum-enumeration-dao
   # Exception Calling 'CurrentDb':
@@ -71,7 +76,8 @@ try {
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/querydef-object-dao
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-createquerydef-method-dao
   $query = $db.CreateQueryDef( 'qdfNew', 'SELECT Id, FixtureName, FixtureValue FROM FixtureTable;' )
-
+  # the DAO-clean alternative command is:
+  $doCmd.runSQL(('CREATE VIEW {0} AS SELECT Id, FixtureName, FixtureValue FROM FixtureTable' -f  'qdfNew2'))  
   # Create a form
   # https://learn.microsoft.com/en-us/office/vba/api/access.application.createform
   $form = $access.CreateForm()
