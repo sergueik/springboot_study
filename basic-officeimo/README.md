@@ -3,6 +3,16 @@
 demo of the scenario [Inspect application objects and VBA](https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access#inspect-application-objects-and-vba)
 supported by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 
+| Step | Status | Notes |
+|---|---|---|
+| SDK discovery and ranking | Done | Identified SDK options supporting both Windows .NET Framework and modern .NET 8.0. Both implementation paths still warrant exploration. |
+| Core application | Done | Successfully verified the core functionality through short-lived, one-off container executions. |
+| Scalable application | In progress | Building a basic ASP.NET Core REST server integrating the core application, with throttling and audit capabilities, to make the functionality accessible to non-technical users. |
+| Console .NET application | Done | Proof of concept demonstrating that the functionality can be explored and extended using Visual Studio and similar IDEs. |
+| Windows Forms application | In progress | Investigating support for less conventional Windows network shares, which may be required as storage locations for original documents. |
+| Tool / MCP integration | Not started | May provide a better integration option than the REST server; worth evaluating before committing to the integration approach. |
+| Fallback COM automation | Exploring | **Risk:** COM automation failures may be difficult to detect or diagnose reliably. **Cost:** Each Access database may require execution in an individual desktop instance. The application may not be genuinely headless, introducing operational, scalability and deployment constraints. |
+
 ### Background
 
 The [OfficeIMO](https://officeimo.com/) – Free cross-platform Microsoft Word .NET library
@@ -283,6 +293,7 @@ The process cannot access the file because it is being used by another process.
 
 killing the Access makes file possible to copy, and opening  it again confirms it is still featuring FixtureTable and Form1
 ![Capure Access](screenshots/capture-access.png)
+
 but the file is probably corrupt:
 
 
@@ -549,18 +560,34 @@ It retains much of the philosophy of the FoxPro/dBASE era: the database is not j
 
 Underneath the apparently unremarkable desktop database may be a considerable amount of intellectual property: years of accumulated business knowledge, operational decisions, data relationships, and executable logic
 
-Access was essentially an IDE for a non-programmer target audience, without necessarily calling itself an IDE
+Access was essentially an IDE for a non-programmer target audience
+
+![Capture Access Debugger in Action](screenshots/capture-access-objects.png)
+
+dealing with multiple types of objects  familiar from DBase epoch:
+
+* reports
+* tables
+* queries
+* forms
+* macros
+* scripts
+
+without necessarily calling itself an IDE
+
 
 ![Capture Access Debugger in Action](screenshots/capture-access-ide.png)
 
-executable application logic, inspection, and troubleshooting
+offering executable application logic, inspection, and troubleshooting
 
+as well as report builders for visual construction of application output
 
 ![Capture Access Report Bulder in Action](screenshots/capture-access-report-builder.png)
-visual construction of application output
+
+
+and tools for structural design of the underlying data model:
 
 ![Capture Access Table Designer in Action](screenshots/capture-access-table-designer.png)
-structural design of the underlying data model
 
 #### The Rise, Fall, and Survival of Microsoft's Business Application Empires
 
@@ -727,6 +754,211 @@ Microsoft took a productive ecosystem, decided that its future did not fit the n
 
 The fact that Microsoft gave the replacement the name Visual Basic .NET arguably made the break more painful. It suggested continuity while changing important assumptions about the language, runtime, programming model, and application architecture.
 
+### Reports
+
+
+Access report is more than its name and RecordSource. I would investigate the following:
+|Property|purpose|
+|--------|--------------|
+|Name|Object identification|
+|RecordSource|Underlying table, query, or SQL|
+|RecordSourceType|Table/query/SQL distinction|
+|Filter|Additional data restriction|
+|FilterOn|Whether filter is active|
+|OrderBy|Sorting expression|
+|OrderByOn|Whether sorting is active|
+|GroupLevel|Grouping and aggregation|
+|ControlSource|Data binding of individual controls|
+|RecordsetType|Dynaset/snapshot/etc.|
+|HasModule|Associated VBA code|
+|Streams|Underlying serialized content|
+
+```cmd
+AccessVBAInspect.exe -inputfile=Access_Example_VBA.accdb -extract=Reports
+```
+```text
+Opened 1977 bytes: 254 streams
+8 Reports:
+Report 950_Leszynski_Conventions_rpt:
+CatalogEntry: AccessCatalogEntry
+StoragePath: String
+Definition: AccessDesignerNode
+ActionMacro: AccessActionMacroInfo
+Streams: IReadOnlyList`1
+Id: Guid
+DocumentId: Guid
+Name: String
+Diagnostics: IReadOnlyList`1
+Reports/6/Blob: 33635 bytes
+Reports/6/PropData: 22 bytes
+Reports/6/TypeInfo: 694 bytes
+Reports/6/BlobDelta: 0 bytes
+...
+```
+### Metaphor
+```vbscript
+  try {
+    $form.Capture = 'Example'
+  }  catch [System.MissingMemberException] {
+    # Could not get dispatch ID for Capture (error: 0x800A09A1))
+  }
+
+```
+
+COM's `IDispatch` interface uses `GetIDsOfNames` to resolve a symbolic member name such as `Capture` into a `DISPID` (dispatch identifier). The subsequent invocation uses that identifier through `Invoke`.
+
+
+and
+```powershell
+
+  $db = $access.CurrentDb()
+  # Exception Calling 'CurrentDb'...
+  # Eror loading type library / DLL .
+  # Exception from HRESULT: 0x80029C4A (TYPE_E_CANTLOADLIBRARY) 
+  $db.Execute( 'CREATE TABLE FixtureTable ( ID COUNTER CONSTRAINT PK_FixtureTable PRIMARY KEY, FixtureName TEXT(80), FixtureValue LONG )', 128 ) # fail on error
+```
+can be recovered  by replacing with
+
+```powershell
+  $doCmd = $access.DoCmd
+  $doCmd.RunSQL( 'CREATE TABLE FixtureTable ( ID COUNTER CONSTRAINT PK_FixtureTable PRIMARY KEY, FixtureName TEXT(80), FixtureValue LONG )', 128 ) # fail on error
+```
+
+However, one can patch one's own code but if inside the subject Access DB (a standalone complex appplication)
+one reads an entirely legitimate line
+```vb
+Dim db: set db = access.CurrentDB
+```
+one just extracted a potentially non working code.
+
+Extracting source code does not establish that the extracted code remains executable in another environment despite the 
+presence of documented alternative route to accomplish the same operation supported by the application.
+
+Some parts of the Access artifact set, notably,  reports - 
+are not necessarily self-contained, text-based artifacts. 
+Their appearance and contents may depend on the application runtime, database objects, queries, controls, and underlying data.
+
+If the application depends on it, and the necessary COM/type-library machinery cannot be loaded, extracting the VBA source code has recovered the text of a program, not a working program.
+
+A recovered application is not necessarily a recoverable application.
+
+For legacy application inspection, this distinction matters enormously: source extraction, dependency discovery, environmental compatibility, and executable behavior are four separate questions.
+
+Hence
+
+* *Behind every great fortune there is a crime*
+* *Behind every innocent-looking `VBScript` variable assignment there is a __COM__ lookup.*
+
+
+There was an entire class of small and medium-sized enterprise software vendors whose product was essentially a database application that embodied the customer's business.
+
+It wasn't merely a database with a few reports attached. It could contain:
+- Customer and supplier records.
+- Orders, invoices, inventory and accounting.
+- Business rules and validation.
+- User permissions and operational workflows.
+- Forms, reports, macros and sometimes a programming environment.
+- The company's accumulated business history.
+The database was effectively the application, the data model, and much of the business logic in one package.
+
+There are several interesting examples of that ecosystem:
+Product / technology	What it represented
+dBASE	Database, programming language and application platform
+FoxPro	Fast xBase development environment for business applications
+Clipper	Compiled database-oriented business application development
+Borland Paradox	Database, forms, queries and application development
+Microsoft Access	An unusually complete single-file application environment
+Superbase	Integrated database and application development environment
+
+Some historical references:
+- DOS Days: dBASE history.
+- Microsoft Access: its early history.
+- 1993 Windows database market review.
+There is one distinction worth making in your Access extraction project.
+
+the database was the primary asset; the forms, reports and application-building facilities were the vendor's development SDK surrounding it
+
+
+Microsoft still documents Application.CurrentDb as a supported Access method.
+
+Interestingly, its documentation says that CurrentDb establishes a hidden reference to the Microsoft Office 12.0 Access Connectivity Engine object library. It returns a DAO Database object. 
+Microsoft Learn+1
+
+
+The historical progression is approximately:
+Generation	Database engine / object library
+Access 2.0 / 95 / 97	Jet and earlier DAO
+Access 2000–2003	Jet 4.0 / DAO 3.6
+Access 2007 onward	ACE / newer DAO object libraries
+Modern Office	ACE 16.0 generation, with 32/64-bit variants
+
+So old source code can remain intact while the referenced runtime library changes.
+2. Office installation and COM registration are another matter
+This is where your particular HRESULT becomes significant.
+
+Microsoft documents 0x80029C4A specifically in connection with Office architecture migrations.
+
+One documented scenario:
+1. Office 32-bit is installed.
+2. Office 64-bit replaces it.
+3. Old COM type-library registry entries survive.
+4. A 32-bit client tries to load a library through a stale registry path.
+5. COM returns TYPE_E_CANTLOADLIBRARY.
+
+
+Access and Excel automation: business knowledge is much closer to the surface
+
+This is almost the opposite situation.
+
+Consider an Access database containing:
+- qryOverdueAccounts
+- qryEligibleCustomers
+- CalculateInterest
+- GenerateMonthlyStatements
+- frmLoanApproval
+
+unlike 
+
+BlueZone, Blue Prism, TN3270 and similar systems often contain a substantial amount of reusable technical machinery:
+- Screen positioning and coordinate navigation.
+- Terminal emulation and session management.
+- Field recognition and screen-state detection.
+- Keyboard sequences and transaction navigation.
+- Handling of timeouts, retries and unexpected screens.
+Much of this machinery is generic. The fact that one institution uses a particular terminal layout and another uses a different one doesn't change the underlying automation techniques very much.
+
+The genuinely business-specific knowledge, if present, is often buried inside that infrastructure:
+- Which transactions to execute.
+- Which fields matter.
+- Which exceptions require special handling.
+- Which sequences encode institutional policy.
+
+
+Even without executing anything, the names, SQL definitions, VBA procedures and relationships can expose quite recognizable business concepts.
+
+Excel automation is similar:
+- Worksheet names can represent business domains.
+- Named ranges can encode business terminology.
+- Formulas can expose calculation policies.
+- VBA can contain validation and decision-making logic.
+- Workbook relationships can reveal reporting dependencies.
+
+
+1. The business knowledge has evaporated. The people who originally specified the workflows have left, and their successors inherited scripts without inheriting the reasoning behind them.
+
+2. The automation was never particularly sophisticated. Much of the BlueZone estate may simply encode repetitive operator interactions with a terminal application. Technically elaborate, but business-wise rather ordinary.
+
+3. The knowledge exists elsewhere. The real business rules might reside in mainframe transaction processing, COBOL, operational procedures, compliance documentation or people's heads. BlueZone merely drives the interface.
+
+
+
+### Differential prioritization of legacy artifact inventory
+
+The anticipated concentration of generic technical automation, relative to genuinely business-meaningful logic, justifies a measured pace of BlueZone/TN3270 inventory development. In particular, raw inventory metrics such as lines of code should not be mistaken for evidence of recoverable business knowledge. The immediate objective is to establish sufficient inventory and technical readiness to support a hypothetical future modernization platform, rather than prematurely treating the entire codebase as equally valuable business intellectual property.
+
+Access and Excel artifacts present a different opportunity. Although these are also legacy or retired platforms, their schemas, queries, VBA modules, macros, formulas and relationships often expose business concepts and operational rules much closer to the surface.
+
+Consequently, there is a stronger case for accelerating their inventory and maximizing the breadth of static extraction. The objective is to capture potentially valuable institutional knowledge while it remains accessible, independently of whether the original execution platforms are retained.
 
 ### See Also:
 

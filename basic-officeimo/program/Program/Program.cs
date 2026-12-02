@@ -17,6 +17,8 @@ namespace Program {
 		Modules,
 		Forms,
 		Queries,
+		Reports,
+		Tables,
 		References
 	}
 
@@ -33,9 +35,9 @@ namespace Program {
 				System.Diagnostics.Debug.AutoFlush = true;
 			}
 			var parseArgs = new ParseArgs(System.Environment.CommandLine);
-	
+
 			targets = ParseExtractionTargets(parseArgs, "extract");
-			
+
 			if (parseArgs.GetMacro("debug") != String.Empty)
 				debug = true;
 			if (parseArgs.GetMacro("help") != String.Empty) {
@@ -53,7 +55,7 @@ namespace Program {
 				Logger.Log("Missing argument: extract");
 				Environment.Exit(1);
 			}
-			
+
 
 			if (parseArgs.GetMacro("inputfile") != String.Empty){
 				inputfile = parseArgs.GetMacro("inputfile");
@@ -77,13 +79,32 @@ namespace Program {
 			if (targets.Contains(ExtractionTarget.Forms)) {
 				if (source.Forms.Count != 0) {
 					Logger.Log(String.Format("{0} Forms:", source.Forms.Count));
-					foreach (AccessApplicationObject form in source.Forms) {
-						Logger.Log(String.Format("{0}: {1}", form.Name, (form.Definition != null) ? form.Definition.RecordSource : ""));
-						foreach (AccessStorageStream stream in form.Streams)
+					foreach (AccessApplicationObject obj in source.Forms) {
+						Logger.Log(String.Format("{0}: {1}", obj.Name, (obj.Definition != null) ? obj.Definition.RecordSource : ""));
+						foreach (AccessStorageStream stream in obj.Streams)
 							Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
 					}
 				} else {
 					Logger.Log("No Forms");
+				}
+			}
+			if (targets.Contains(ExtractionTarget.Reports)) {
+				if (source.Reports.Count != 0) {
+					Logger.Log(String.Format("{0} Reports:", source.Reports.Count));
+					foreach (AccessApplicationObject obj in source.Reports) {
+
+						Logger.Log(String.Format("Report {0}:", obj.Name));
+						foreach (PropertyInfo property in obj.GetType().GetProperties()) {
+							Logger.Log(String.Format("{0}: {1}",
+								property.Name,
+								property.PropertyType.Name));
+						}
+
+						foreach (AccessStorageStream stream in obj.Streams)
+							Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
+					}
+				} else {
+					Logger.Log("No Reports");
 				}
 			}
 			if (targets.Contains(ExtractionTarget.Queries)) {
