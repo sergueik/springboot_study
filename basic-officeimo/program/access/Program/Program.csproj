@@ -65,19 +65,19 @@
     <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="OfficeIMO">
-      <HintPath>..\..\packages\OfficeIMO.3.6.0\lib\net472\OfficeIMO.dll</HintPath>
-    </Reference>
-    <Reference Include="OfficeIMO.Access">
-      <HintPath>..\..\packages\OfficeIMO.Access.3.6.0\lib\net472\OfficeIMO.Access.dll</HintPath>
-    </Reference>
-    <Reference Include="OfficeIMO.Core">
-      <HintPath>..\..\packages\OfficeIMO.Core.3.6.0\lib\net472\OfficeIMO.Core.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Linq" />
+    <Reference Include="OfficeIMO">
+      <HintPath>..\..\packages\OfficeIMO.3.6.2\lib\net472\OfficeIMO.dll</HintPath>
+    </Reference>
+    <Reference Include="OfficeIMO.Access">
+      <HintPath>..\..\packages\OfficeIMO.Access.3.6.2\lib\net472\OfficeIMO.Access.dll</HintPath>
+    </Reference>
+    <Reference Include="OfficeIMO.Core">
+      <HintPath>..\..\packages\OfficeIMO.Core.3.6.2\lib\net472\OfficeIMO.Core.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

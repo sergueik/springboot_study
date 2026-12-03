@@ -23,11 +23,11 @@ backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 |---|---|---|
 | SDK discovery and ranking | Done | Same SDK<br/>support of downlevel Windows .NET Framework uncertain. |
 | Core application | Done | Successfully verified the core functionality through short-lived, one-off container executions. |
-| Console .NET application | Cannot run | leaked netstandard dependency |
+| Console .NET application | required additional dependencies and cusom side-by-side binding redirect configuration to run | leaked netstandard dependency |
 | Java alternative | Done|  LibreOffice Headless + uno, stable. Converts VB into OpenOffice Script |
 
 ```code
-                  Source code 
+                  Source code
                       |
              +--------+--------+
              |                 |
@@ -333,7 +333,7 @@ ls -hl $WORKDIR/Access_Example_VBA.accdb
 -rw-r--r-- 1 kouzm 197609 3.3M Nov 29 18:19 /c/Users/kouzm/Data/Access_Example_VBA.accdb
 ```
 ```sh
-file $WORKDIR/Access_Example_VBA.accdb 
+file $WORKDIR/Access_Example_VBA.accdb
 ```
 ```text
 Access_Example_VBA.accdb: Microsoft Access Database
@@ -384,12 +384,12 @@ Query: ~sq_d510~sq_dChild55
 SQL unavailable
 ...
 13 Forms:
-001_About_frm: 
+001_About_frm:
 Forms/12/Blob: 167568 bytes
 Forms/12/PropData: 22 bytes
 Forms/12/TypeInfo: 620 bytes
 Forms/12/BlobDelta: 0 bytes
-002_Splash_Screen_frm: 
+002_Splash_Screen_frm:
 Forms/8/Blob: 160169 bytes
 Forms/8/PropData: 22 bytes
 Forms/8/TypeInfo: 217 bytes
@@ -400,16 +400,16 @@ Forms/8/BlobDelta: 0 bytes
 ### Build Console Appication
 
 ```sh
-curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg  
-curl -skLo ~/Downloads/OfficeIMO.Core.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Core.3.6.0.nupkg
-curl -skLo ~/Downloads/OfficeIMO.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.3.6.0.nupkg
+curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Access.3.6.2.nupkg
+curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
+curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
 ```
 
 ```sh
-curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.1.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.1/OfficeIMO.Excel.3.6.1.nupkg
+curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg https://globalcdn.nuget.org/packages/officeimo.excel.3.6.2.nupkg?packageVersion=3.6.2
 ```
 ```sh
-unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
+unzip -ql ~/Downloads/OfficeIMO.Access.3.6.2.nupkg
 ```
 ```text
   Length      Date    Time    Name
@@ -436,24 +436,114 @@ unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
 ```
 
 ```sh
-file ~/Downloads/OfficeIMO.Excel.3.6.1.nupkg
+file ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg
 ```
 ```text
-OfficeIMO.Excel.3.6.1.nupkg: Microsoft OOXML
+OfficeIMO.Excel.3.6.2.nupkg: Microsoft OOXML
+```
+
+```
+curl -skLo ~/Downloads/microsoft.bcl.asyncinterfaces.10.0.9.nupkg https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
+unzip -ql ~/Downloads/microsoft.bcl.asyncinterfaces.10.0.9.nupkg
+mkdir program/packages/microsoft.bcl.asyncinterfaces.10.0.9
+unzip -qu ~/Downloads/microsoft.bcl.asyncinterfaces.10.0.9.nupkg lib/net462/Microsoft.Bcl.AsyncInterfaces.* -d program/packages/microsoft.bcl.asyncinterfaces.10.0.9/
+```
+```sh
+pushd program/excel
+curl -skLo ~/Downloads/documentformat.openxml.framework.3.5.1.nupkg https://globalcdn.nuget.org/packages/documentformat.openxml.framework.3.5.1.nupkg?packageVersion=3.5.1
+mkdir -p  ../packages/documentformat.openxml.framework.3.5.1
+unzip -qu ~/Downloads/documentformat.openxml.framework.3.5.1.nupkg lib/net46/DocumentFormat.OpenXml.Framework.* -d ../packages/documentformat.openxml.framework.3.5.1
+```
+
+```sh
+curl -skLo ~/Downloads/documentformat.openxml.3.5.1.nupkg https://globalcdn.nuget.org/packages/documentformat.openxml.3.5.1.nupkg?packageVersion=3.5.1
+unzip -ql ~/Downloads/documentformat.openxml.3.5.1.nupkg
+mkdir -p  ../packages/documentformat.openxml.3.5.1
+unzip -qu ~/Downloads/documentformat.openxml.3.5.1.nupkg lib/net46/DocumentFormat.OpenXml.* -d ../packages/documentformat.openxml.3.5.1/
+```
+```
+curl -skLo ~/Downloads/system.runtime.compilerservices.unsafe.6.1.0.nupkg  https://globalcdn.nuget.org/packages/system.runtime.compilerservices.unsafe.6.1.0.nupkg?packageVersion=6.1.0
+mkdir -p ../packages/system.runtime.compilerservices.unsafe.6.1.0
+unzip -ql ~/Downloads/system.runtime.compilerservices.unsafe.6.1.0.nupkg
+unzip -qu ~/Downloads/system.runtime.compilerservices.unsafe.6.1.0.nupkg lib/net462/System.Runtime.CompilerServices.Unsafe.* program/packages//system.runtime.compilerservices.unsafe.6.1.0/
+```
+```powershell
+[Reflection.AssemblyName]::GetAssemblyName(((resolve-path -path '.').path + ".\System.Runtime.CompilerServices.Unsafe.dll" )).FullName
+```
+```text
+System.Runtime.CompilerServices.Unsafe, Version=6.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+```
+
+combine with the needed info from exception:
+
+```text
+System.IO.FileLoadException: Could not load file or
+assembly 'Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.9, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51'
+or one of its dependencies.
+The located assembly's manifest definition does not match the assembly reference.
+(Exception from HRESULT: 0x80131040)
+```
+
+```text
+ curl -kLo ~/Downloads/microsoft.bcl.asyncinterfaces.10.0.9.nupkg https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
+ curl -skL https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
+ curl -skLo ~/Downloads/OfficeIMO.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.3.6.0.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Access.3.6.2.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.Core.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Core.3.6.0.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.Excel.3.2.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.2.2/OfficeIMO.Excel.3.2.2.nupkg
+ curl -skLo ~/Downloads/OfficeIMO.Excel.3.2.2.nupkg https://globalcdn.nuget.org/packages/officeimo.excel.3.2.2.nupkg?packageVersion=3.2.2
+ curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg https://globalcdn.nuget.org/packages/officeimo.excel.3.6.2.nupkg?packageVersion=3.6.2
+ curl -skLo ~/Downloads/microsoft.bcl.asyncinterfaces.10.0.9.nupkg https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
+ curl -skLo ~/Downloads/microsoft.bcl.asyncinterfaces.11.0.0.nupkg https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.11.0.0.nupkg?packageVersion=11.0.0
+ curl -skLo ~/Downloads/system.threading.tasks.extensions.4.3.0.nupkg https://globalcdn.nuget.org/packages/system.threading.tasks.extensions.4.3.0.nupkg?packageVersion=4.3.0
+ curl -skLo ~/Downloads/system.threading.tasks.extensions.4.6.3.nupkg https://globalcdn.nuget.org/packages/system.threading.tasks.extensions.4.6.3.nupkg?packageVersion=4.6.3
+ curl ~/Downloads/Microsoft.Bcl.AsyncInterfaces-10.0.9.nuget -skLo https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
+ curl ~/Downloads/Microsoft.Bcl.AsyncInterfaces-10.0.9.nuget -skLo https://www.nuget.org/api/v2/package/Microsoft.Bcl.AsyncInterfaces/10.0.9
+ grep -r curl .. --include 'README*' | grep status
+ grep -r curl .. --include 'docker*' | grep code
+ grep -r curl .. --include 'docker*' | grep status
+ grep -r curl .. --include docker*' | grep status
+```
+to have the `App.config` (with all standard DOM required) :
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2"/>
+  </startup>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral"/>
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.9" newVersion="10.0.0.9"/>
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral"/>
+        <bindingRedirect oldVersion="0.0.0.0-6.0.3.0" newVersion="6.0.1.0"/>
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
+
 ```
 ```sh
 pushd program/access
 popd
 pushd program/excel
 rm -fr ../packages/OfficeIMO*
-mkdir -p ../packages/{OfficeIMO.Access,OfficeIMO.Core,OfficeIMO}.3.6.0
-mkdir -p ../packages/OfficeIMO.Excel.3.6.1
-unzip -u ~/Downloads/OfficeIMO.Access.3.6.0.nupkg lib/net472/OfficeIMO.Access.dll -d ../packages/OfficeIMO.Access.3.6.0
-unzip -u ~/Downloads/OfficeIMO.3.6.0.nupkg lib/net472/OfficeIMO.dll -d ../packages/OfficeIMO.3.6.0
-unzip -u ~/Downloads/OfficeIMO.Core.3.6.0.nupkg lib/net472/OfficeIMO.Core.dll -d ../packages/OfficeIMO.Core.3.6.0
-unzip -u ~/Downloads/OfficeIMO.Excel.3.6.1.nupkg lib/net472/OfficeIMO.Excel.dll -d ../packages/OfficeIMO.Excel.3.6.1
+mkdir -p ../packages/{OfficeIMO.Access,OfficeIMO.Core,OfficeIMO}.3.6.2
+mkdir -p ../packages/OfficeIMO.Excel.3.6.2
+unzip -u ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net472/OfficeIMO.Access.dll -d ../packages/OfficeIMO.Access.3.6.2
+unzip -u ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net472/OfficeIMO.dll -d ../packages/OfficeIMO.3.6.2
+unzip -u ~/Downloads/OfficeIMO.Core.3.6.2.nupkg lib/net472/OfficeIMO.Core.dll -d ../packages/OfficeIMO.Core.3.6.2
+unzip -u ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg lib/net472/OfficeIMO.Excel.dll -d ../packages/OfficeIMO.Excel.3.6.2
 find ../packages -type f
 ```
+
+
 ```
 ../packages/NUnit.2.6.4/lib/nunit.framework.dll
 ../packages/NUnit.2.6.4/lib/nunit.framework.xml
@@ -496,7 +586,7 @@ End Function
 stdole: *\G{00020430-0000-0000-C000-000000000046}#2.0#0#C:\Windows\System32\stdole2.tlb#OLE Automation
 DAO: *\G{4AC9E1DA-5BAD-4AC7-86E3-24F4CDCECA28}#c.0#0#C:\Program Files\Common Files\Microsoft Shared\OFFICE15\ACEDAO.DLL#Microsoft Office 15.0 Access database engine Object Library
 Forms:
-Form1: 
+Form1:
 Forms/0/Blob: 1788 bytes
 Forms/0/TypeInfo: 123 bytes
 Forms/0/BlobDelta: 0 bytes
@@ -853,7 +943,7 @@ and
   $db = $access.CurrentDb()
   # Exception Calling 'CurrentDb'...
   # Eror loading type library / DLL .
-  # Exception from HRESULT: 0x80029C4A (TYPE_E_CANTLOADLIBRARY) 
+  # Exception from HRESULT: 0x80029C4A (TYPE_E_CANTLOADLIBRARY)
   $db.Execute( 'CREATE TABLE FixtureTable ( ID COUNTER CONSTRAINT PK_FixtureTable PRIMARY KEY, FixtureName TEXT(80), FixtureValue LONG )', 128 ) # fail on error
 ```
 can be recovered  by replacing with
@@ -870,11 +960,11 @@ Dim db: set db = access.CurrentDB
 ```
 one just extracted a potentially non working code.
 
-Extracting source code does not establish that the extracted code remains executable in another environment despite the 
+Extracting source code does not establish that the extracted code remains executable in another environment despite the
 presence of documented alternative route to accomplish the same operation supported by the application.
 
-Some parts of the Access artifact set, notably,  reports - 
-are not necessarily self-contained, text-based artifacts. 
+Some parts of the Access artifact set, notably,  reports -
+are not necessarily self-contained, text-based artifacts.
 Their appearance and contents may depend on the application runtime, database objects, queries, controls, and underlying data.
 
 If the application depends on it, and the necessary COM/type-library machinery cannot be loaded, extracting the VBA source code has recovered the text of a program, not a working program.
@@ -920,7 +1010,7 @@ the database was the primary asset; the forms, reports and application-building 
 
 Microsoft still documents Application.CurrentDb as a supported Access method.
 
-Interestingly, its documentation says that CurrentDb establishes a hidden reference to the Microsoft Office 12.0 Access Connectivity Engine object library. It returns a DAO Database object. 
+Interestingly, its documentation says that CurrentDb establishes a hidden reference to the Microsoft Office 12.0 Access Connectivity Engine object library. It returns a DAO Database object.
 Microsoft Learn+1
 
 
@@ -956,7 +1046,7 @@ Consider an Access database containing:
 - GenerateMonthlyStatements
 - frmLoanApproval
 
-unlike 
+unlike
 
 BlueZone, Blue Prism, TN3270 and similar systems often contain a substantial amount of reusable technical machinery:
 - Screen positioning and coordinate navigation.
@@ -1000,6 +1090,7 @@ Access and Excel artifacts present a different opportunity. Although these are a
 Consequently, there is a stronger case for accelerating their inventory and maximizing the breadth of static extraction. The objective is to capture potentially valuable institutional knowledge while it remains accessible, independently of whether the original execution platforms are retained.
 
 ### NOTE:
+
 ```text
 -rw-r--r-- 1 kouzm 197609 3.0G Dec  2 19:13 /c/Users/kouzm/.docker/machine/machines/default/disk.vmdk
 ```
@@ -1012,84 +1103,20 @@ one code change - removed ~10 lines processing of `References` - no dependnecy c
 
 In Microsoft Access VBA, the DoCmd object runs built-in Access actions—such as opening forms, closing windows, running SQL queries, and navigating records—from code. You call methods using the syntax DoCmd.MethodName [arguments]
 
-#### Download Dependencies
-
-To install [OfficeIMO Studio](https://officeimo.com/downloads):
-```sh
-curl -skLo ~/Downloads/offesimo-stidio.deb https://github.com/EvotecIT/OfficeIMO/releases/download/Studio-v0.1.9767/officeimo-studio_0.1.9767_amd64.deb
-```
-
-To install Nuget dependencies (preserve the original filename - this may be reconsidered if your tool chain requires `.zip` extension):
-
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Chm.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Chm.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Chm.Markdown.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Chm.Markdown.3.6.0.nupkg
-``` 
-
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Word.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Word.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.PowerPoint.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.PowerPoint.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Excel.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg  
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Pdf.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Pdf.3.6.0.nupkg
-```
-```sh
-curl -skLo ~/Downloads/OfficeIMO.Visio.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Visio.3.6.0.nupkg
-```
-
-```sh
-curl -skLo ~/Downloads/OfficeIMO-v3.6.0-src.tar.gz https://github.com/EvotecIT/OfficeIMO/archive/refs/tags/OfficeIMO-v3.6.0.tar.gz
-```
-
-```sh
-unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
-```
-```text
-  Length      Date    Time    Name
----------  ---------- -----   ----
-      483  2026-11-06 10:53   _rels/.rels
-     1463  2026-11-06 10:53   OfficeIMO.Access.nuspec
-     4670  2026-11-05 10:20   CAPABILITIES.md
-     6956  2026-11-05 10:20   OfficeIMO.png
-    17606  2026-11-05 10:20   README.md
-    29896  2026-11-05 10:20   SUPPORT.md
-     5705  2026-11-05 10:20   operations.json
-     1084  2026-11-05 10:21   Licenses/Polyfill-LICENSE.txt
-   291808  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/net10.0/OfficeIMO.Access.xml
-   297440  2026-11-06 09:53   lib/net472/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/net472/OfficeIMO.Access.xml
-   291808  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/net8.0/OfficeIMO.Access.xml
-   296928  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.dll
-    84341  2026-11-06 09:53   lib/netstandard2.0/OfficeIMO.Access.xml
-      780  2026-11-06 10:53   [Content_Types].xml
-      783  2026-11-06 10:53   package/services/metadata/core-properties/nuget.psmdcp
-    13114  2026-11-06 11:04   .signature.p7s
-
-```
-alternatively pull the dependency from nuget or its mirror - this may give slightly older versions:
-```sh
-curl -skLo ~/Downloads/officimo.excel.opendocument.3.1.0.zip https://www.nuget.org/api/v2/package/OfficeIMO.Excel.OpenDocument/3.1.0
-```
-> NOTE: the earliers release on nuget is only 7/14/2026. The downnlevel __.Net Framework__ supported is __4.7.2__
-Based on age of the product and the timeline of their nuget package releases the team is quite likely be [vibe coders](https://en.wikipedia.org/wiki/Vibe_coding)
-
 ### Troubleshooting
 
-The `$access.CurrentDb()` in VB Script  powershell script looks like an 
-ordinary method call, but it crosses several COM boundaries, 
-one of those boundaries involves __Data Access Objects__ (__DAO__), 
+```sh
+git add macro-enabled_workbook1.xlsm.base64
+```
+```text
+warning: in the working copy of 'basic-officeimo/fixtures/macro-enabled_workbook1.xlsm.base64', LF will be replaced by CRLF the next time Git touches it
+```
+```sh
+sed -i 's|\r||g' macro-enabled_workbook1.xlsm.base64
+base64 -d macro-enabled_workbook1.xlsm.base64  > macro-enabled_workbook1.xlsm
+```
+The `$access.CurrentDb()` in VB Script  powershell script looks like an  ordinary method call, but it crosses several COM boundaries,
+one of those boundaries involves __Data Access Objects__ (__DAO__),
 not just the `Access.Application` __Access Automation__ object .
 
 The error observed:
@@ -1098,10 +1125,10 @@ The error observed:
 Error loading type library / DLL
 ```
 
-is particularly revealing. NOTE the error does not capture the name of the missing DLL - 
+is particularly revealing. NOTE the error does not capture the name of the missing DLL -
 one has to write custom code to find out.
 
-It usually means that COM has found a type-library registration  - 
+It usually means that COM has found a type-library registration  -
 
 ```text
 
@@ -1119,7 +1146,7 @@ InprocServer32                 (default)      : C:\Program Files\Common
                                RuntimeVersion : v1.0.3705
                                ThreadingModel : Apartment
 ```
-or similar (each managed assembly, naturally has own CSSID, runtime version and token ) - there are RTM releases 10....15 and differences between 32-and 64-bit installlations. 
+or similar (each managed assembly, naturally has own CSSID, runtime version and token ) - there are RTM releases 10....15 and differences between 32-and 64-bit installlations.
 but cannot load the corresponding type library or one of its dependencies.
 
 In other words, Access can be successfully instantiated, while a subsequent operation fails because a different component in the Access object model cannot be resolved.
@@ -1150,11 +1177,149 @@ For queries, there is also `CurrentData.AllQueries`
 |Forms	|Optional	|Event bindings, control names, record sources, VBA references|
 |Reports	|Probably not	|Primarily presentation and layout metadata|
 
+### Troublshooting Old Nuget Errors
+
+> NOTE: the earliers release on nuget is only 7/14/2026. The downnlevel __.Net Framework__ supported is __4.7.2__
+Based on age of the product and the timeline of their nuget package releases the team is quite likely be [vibe coders](https://en.wikipedia.org/wiki/Vibe_coding)
+
+
+attempt to rerun the __Restore Packages__ action in console:
+
+```cmd
+PATH=%PATH%;c:\Program Files (x86)\SharpDevelop\5.1\AddIns\Misc\PackageManagement
+nuget.exe restore Program/packages.config  -PackagesDirectory ../packages  -Verbosity detailed
+```
+this will pring the already known trouble confirmation information in verbosr variant:
+```text
+
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='Microsoft.Bcl.AsyncInterfaces',Version='10.0.9')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml',Version='3.5.1')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO',Version='3.6.2')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml.Framework',Version='3.5.1')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Excel',Version='3.6.2')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Memory',Version='4.6.3')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Core',Version='3.6.2')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Threading.Tasks.Extensions',Version='4.6.3')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO',Version='3.6.2.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Excel',Version='3.6.2.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml.Framework',Version='3.5.1.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Threading.Tasks.Extensions',Version='4.6.3.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='Microsoft.Bcl.AsyncInterfaces',Version='10.0.9.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml',Version='3.5.1.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Core',Version='3.6.2.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Memory',Version='4.6.3.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1.0.0')
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO.Excel'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO.Core'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.5.1' of package 'DocumentFormat.OpenXml'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.5.1' of package 'DocumentFormat.OpenXml.Framework'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '10.0.9' of package 'Microsoft.Bcl.AsyncInterfaces'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '4.6.3' of package 'System.Memory'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '6.1.0' of package 'System.Runtime.CompilerServices.Unsafe'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '4.6.3' of package 'System.Threading.Tasks.Extensions'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+```
+
+the intended layout is (truncated):
+```text
+├───documentformat.openxml.3.5.1
+│   ├───lib
+│   │   ├───net10.0
+│   │   ├───net35
+│   │   ├───net40
+│   │   ├───net46
+│   │   ├───net8.0
+│   │   └───netstandard2.0
+│   ├───package
+│   │   └───services
+│   │       └───metadata
+│   │           └───core-properties
+│   └───_rels
+├───documentformat.openxml.framework.3.5.1
+│   └───lib
+│       └───net46
+├───microsoft.bcl.asyncinterfaces.10.0.9
+│   └───lib
+│       └───net462
+├───microsoft.bcl.asyncinterfaces.11.0.0
+│   └───lib
+│       └───net462
+├───NUnit.2.6.4
+│   └───lib
+├───OfficeIMO.3.6.2
+│   └───lib
+│       └───net472
+├───OfficeIMO.Access.3.6.2
+│   └───lib
+│       └───net472
+├───OfficeIMO.Core.3.6.2
+│   └───lib
+│       └───net472
+├───OfficeIMO.Excel.3.6.2
+│   └───lib
+│       └───net472
+├───system.memory.4.6.3
+│   └───lib
+│       └───net462
+├───system.runtime.compilerservices.unsafe.6.1.0
+│   └───lib
+│       └───net462
+└───system.threading.tasks.extensions.4.6.3
+    └───lib
+        └───net462
+```
 ### See Also:
 
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
   * https://github.com/VerifyTests/Verify.OfficeIMO
- 
+
   * [Microsoft Access Examples](https://github.com/Access-projects/Access-examples) - examples of VBA, queries, macros, forms, reports and ribbon XML in an Microsoft Access database file
   * former [VBA support on Microsoft Q&A](https://github.com/OfficeDev/VBA-content) (NOTE: Sorry, in the browser, github by defult truncates the `access/VBA/access-VBA/articles` [directory](https://github.com/OfficeDev/VBA-content/tree/master/VBA/Access-VBA/articles) listing to 1,000 files. 3,735 entries were omitted from the directory)
   * new [location](https://github.com/MicrosoftDocs/VBA-Docs)

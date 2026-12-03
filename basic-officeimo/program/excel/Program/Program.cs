@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Diagnostics;
 using Utils;
 using System.Text;
-
+// using Microsoft.Bcl.AsyncInterfaces;
 /**
  * Copyright 2026 Serguei Kouzmine
  */
@@ -88,7 +88,7 @@ namespace Program
 			if (targets.Contains(ExtractionTarget.Macros)) {
 				byte[] macros = source.ExtractMacros();
 				if (macros != null) {
-					Logger.Log(String.Format("{Macros: {0}", Encoding.ASCII.GetString(macros)));
+					Logger.Log(String.Format("Macros:  {0}", Encoding.ASCII.GetString(macros)));
 				} else {
 					Logger.Log("No Macros");
 				}
