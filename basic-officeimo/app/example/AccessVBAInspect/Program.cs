@@ -49,15 +49,6 @@ namespace AccessVBAInspect {
           Console.Error.WriteLine("No Modules");
         }
       }
-      if ( targets.Contains(ExtractionTarget.References)) {
-        if (source.VbaProject != null && source.VbaProject.References.Count > 0) {
-          Console.Error.WriteLine("References:" );
-          foreach (AccessVbaReferenceInfo reference in source.VbaProject.References)
-            Console.WriteLine($"{reference.Name}: {reference.LibraryId}");
-        } else {
-          Console.Error.WriteLine("No References");
-        }
-      }
       if ( targets.Contains(ExtractionTarget.Forms)) {
         if (source.Forms.Count != 0) {        
           Console.Error.WriteLine("Forms:" );

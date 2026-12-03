@@ -373,6 +373,10 @@ curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/
 curl -skLo ~/Downloads/OfficeIMO.Core.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Core.3.6.0.nupkg
 curl -skLo ~/Downloads/OfficeIMO.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.3.6.0.nupkg
 ```
+
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.1.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.1/OfficeIMO.Excel.3.6.1.nupkg
+```
 ```sh
 unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
 ```
@@ -398,14 +402,25 @@ unzip -ql ~/Downloads/OfficeIMO.Access.3.6.0.nupkg
       780  2026-11-06 10:53   [Content_Types].xml
       783  2026-11-06 10:53   package/services/metadata/core-properties/nuget.psmdcp
     13114  2026-11-06 11:04   .signature.p7s
+```
 
+```sh
+file ~/Downloads/OfficeIMO.Excel.3.6.1.nupkg
+```
+```text
+OfficeIMO.Excel.3.6.1.nupkg: Microsoft OOXML
 ```
 ```sh
+pushd program/access
+popd
+pushd program/excel
 rm -fr ../packages/OfficeIMO*
 mkdir -p ../packages/{OfficeIMO.Access,OfficeIMO.Core,OfficeIMO}.3.6.0
+mkdir -p ../packages/OfficeIMO.Excel.3.6.1
 unzip -u ~/Downloads/OfficeIMO.Access.3.6.0.nupkg lib/net472/OfficeIMO.Access.dll -d ../packages/OfficeIMO.Access.3.6.0
 unzip -u ~/Downloads/OfficeIMO.3.6.0.nupkg lib/net472/OfficeIMO.dll -d ../packages/OfficeIMO.3.6.0
 unzip -u ~/Downloads/OfficeIMO.Core.3.6.0.nupkg lib/net472/OfficeIMO.Core.dll -d ../packages/OfficeIMO.Core.3.6.0
+unzip -u ~/Downloads/OfficeIMO.Excel.3.6.1.nupkg lib/net472/OfficeIMO.Excel.dll -d ../packages/OfficeIMO.Excel.3.6.1
 find ../packages -type f
 ```
 ```
@@ -416,6 +431,7 @@ find ../packages -type f
 ../packages/OfficeIMO.3.6.0/lib/net472/OfficeIMO.dll
 ../packages/OfficeIMO.Access.3.6.0/lib/net472/OfficeIMO.Access.dll
 ../packages/OfficeIMO.Core.3.6.0/lib/net472/OfficeIMO.Core.dll
+../packages/OfficeIMO.Excel.3.6.1/lib/net472/OfficeIMO.Excel.dll
 ../packages/repositories.config
 ```
 Run in console, or in debugger
@@ -722,7 +738,6 @@ Reports/6/TypeInfo: 694 bytes
 Reports/6/BlobDelta: 0 bytes
 ...
 ```
-<<<<<<< HEAD
 ### Metaphor
 ```vbscript
   try {
@@ -887,7 +902,14 @@ The anticipated concentration of generic technical automation, relative to genui
 Access and Excel artifacts present a different opportunity. Although these are also legacy or retired platforms, their schemas, queries, VBA modules, macros, formulas and relationships often expose business concepts and operational rules much closer to the surface.
 
 Consequently, there is a stronger case for accelerating their inventory and maximizing the breadth of static extraction. The objective is to capture potentially valuable institutional knowledge while it remains accessible, independently of whether the original execution platforms are retained.
-=======
+
+### NOTE:
+
+-rw-r--r-- 1 kouzm 197609 3.0G Dec  2 19:13 /c/Users/kouzm/.docker/machine/machines/default/disk.vmdk
+-rw-r--r-- 1 kouzm 197609 3.5G Dec  2 19:14 /c/Users/kouzm/.docker/machine/machines/default/disk.vmdk
+
+one code change - removed processing of `References` - no dependnecy change (restore not re-run): .5 GB disk space
+
 ### Shell
 
 In Microsoft Access VBA, the DoCmd object runs built-in Access actions—such as opening forms, closing windows, running SQL queries, and navigating records—from code. You call methods using the syntax DoCmd.MethodName [arguments]
@@ -1029,7 +1051,6 @@ For queries, there is also `CurrentData.AllQueries`
 |Macros	|Yes	|Actions, arguments, conditions and execution flow|
 |Forms	|Optional	|Event bindings, control names, record sources, VBA references|
 |Reports	|Probably not	|Primarily presentation and layout metadata|
->>>>>>> 1ed4644dcd07c933f719b2ec2479c24e3b603f6c
 
 ### See Also:
 
