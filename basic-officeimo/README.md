@@ -1,7 +1,10 @@
 ### Info
 
 demo of the scenario [Inspect application objects and VBA](https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access#inspect-application-objects-and-vba)
-supported by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
+and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/Vba/OfficeVbaProject.cs
+backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
+
+#### Access
 
 | Step | Status | Notes |
 |---|---|---|
@@ -13,6 +16,33 @@ supported by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 | Tool / MCP integration | Not started | May provide a better integration option than the REST server; worth evaluating before committing to the integration approach. |
 | Fallback COM automation | Exploring | **Risk:** COM automation failures may be difficult to detect or diagnose reliably. **Cost:** Each Access database may require execution in an individual desktop instance. The application may not be genuinely headless, introducing operational, scalability and deployment constraints. |
 
+
+#### Excel
+
+| Step | Status | Notes |
+|---|---|---|
+| SDK discovery and ranking | Done | Same SDK<br/>support of downlevel Windows .NET Framework uncertain. |
+| Core application | Done | Successfully verified the core functionality through short-lived, one-off container executions. |
+| Console .NET application | Cannot run | leaked netstandard dependency |
+| Java alternative | Done|  LibreOffice Headless + uno, stable. Converts VB into OpenOffice Script |
+
+```code
+                  Source code 
+                      |
+             +--------+--------+
+             |                 |
+         .NET 8            .NET 4.7.2
+             |                 |
+       Modern SDK        Legacy compiler
+             |                 |
+         Docker           Windows
+             |                 |
+             +--------+--------+
+                      |
+                Same CLI design
+                Same extraction
+                Same fixtures
+```
 ### Background
 
 The [OfficeIMO](https://officeimo.com/) – Free cross-platform Microsoft Word .NET library
@@ -26,8 +56,8 @@ docker pull mcr.microsoft.com/dotnet/sdk:8.0-alpine
 docker pull mcr.microsoft.com/dotnet/runtime:8.0-alpine
 ```
 ```sh
-export IMAGE=test
-docker build -f Dockerfile -t $IMAGE .
+export IMAGE=test-access
+docker build -f Dockerfile.access -t $IMAGE .
 ```
 ```text
 Step 1/12 : FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
@@ -91,14 +121,14 @@ find ../OfficeIMO/ -iname '*.accdb'
 cp ../OfficeIMO/OfficeIMO.Access.Tests/Fixtures/Application/objects-ace12.accdb application.accdb
 ```
 ```sh
-export IMAGE=test
+export IMAGE=test-access
 export WORKDIR=$(pwd)
 docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
 ```
 
 
 ```sh
-export IMAGE=test
+export IMAGE=test-access
 export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
 export WORKDIR=/c/Users/${USERNAME}/data
 cp application.accdb ${WORKDIR}
@@ -178,8 +208,8 @@ The generator script can run from Powershell ISE or in console
 . .\generate_fixture.ps1
 ```
 
-```
-export IMAGE=test
+```sh
+export IMAGE=test-access
 export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
 export WORKDIR=/c/Users/${USERNAME}/data
 cp ~/Downloads/generated-fixture.accdb ${WORKDIR}/application.accdb
@@ -276,7 +306,7 @@ after repair and compact in Access the error disappears
 
 
 ```sh
-docker run -it -w  /source/AccessVBAInspect -v /c/Users/$USERNAME/data:/source/AccessVBAInspect test /app/AccessVBAInspect
+docker run -it -w  /source/AccessVBAInspect -v /c/Users/$USERNAME/data:/source/AccessVBAInspect test-access /app/AccessVBAInspect
 ```
 ```text
 Form1:
@@ -310,6 +340,7 @@ Access_Example_VBA.accdb: Microsoft Access Database
 
 ```
 ```sh
+export IMAGE=test-access
 docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect Access_Example_VBA.accdb --extract Modules --extract Forms --extract Forms  --extract Queries | tee result.txt
 ```
 or run Program version:
@@ -476,6 +507,71 @@ SELECT Id, FixtureName, FixtureValue
 FROM [FixtureTable];
 Query: ~sq_fForm1
 SQL unavailable
+```
+
+```sh
+export IMAGE=test-excel
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/ExcelVBAInspect --help
+```
+```text
+Description:
+  Examine Excel files. Extract VBA Modules and Macros
+
+Usage:
+  ExcelVBAInspect <files>... [options]
+
+Arguments:
+  <files>  Excel files to examine
+
+Options:
+  --extract <extract>  Content to extract. Accepted values: Modules,Macros
+  -?, -h, --help       Show help and usage information
+  --version            Show version information
+
+Status: Success
+```
+```sh
+export IMAGE=test-excel
+docker build -f Dockerfile.excel -t $IMAGE .
+```
+```sh
+export IMAGE=test-excel
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/ExcelVBAInspect macro-enabled_workbook1.xlsm --extract Modules
+```
+```text
+ExcelVBAInspect Extracting: Modules
+Opened /xl/vbaProject.bin: Sheet1,Sheet1 (Sheetname1),ThisWorkbook
+Attribute VB_Name = "ThisWorkbook"
+Attribute VB_Base = "0{00020819-0000-0000-C000-000000000046}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = True
+Sub NameSheetsFromAList()
+
+    'iterate from 2 to last row count, name them. then name sheet 1
+    'then delete content of sheet 1
+
+    'list of sheet names headings should start from cells(1,1) of first sheet in the active workbook
+    'should not contain blank cells within the list.
+    'macro renames the first sheet with the value of first sheet's first cell from top left
+
+    Sheets(1).Select
+
+    Dim sname1 As String
+    Dim numberOfSheets As Integer
+    Dim numiterations As Integer
+    Dim sheetnamearay() As String
+    numberOfSheets = Cells(Rows.Count, 1).End(xlUp).Row
+
+
+
+    sname1 = Cells(1, 1).Value
+...
+Status: Success
+
 ```
 ### Bookkeeping
 
@@ -904,11 +1000,13 @@ Access and Excel artifacts present a different opportunity. Although these are a
 Consequently, there is a stronger case for accelerating their inventory and maximizing the breadth of static extraction. The objective is to capture potentially valuable institutional knowledge while it remains accessible, independently of whether the original execution platforms are retained.
 
 ### NOTE:
-
+```text
 -rw-r--r-- 1 kouzm 197609 3.0G Dec  2 19:13 /c/Users/kouzm/.docker/machine/machines/default/disk.vmdk
+```
+one code change - removed ~10 lines processing of `References` - no dependnecy change (restore not re-run): .5 GB disk space
+```text
 -rw-r--r-- 1 kouzm 197609 3.5G Dec  2 19:14 /c/Users/kouzm/.docker/machine/machines/default/disk.vmdk
-
-one code change - removed processing of `References` - no dependnecy change (restore not re-run): .5 GB disk space
+```
 
 ### Shell
 
