@@ -3,6 +3,7 @@ WORKDIR /source
 ARG PROJECT=ExcelVBAInspect
 COPY example/${PROJECT}/${PROJECT}.csproj ./${PROJECT}/${PROJECT}.csproj
 RUN dotnet restore ./${PROJECT}/${PROJECT}.csproj --runtime linux-musl-x64
+# RUN find /root/.nuget/packages -iname '*.dll'
 COPY example ./
 WORKDIR /source/${PROJECT}
 RUN dotnet build -c Release -o /app
@@ -14,4 +15,5 @@ RUN dotnet publish --no-self-contained --runtime linux-musl-x64 \
 FROM mcr.microsoft.com/dotnet/runtime:8.0-alpine AS publish
 WORKDIR /app
 COPY --from=build /app .
+# RUN find . -type f
 

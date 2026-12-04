@@ -1,0 +1,18 @@
+FROM  mcr.microsoft.com/dotnet/sdk:8.0  AS build
+WORKDIR /source
+ARG PROJECT=ExcelVBAInspect
+COPY example/${PROJECT}/${PROJECT}.csproj ./${PROJECT}/${PROJECT}.csproj
+RUN dotnet restore ./${PROJECT}/${PROJECT}.csproj --runtime linux-x64
+# RUN find /root/.nuget/packages -iname '*.dll'
+COPY example ./
+WORKDIR /source/${PROJECT}
+RUN dotnet build -c Release -o /app
+
+# make a release build
+RUN dotnet publish --no-self-contained --runtime linux-x64 \
+  --configuration Release --output /app/linux-x64 \
+  --no-restore
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS publish
+WORKDIR /app
+COPY --from=build /app .
+RUN find . -type f

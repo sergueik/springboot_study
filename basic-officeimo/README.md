@@ -624,10 +624,888 @@ Status: Success
 export IMAGE=test-excel
 docker build -f Dockerfile.excel -t $IMAGE .
 ```
+> NOTE: after the `dotnet restore` - the tool internally resolves all transient dependencies producing an unimpressively looking:
+```text
+anglesharp.css/1.1.3/lib/net8.0/AngleSharp.Css.dll
+anglesharp/1.8.3/lib/net8.0/AngleSharp.dll
+dbaclientx.dbf/1.0.12/lib/net8.0/DbaClientX.Dbf.dll
+documentformat.openxml.framework/3.5.1/lib/net8.0/DocumentFormat.OpenXml.Framework.dll
+documentformat.openxml/3.5.1/lib/net8.0/DocumentFormat.OpenXml.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Antiforgery.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authentication.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authentication.BearerToken.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authentication.Cookies.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authentication.Core.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authentication.OAuth.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authentication.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authorization.Policy.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Authorization.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Components.Authorization.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Components.Endpoints.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Components.Forms.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Components.Server.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Components.Web.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Components.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Connections.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.CookiePolicy.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Cors.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Cryptography.Internal.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.DataProtection.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.DataProtection.Extensions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.DataProtection.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Diagnostics.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Diagnostics.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.HostFiltering.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Hosting.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Hosting.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Html.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.Connections.Common.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.Connections.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.Extensions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.Features.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.Results.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Http.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.HttpLogging.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.HttpOverrides.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.HttpsPolicy.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Identity.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Localization.Routing.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Localization.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Metadata.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.ApiExplorer.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Core.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Cors.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.DataAnnotations.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Formatters.Json.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Formatters.Xml.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Localization.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.Razor.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.RazorPages.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.TagHelpers.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Mvc.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.OutputCaching.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.RateLimiting.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Razor.Runtime.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Razor.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.RequestDecompression.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.ResponseCaching.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.ResponseCompression.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Rewrite.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Routing.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Routing.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.HttpSys.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.IIS.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.IISIntegration.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.Kestrel.Core.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Server.Kestrel.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.Session.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.SignalR.Common.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.SignalR.Core.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.SignalR.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.StaticFiles.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.WebSockets.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.WebUtilities.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.AspNetCore.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Caching.Memory.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.Binder.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.CommandLine.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.FileExtensions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.Ini.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.Json.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.KeyPerFile.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.UserSecrets.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.Xml.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Configuration.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.DependencyInjection.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Diagnostics.HealthChecks.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Diagnostics.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Features.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.FileProviders.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.FileProviders.Composite.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.FileProviders.Embedded.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.FileProviders.Physical.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.FileSystemGlobbing.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Hosting.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Hosting.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Http.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Identity.Core.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Identity.Stores.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Localization.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Localization.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.Configuration.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.Console.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.Debug.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.EventLog.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.EventSource.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.TraceSource.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Logging.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.ObjectPool.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Options.DataAnnotations.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Options.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.Primitives.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Extensions.WebEncoders.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.JSInterop.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Net.Http.Headers.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.EventLog.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Pipelines.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Pkcs.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Xml.dll
+microsoft.aspnetcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.RateLimiting.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.CSharp.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.VisualBasic.Core.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.VisualBasic.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Win32.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/Microsoft.Win32.Registry.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.AppContext.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Buffers.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Collections.Concurrent.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Collections.Immutable.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Collections.NonGeneric.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Collections.Specialized.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Collections.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ComponentModel.Annotations.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ComponentModel.DataAnnotations.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ComponentModel.EventBasedAsync.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ComponentModel.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ComponentModel.TypeConverter.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ComponentModel.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Configuration.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Console.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Core.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Data.Common.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Data.DataSetExtensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Data.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.Contracts.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.Debug.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.DiagnosticSource.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.FileVersionInfo.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.Process.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.StackTrace.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.TextWriterTraceListener.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.Tools.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.TraceSource.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Diagnostics.Tracing.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Drawing.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Drawing.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Dynamic.Runtime.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Formats.Asn1.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Formats.Tar.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Globalization.Calendars.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Globalization.Extensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Globalization.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Compression.Brotli.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Compression.FileSystem.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Compression.ZipFile.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Compression.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.FileSystem.AccessControl.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.FileSystem.DriveInfo.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.FileSystem.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.FileSystem.Watcher.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.FileSystem.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.IsolatedStorage.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.MemoryMappedFiles.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Pipes.AccessControl.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.Pipes.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.UnmanagedMemoryStream.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.IO.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Linq.Expressions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Linq.Parallel.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Linq.Queryable.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Linq.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Memory.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Http.Json.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Http.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.HttpListener.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Mail.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.NameResolution.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.NetworkInformation.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Ping.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Quic.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Requests.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Security.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.ServicePoint.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.Sockets.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.WebClient.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.WebHeaderCollection.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.WebProxy.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.WebSockets.Client.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.WebSockets.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Net.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Numerics.Vectors.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Numerics.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ObjectModel.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Private.CoreLib.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Private.DataContractSerialization.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Private.Uri.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Private.Xml.Linq.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Private.Xml.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.DispatchProxy.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.Emit.ILGeneration.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.Emit.Lightweight.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.Emit.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.Extensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.Metadata.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.TypeExtensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Reflection.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Resources.Reader.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Resources.ResourceManager.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Resources.Writer.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.CompilerServices.Unsafe.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.CompilerServices.VisualC.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Extensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Handles.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.InteropServices.JavaScript.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.InteropServices.RuntimeInformation.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.InteropServices.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Intrinsics.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Loader.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Numerics.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Serialization.Formatters.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Serialization.Json.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Serialization.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Serialization.Xml.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.Serialization.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Runtime.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.AccessControl.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Claims.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Algorithms.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Cng.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Csp.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Encoding.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.OpenSsl.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.Primitives.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.X509Certificates.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Cryptography.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Principal.Windows.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.Principal.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.SecureString.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Security.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ServiceModel.Web.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ServiceProcess.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Text.Encoding.CodePages.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Text.Encoding.Extensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Text.Encoding.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Text.Encodings.Web.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Text.Json.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Text.RegularExpressions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Channels.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Overlapped.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Tasks.Dataflow.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Tasks.Extensions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Tasks.Parallel.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Tasks.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Thread.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.ThreadPool.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.Timer.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Threading.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Transactions.Local.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Transactions.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.ValueTuple.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Web.HttpUtility.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Web.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Windows.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.Linq.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.ReaderWriter.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.Serialization.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.XDocument.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.XPath.XDocument.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.XPath.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.XmlDocument.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.XmlSerializer.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.Xml.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/System.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/WindowsBase.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/mscorlib.dll
+microsoft.netcore.app.runtime.linux-musl-x64/8.0.34/runtimes/linux-musl-x64/lib/net8.0/netstandard.dll
+officeimo.archives/3.6.1/lib/net8.0/OfficeIMO.Archives.dll
+officeimo.asciidoc.markdown/3.6.1/lib/net8.0/OfficeIMO.AsciiDoc.Markdown.dll
+officeimo.asciidoc/3.6.1/lib/net8.0/OfficeIMO.AsciiDoc.dll
+officeimo.chm/3.6.1/lib/net8.0/OfficeIMO.Chm.dll
+officeimo.core/3.6.1/lib/net8.0/OfficeIMO.Core.dll
+officeimo.csv/3.6.1/lib/net8.0/OfficeIMO.CSV.dll
+officeimo.djvu/3.6.1/lib/net8.0/OfficeIMO.DjVu.dll
+officeimo.docbook/3.6.1/lib/net8.0/OfficeIMO.DocBook.dll
+officeimo.email.html/3.6.1/lib/net8.0/OfficeIMO.Email.Html.dll
+officeimo.email/3.6.1/lib/net8.0/OfficeIMO.Email.dll
+officeimo.epub/3.6.1/lib/net8.0/OfficeIMO.Epub.dll
+officeimo.excel.pdf/3.6.1/lib/net8.0/OfficeIMO.Excel.Pdf.dll
+officeimo.excel/3.6.1/lib/net8.0/OfficeIMO.Excel.dll
+officeimo.html.anglesharp/3.6.1/lib/net8.0/OfficeIMO.Html.AngleSharp.dll
+officeimo.html.core/3.6.1/lib/net8.0/OfficeIMO.Html.Core.dll
+officeimo.html.pdf/3.6.1/lib/net8.0/OfficeIMO.Html.Pdf.dll
+officeimo.html.rtf/3.6.1/lib/net8.0/OfficeIMO.Html.Rtf.dll
+officeimo.html/3.6.1/lib/net8.0/OfficeIMO.Html.dll
+officeimo.iwork/3.6.1/lib/net8.0/OfficeIMO.IWork.dll
+officeimo.latex.markdown/3.6.1/lib/net8.0/OfficeIMO.Latex.Markdown.dll
+officeimo.latex/3.6.1/lib/net8.0/OfficeIMO.Latex.dll
+officeimo.markdown.html/3.6.1/lib/net8.0/OfficeIMO.Markdown.Html.dll
+officeimo.markdown.pdf/3.6.1/lib/net8.0/OfficeIMO.Markdown.Pdf.dll
+officeimo.markdown/3.6.1/lib/net8.0/OfficeIMO.Markdown.dll
+officeimo.mhtml/3.6.1/lib/net8.0/OfficeIMO.Mhtml.dll
+officeimo.ocr/3.6.1/lib/net8.0/OfficeIMO.Ocr.dll
+officeimo.onenote.markdown/3.6.1/lib/net8.0/OfficeIMO.OneNote.Markdown.dll
+officeimo.onenote/3.6.1/lib/net8.0/OfficeIMO.OneNote.dll
+officeimo.opendocument/3.6.1/lib/net8.0/OfficeIMO.OpenDocument.dll
+officeimo.opml/3.6.1/lib/net8.0/OfficeIMO.Opml.dll
+officeimo.pdf.excel/3.6.1/lib/net8.0/OfficeIMO.Pdf.Excel.dll
+officeimo.pdf.ocr/3.6.1/lib/net8.0/OfficeIMO.Pdf.Ocr.dll
+officeimo.pdf.powerpoint/3.6.1/lib/net8.0/OfficeIMO.Pdf.PowerPoint.dll
+officeimo.pdf.word/3.6.1/lib/net8.0/OfficeIMO.Pdf.Word.dll
+officeimo.pdf/3.6.1/lib/net8.0/OfficeIMO.Pdf.dll
+officeimo.powerpoint.html/3.6.1/lib/net8.0/OfficeIMO.PowerPoint.Html.dll
+officeimo.powerpoint.pdf/3.6.1/lib/net8.0/OfficeIMO.PowerPoint.Pdf.dll
+officeimo.powerpoint/3.6.1/lib/net8.0/OfficeIMO.PowerPoint.dll
+officeimo.publisher/3.6.1/lib/net8.0/OfficeIMO.Publisher.dll
+officeimo.reader.all/3.6.1/lib/net8.0/OfficeIMO.Reader.All.dll
+officeimo.reader.asciidoc/3.6.1/lib/net8.0/OfficeIMO.Reader.AsciiDoc.dll
+officeimo.reader.chm/3.6.1/lib/net8.0/OfficeIMO.Reader.Chm.dll
+officeimo.reader.core/3.6.1/lib/net8.0/OfficeIMO.Reader.Core.dll
+officeimo.reader.csv/3.6.1/lib/net8.0/OfficeIMO.Reader.Csv.dll
+officeimo.reader.dbf/3.6.1/lib/net8.0/OfficeIMO.Reader.Dbf.dll
+officeimo.reader.djvu/3.6.1/lib/net8.0/OfficeIMO.Reader.DjVu.dll
+officeimo.reader.docbook/3.6.1/lib/net8.0/OfficeIMO.Reader.DocBook.dll
+officeimo.reader.email/3.6.1/lib/net8.0/OfficeIMO.Reader.Email.dll
+officeimo.reader.epub/3.6.1/lib/net8.0/OfficeIMO.Reader.Epub.dll
+officeimo.reader.excel/3.6.1/lib/net8.0/OfficeIMO.Reader.Excel.dll
+officeimo.reader.html/3.6.1/lib/net8.0/OfficeIMO.Reader.Html.dll
+officeimo.reader.image/3.6.1/lib/net8.0/OfficeIMO.Reader.Image.dll
+officeimo.reader.iwork/3.6.1/lib/net8.0/OfficeIMO.Reader.IWork.dll
+officeimo.reader.json/3.6.1/lib/net8.0/OfficeIMO.Reader.Json.dll
+officeimo.reader.latex/3.6.1/lib/net8.0/OfficeIMO.Reader.Latex.dll
+officeimo.reader.markdown/3.6.1/lib/net8.0/OfficeIMO.Reader.Markdown.dll
+officeimo.reader.notebook/3.6.1/lib/net8.0/OfficeIMO.Reader.Notebook.dll
+officeimo.reader.onenote/3.6.1/lib/net8.0/OfficeIMO.Reader.OneNote.dll
+officeimo.reader.opendocument/3.6.1/lib/net8.0/OfficeIMO.Reader.OpenDocument.dll
+officeimo.reader.opml/3.6.1/lib/net8.0/OfficeIMO.Reader.Opml.dll
+officeimo.reader.pdf/3.6.1/lib/net8.0/OfficeIMO.Reader.Pdf.dll
+officeimo.reader.powerpoint/3.6.1/lib/net8.0/OfficeIMO.Reader.PowerPoint.dll
+officeimo.reader.publisher/3.6.1/lib/net8.0/OfficeIMO.Reader.Publisher.dll
+officeimo.reader.rtf/3.6.1/lib/net8.0/OfficeIMO.Reader.Rtf.dll
+officeimo.reader.subtitles/3.6.1/lib/net8.0/OfficeIMO.Reader.Subtitles.dll
+officeimo.reader.visio/3.6.1/lib/net8.0/OfficeIMO.Reader.Visio.dll
+officeimo.reader.word/3.6.1/lib/net8.0/OfficeIMO.Reader.Word.dll
+officeimo.reader.xml/3.6.1/lib/net8.0/OfficeIMO.Reader.Xml.dll
+officeimo.reader.xps/3.6.1/lib/net8.0/OfficeIMO.Reader.Xps.dll
+officeimo.reader.yaml/3.6.1/lib/net8.0/OfficeIMO.Reader.Yaml.dll
+officeimo.reader.zip/3.6.1/lib/net8.0/OfficeIMO.Reader.Zip.dll
+officeimo.rtf/3.6.1/lib/net8.0/OfficeIMO.Rtf.dll
+officeimo.visio/3.6.1/lib/net8.0/OfficeIMO.Visio.dll
+officeimo.word.html/3.6.1/lib/net8.0/OfficeIMO.Word.Html.dll
+officeimo.word.markdown/3.6.1/lib/net8.0/OfficeIMO.Word.Markdown.dll
+officeimo.word.pdf/3.6.1/lib/net8.0/OfficeIMO.Word.Pdf.dll
+officeimo.word/3.6.1/lib/net8.0/OfficeIMO.Word.dll
+officeimo.xps/3.6.1/lib/net8.0/OfficeIMO.Xps.dll
+officeimo/3.6.1/lib/net8.0/OfficeIMO.dll
+system.commandline/2.0.0/lib/net8.0/System.CommandLine.dll
+system.commandline/2.0.0/lib/net8.0/zh-Hans/System.CommandLine.resources.dll
+system.io.packaging/10.0.8/lib/net8.0/System.IO.Packaging.dll
+system.io.packaging/8.0.1/lib/net8.0/System.IO.Packaging.dll
+yamldotnet/18.0.0/lib/net8.0/YamlDotNet.dll
+
+``` 
+in dotnet nuget cache folder `/root/.nuget/packages`, repeated for other *target platforms*: `net10.0`,  `net472`, `netstandard2.0`,  and locales,
+total of 400/700 files.
+```sh
+grep 'net8.0' a.txt | grep -vE '/(ru|pl|tr|cs|fr|pt-BR|ko|ja|it|es|de|zh-Hant)/' |wc
+```
+the nuget has a loose equivalent of Maven `<excludes>` DOM, not quite as convenient.
+
+  - `ExcludeAssets` can suppress selected asset types from a package reference.
+  - `PrivateAssets` controls whether dependencies flow to consumers; it does not remove them from the current project's dependency graph.
+  - `IncludeAssets` controls which asset categories are consumed.
+
+For example:
+```xml
+<PackageReference Include="Some.Package" Version="1.0.0">
+  <ExcludeAssets>compile;runtime</ExcludeAssets>
+</PackageReference>
+```
+
+in the `run` container the dotnet application and "vital" dependencies combiner is *"only"* 210 files
+```
+./OfficeIMO.Html.Pdf.dll
+./OfficeIMO.Epub.dll
+./OfficeIMO.Reader.Csv.dll
+./OfficeIMO.Email.Html.dll
+./it/System.CommandLine.resources.dll
+./OfficeIMO.Word.Pdf.dll
+./OfficeIMO.IWork.dll
+./AngleSharp.dll
+./DocumentFormat.OpenXml.dll
+./OfficeIMO.Reader.DocBook.dll
+./OfficeIMO.Word.Markdown.dll
+./OfficeIMO.Reader.Xps.dll
+./OfficeIMO.Html.Rtf.dll
+./ExcelVBAInspect.pdb
+./es/System.CommandLine.resources.dll
+./OfficeIMO.Html.dll
+./OfficeIMO.Reader.OneNote.dll
+./OfficeIMO.dll
+./OfficeIMO.Mhtml.dll
+./OfficeIMO.Reader.Html.dll
+./OfficeIMO.Pdf.Excel.dll
+./DocumentFormat.OpenXml.Framework.dll
+./OfficeIMO.Reader.All.dll
+./OfficeIMO.Opml.dll
+./OfficeIMO.Xps.dll
+./OfficeIMO.Latex.Markdown.dll
+./OfficeIMO.OneNote.dll
+./de/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Core.dll
+./OfficeIMO.Word.dll
+./OfficeIMO.Excel.Pdf.dll
+./OfficeIMO.Visio.dll
+./OfficeIMO.Reader.OpenDocument.dll
+./AngleSharp.Css.dll
+./zh-Hans/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Rtf.dll
+./OfficeIMO.Archives.dll
+./ja/System.CommandLine.resources.dll
+./OfficeIMO.Reader.AsciiDoc.dll
+./OfficeIMO.Pdf.dll
+./OfficeIMO.Reader.Dbf.dll
+./OfficeIMO.Markdown.dll
+./OfficeIMO.DocBook.dll
+./OfficeIMO.Reader.Publisher.dll
+./zh-Hant/System.CommandLine.resources.dll
+./ExcelVBAInspect.runtimeconfig.json
+./OfficeIMO.PowerPoint.Html.dll
+./OfficeIMO.OpenDocument.dll
+./OfficeIMO.DjVu.dll
+./OfficeIMO.Pdf.PowerPoint.dll
+./OfficeIMO.AsciiDoc.Markdown.dll
+./OfficeIMO.Reader.Visio.dll
+./ExcelVBAInspect.dll
+./OfficeIMO.Rtf.dll
+./OfficeIMO.Markdown.Pdf.dll
+./ExcelVBAInspect.deps.json
+./ko/System.CommandLine.resources.dll
+./OfficeIMO.Ocr.dll
+./System.CommandLine.dll
+./OfficeIMO.Markdown.Html.dll
+./OfficeIMO.Core.dll
+./OfficeIMO.Reader.Notebook.dll
+./OfficeIMO.Reader.Word.dll
+./OfficeIMO.Reader.Zip.dll
+./OfficeIMO.Reader.Image.dll
+./OfficeIMO.Pdf.Word.dll
+./OfficeIMO.CSV.dll
+./DbaClientX.Dbf.dll
+./fr/System.CommandLine.resources.dll
+./OfficeIMO.Pdf.Ocr.dll
+./ExcelVBAInspect
+./pt-BR/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Email.dll
+./OfficeIMO.PowerPoint.dll
+./OfficeIMO.Reader.Xml.dll
+./OfficeIMO.Reader.Chm.dll
+./OfficeIMO.Reader.Yaml.dll
+./OfficeIMO.Reader.DjVu.dll
+./OfficeIMO.Reader.Epub.dll
+./cs/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Excel.dll
+./System.IO.Packaging.dll
+./OfficeIMO.Latex.dll
+./OfficeIMO.Reader.Subtitles.dll
+./tr/System.CommandLine.resources.dll
+./OfficeIMO.Email.dll
+./OfficeIMO.OneNote.Markdown.dll
+./OfficeIMO.Publisher.dll
+./pl/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Markdown.dll
+./OfficeIMO.Reader.IWork.dll
+./OfficeIMO.Reader.Pdf.dll
+./OfficeIMO.PowerPoint.Pdf.dll
+./OfficeIMO.Excel.dll
+./ru/System.CommandLine.resources.dll
+./OfficeIMO.Html.AngleSharp.dll
+./OfficeIMO.Reader.Opml.dll
+./OfficeIMO.Reader.PowerPoint.dll
+./linux-musl-x64/OfficeIMO.Html.Pdf.dll
+./linux-musl-x64/OfficeIMO.Epub.dll
+./linux-musl-x64/OfficeIMO.Reader.Csv.dll
+./linux-musl-x64/OfficeIMO.Email.Html.dll
+./linux-musl-x64/it/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Word.Pdf.dll
+./linux-musl-x64/OfficeIMO.IWork.dll
+./linux-musl-x64/AngleSharp.dll
+./linux-musl-x64/DocumentFormat.OpenXml.dll
+./linux-musl-x64/OfficeIMO.Reader.DocBook.dll
+./linux-musl-x64/OfficeIMO.Word.Markdown.dll
+./linux-musl-x64/OfficeIMO.Reader.Xps.dll
+./linux-musl-x64/OfficeIMO.Html.Rtf.dll
+./linux-musl-x64/ExcelVBAInspect.pdb
+./linux-musl-x64/es/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Html.dll
+./linux-musl-x64/OfficeIMO.Reader.OneNote.dll
+./linux-musl-x64/OfficeIMO.dll
+./linux-musl-x64/OfficeIMO.Mhtml.dll
+./linux-musl-x64/OfficeIMO.Reader.Html.dll
+./linux-musl-x64/OfficeIMO.Pdf.Excel.dll
+./linux-musl-x64/DocumentFormat.OpenXml.Framework.dll
+./linux-musl-x64/OfficeIMO.Reader.All.dll
+./linux-musl-x64/OfficeIMO.Opml.dll
+./linux-musl-x64/OfficeIMO.Xps.dll
+./linux-musl-x64/OfficeIMO.Latex.Markdown.dll
+./linux-musl-x64/OfficeIMO.OneNote.dll
+./linux-musl-x64/de/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Reader.Core.dll
+./linux-musl-x64/OfficeIMO.Word.dll
+./linux-musl-x64/OfficeIMO.Excel.Pdf.dll
+./linux-musl-x64/OfficeIMO.Visio.dll
+./linux-musl-x64/OfficeIMO.Reader.OpenDocument.dll
+./linux-musl-x64/AngleSharp.Css.dll
+./linux-musl-x64/zh-Hans/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Reader.Rtf.dll
+./linux-musl-x64/OfficeIMO.Archives.dll
+./linux-musl-x64/ja/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Reader.AsciiDoc.dll
+./linux-musl-x64/OfficeIMO.Pdf.dll
+./linux-musl-x64/OfficeIMO.Reader.Dbf.dll
+./linux-musl-x64/OfficeIMO.Markdown.dll
+./linux-musl-x64/OfficeIMO.DocBook.dll
+./linux-musl-x64/OfficeIMO.Reader.Publisher.dll
+./linux-musl-x64/zh-Hant/System.CommandLine.resources.dll
+./linux-musl-x64/ExcelVBAInspect.runtimeconfig.json
+./linux-musl-x64/OfficeIMO.PowerPoint.Html.dll
+./linux-musl-x64/OfficeIMO.OpenDocument.dll
+./linux-musl-x64/OfficeIMO.DjVu.dll
+./linux-musl-x64/OfficeIMO.Pdf.PowerPoint.dll
+./linux-musl-x64/OfficeIMO.AsciiDoc.Markdown.dll
+./linux-musl-x64/OfficeIMO.Reader.Visio.dll
+./linux-musl-x64/ExcelVBAInspect.dll
+./linux-musl-x64/OfficeIMO.Rtf.dll
+./linux-musl-x64/OfficeIMO.Markdown.Pdf.dll
+./linux-musl-x64/ExcelVBAInspect.deps.json
+./linux-musl-x64/ko/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Ocr.dll
+./linux-musl-x64/System.CommandLine.dll
+./linux-musl-x64/OfficeIMO.Markdown.Html.dll
+./linux-musl-x64/OfficeIMO.Core.dll
+./linux-musl-x64/OfficeIMO.Reader.Notebook.dll
+./linux-musl-x64/OfficeIMO.Reader.Word.dll
+./linux-musl-x64/OfficeIMO.Reader.Zip.dll
+./linux-musl-x64/OfficeIMO.Reader.Image.dll
+./linux-musl-x64/OfficeIMO.Pdf.Word.dll
+./linux-musl-x64/OfficeIMO.CSV.dll
+./linux-musl-x64/DbaClientX.Dbf.dll
+./linux-musl-x64/fr/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Pdf.Ocr.dll
+./linux-musl-x64/ExcelVBAInspect
+./linux-musl-x64/pt-BR/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Reader.Email.dll
+./linux-musl-x64/OfficeIMO.PowerPoint.dll
+./linux-musl-x64/OfficeIMO.Reader.Xml.dll
+./linux-musl-x64/OfficeIMO.Reader.Chm.dll
+./linux-musl-x64/OfficeIMO.Reader.Yaml.dll
+./linux-musl-x64/OfficeIMO.Reader.DjVu.dll
+./linux-musl-x64/OfficeIMO.Reader.Epub.dll
+./linux-musl-x64/cs/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Reader.Excel.dll
+./linux-musl-x64/System.IO.Packaging.dll
+./linux-musl-x64/OfficeIMO.Latex.dll
+./linux-musl-x64/OfficeIMO.Reader.Subtitles.dll
+./linux-musl-x64/tr/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Email.dll
+./linux-musl-x64/OfficeIMO.OneNote.Markdown.dll
+./linux-musl-x64/OfficeIMO.Publisher.dll
+./linux-musl-x64/pl/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Reader.Markdown.dll
+./linux-musl-x64/OfficeIMO.Reader.IWork.dll
+./linux-musl-x64/OfficeIMO.Reader.Pdf.dll
+./linux-musl-x64/OfficeIMO.PowerPoint.Pdf.dll
+./linux-musl-x64/OfficeIMO.Excel.dll
+./linux-musl-x64/ru/System.CommandLine.resources.dll
+./linux-musl-x64/OfficeIMO.Html.AngleSharp.dll
+./linux-musl-x64/OfficeIMO.Reader.Opml.dll
+./linux-musl-x64/OfficeIMO.Reader.PowerPoint.dll
+./linux-musl-x64/OfficeIMO.Chm.dll
+./linux-musl-x64/OfficeIMO.Html.Core.dll
+./linux-musl-x64/OfficeIMO.Reader.Json.dll
+./linux-musl-x64/OfficeIMO.Reader.Latex.dll
+./linux-musl-x64/OfficeIMO.AsciiDoc.dll
+./linux-musl-x64/YamlDotNet.dll
+./linux-musl-x64/OfficeIMO.Word.Html.dll
+./OfficeIMO.Chm.dll
+./OfficeIMO.Html.Core.dll
+./OfficeIMO.Reader.Json.dll
+./OfficeIMO.Reader.Latex.dll
+./OfficeIMO.AsciiDoc.dll
+./YamlDotNet.dll
+./OfficeIMO.Word.Html.dll
+```
+likewise on `mcr.microsoft.com/dotnet/runtime:8.0`:
+
+```text
+./OfficeIMO.Latex.Markdown.dll
+./OfficeIMO.Visio.dll
+./es/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Word.dll
+./OfficeIMO.Xps.dll
+./OfficeIMO.Reader.Publisher.dll
+./linux-x64/OfficeIMO.Latex.Markdown.dll
+./linux-x64/OfficeIMO.Visio.dll
+./linux-x64/es/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.Reader.Word.dll
+./linux-x64/OfficeIMO.Xps.dll
+./linux-x64/OfficeIMO.Reader.Publisher.dll
+./linux-x64/OfficeIMO.Pdf.PowerPoint.dll
+./linux-x64/OfficeIMO.Reader.Pdf.dll
+./linux-x64/pl/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.Ocr.dll
+./linux-x64/OfficeIMO.Pdf.Excel.dll
+./linux-x64/cs/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.OneNote.dll
+./linux-x64/OfficeIMO.dll
+./linux-x64/OfficeIMO.Epub.dll
+./linux-x64/OfficeIMO.Excel.dll
+./linux-x64/OfficeIMO.Reader.Xml.dll
+./linux-x64/OfficeIMO.OpenDocument.dll
+./linux-x64/OfficeIMO.Word.Pdf.dll
+./linux-x64/OfficeIMO.Reader.OneNote.dll
+./linux-x64/OfficeIMO.Word.Markdown.dll
+./linux-x64/OfficeIMO.Reader.Subtitles.dll
+./linux-x64/OfficeIMO.Latex.dll
+./linux-x64/DocumentFormat.OpenXml.Framework.dll
+./linux-x64/OfficeIMO.Reader.All.dll
+./linux-x64/OfficeIMO.Reader.IWork.dll
+./linux-x64/OfficeIMO.Chm.dll
+./linux-x64/OfficeIMO.Html.Core.dll
+./linux-x64/OfficeIMO.Markdown.Pdf.dll
+./linux-x64/OfficeIMO.Reader.Markdown.dll
+./linux-x64/OfficeIMO.Html.Pdf.dll
+./linux-x64/OfficeIMO.Reader.Dbf.dll
+./linux-x64/ExcelVBAInspect.deps.json
+./linux-x64/OfficeIMO.Email.dll
+./linux-x64/OfficeIMO.Excel.Pdf.dll
+./linux-x64/zh-Hant/System.CommandLine.resources.dll
+./linux-x64/System.CommandLine.dll
+./linux-x64/ExcelVBAInspect.pdb
+./linux-x64/OfficeIMO.Reader.Core.dll
+./linux-x64/ExcelVBAInspect.runtimeconfig.json
+./linux-x64/OfficeIMO.Pdf.Word.dll
+./linux-x64/OfficeIMO.Reader.Xps.dll
+./linux-x64/ru/System.CommandLine.resources.dll
+./linux-x64/YamlDotNet.dll
+./linux-x64/OfficeIMO.IWork.dll
+./linux-x64/OfficeIMO.Reader.Html.dll
+./linux-x64/OfficeIMO.PowerPoint.Pdf.dll
+./linux-x64/OfficeIMO.Reader.AsciiDoc.dll
+./linux-x64/OfficeIMO.Html.Rtf.dll
+./linux-x64/OfficeIMO.Reader.Epub.dll
+./linux-x64/OfficeIMO.Word.dll
+./linux-x64/OfficeIMO.Reader.Rtf.dll
+./linux-x64/OfficeIMO.Pdf.dll
+./linux-x64/OfficeIMO.Rtf.dll
+./linux-x64/ja/System.CommandLine.resources.dll
+./linux-x64/zh-Hans/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.Reader.Email.dll
+./linux-x64/OfficeIMO.Reader.Notebook.dll
+./linux-x64/OfficeIMO.Reader.OpenDocument.dll
+./linux-x64/OfficeIMO.AsciiDoc.Markdown.dll
+./linux-x64/OfficeIMO.CSV.dll
+./linux-x64/OfficeIMO.Reader.Chm.dll
+./linux-x64/OfficeIMO.Reader.Opml.dll
+./linux-x64/OfficeIMO.Reader.Zip.dll
+./linux-x64/OfficeIMO.Html.AngleSharp.dll
+./linux-x64/fr/System.CommandLine.resources.dll
+./linux-x64/it/System.CommandLine.resources.dll
+./linux-x64/ko/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.Reader.Yaml.dll
+./linux-x64/DocumentFormat.OpenXml.dll
+./linux-x64/OfficeIMO.Markdown.dll
+./linux-x64/OfficeIMO.Html.dll
+./linux-x64/OfficeIMO.Reader.Csv.dll
+./linux-x64/OfficeIMO.Opml.dll
+./linux-x64/OfficeIMO.Reader.DocBook.dll
+./linux-x64/OfficeIMO.Markdown.Html.dll
+./linux-x64/OfficeIMO.Publisher.dll
+./linux-x64/OfficeIMO.Archives.dll
+./linux-x64/OfficeIMO.DocBook.dll
+./linux-x64/OfficeIMO.DjVu.dll
+./linux-x64/OfficeIMO.Reader.Json.dll
+./linux-x64/tr/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.Word.Html.dll
+./linux-x64/OfficeIMO.Core.dll
+./linux-x64/OfficeIMO.Reader.Latex.dll
+./linux-x64/OfficeIMO.Reader.PowerPoint.dll
+./linux-x64/OfficeIMO.PowerPoint.dll
+./linux-x64/OfficeIMO.AsciiDoc.dll
+./linux-x64/OfficeIMO.Reader.Image.dll
+./linux-x64/OfficeIMO.Reader.Excel.dll
+./linux-x64/OfficeIMO.Email.Html.dll
+./linux-x64/OfficeIMO.Pdf.Ocr.dll
+./linux-x64/OfficeIMO.PowerPoint.Html.dll
+./linux-x64/OfficeIMO.OneNote.Markdown.dll
+./linux-x64/pt-BR/System.CommandLine.resources.dll
+./linux-x64/OfficeIMO.Reader.DjVu.dll
+./linux-x64/DbaClientX.Dbf.dll
+./linux-x64/ExcelVBAInspect.dll
+./linux-x64/OfficeIMO.Reader.Visio.dll
+./linux-x64/AngleSharp.dll
+./linux-x64/OfficeIMO.Mhtml.dll
+./linux-x64/de/System.CommandLine.resources.dll
+./linux-x64/ExcelVBAInspect
+./linux-x64/AngleSharp.Css.dll
+./linux-x64/System.IO.Packaging.dll
+./OfficeIMO.Pdf.PowerPoint.dll
+./OfficeIMO.Reader.Pdf.dll
+./pl/System.CommandLine.resources.dll
+./OfficeIMO.Ocr.dll
+./OfficeIMO.Pdf.Excel.dll
+./cs/System.CommandLine.resources.dll
+./OfficeIMO.OneNote.dll
+./OfficeIMO.dll
+./OfficeIMO.Epub.dll
+./OfficeIMO.Excel.dll
+./OfficeIMO.Reader.Xml.dll
+./OfficeIMO.OpenDocument.dll
+./OfficeIMO.Word.Pdf.dll
+./OfficeIMO.Reader.OneNote.dll
+./OfficeIMO.Word.Markdown.dll
+./OfficeIMO.Reader.Subtitles.dll
+./OfficeIMO.Latex.dll
+./DocumentFormat.OpenXml.Framework.dll
+./OfficeIMO.Reader.All.dll
+./OfficeIMO.Reader.IWork.dll
+./OfficeIMO.Chm.dll
+./OfficeIMO.Html.Core.dll
+./OfficeIMO.Markdown.Pdf.dll
+./OfficeIMO.Reader.Markdown.dll
+./OfficeIMO.Html.Pdf.dll
+./OfficeIMO.Reader.Dbf.dll
+./ExcelVBAInspect.deps.json
+./OfficeIMO.Email.dll
+./OfficeIMO.Excel.Pdf.dll
+./zh-Hant/System.CommandLine.resources.dll
+./System.CommandLine.dll
+./ExcelVBAInspect.pdb
+./OfficeIMO.Reader.Core.dll
+./ExcelVBAInspect.runtimeconfig.json
+./OfficeIMO.Pdf.Word.dll
+./OfficeIMO.Reader.Xps.dll
+./ru/System.CommandLine.resources.dll
+./YamlDotNet.dll
+./OfficeIMO.IWork.dll
+./OfficeIMO.Reader.Html.dll
+./OfficeIMO.PowerPoint.Pdf.dll
+./OfficeIMO.Reader.AsciiDoc.dll
+./OfficeIMO.Html.Rtf.dll
+./OfficeIMO.Reader.Epub.dll
+./OfficeIMO.Word.dll
+./OfficeIMO.Reader.Rtf.dll
+./OfficeIMO.Pdf.dll
+./OfficeIMO.Rtf.dll
+./ja/System.CommandLine.resources.dll
+./zh-Hans/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Email.dll
+./OfficeIMO.Reader.Notebook.dll
+./OfficeIMO.Reader.OpenDocument.dll
+./OfficeIMO.AsciiDoc.Markdown.dll
+./OfficeIMO.CSV.dll
+./OfficeIMO.Reader.Chm.dll
+./OfficeIMO.Reader.Opml.dll
+./OfficeIMO.Reader.Zip.dll
+./OfficeIMO.Html.AngleSharp.dll
+./fr/System.CommandLine.resources.dll
+./it/System.CommandLine.resources.dll
+./ko/System.CommandLine.resources.dll
+./OfficeIMO.Reader.Yaml.dll
+./DocumentFormat.OpenXml.dll
+./OfficeIMO.Markdown.dll
+./OfficeIMO.Html.dll
+./OfficeIMO.Reader.Csv.dll
+./OfficeIMO.Opml.dll
+./OfficeIMO.Reader.DocBook.dll
+./OfficeIMO.Markdown.Html.dll
+./OfficeIMO.Publisher.dll
+./OfficeIMO.Archives.dll
+./OfficeIMO.DocBook.dll
+./OfficeIMO.DjVu.dll
+./OfficeIMO.Reader.Json.dll
+./tr/System.CommandLine.resources.dll
+./OfficeIMO.Word.Html.dll
+./OfficeIMO.Core.dll
+./OfficeIMO.Reader.Latex.dll
+./OfficeIMO.Reader.PowerPoint.dll
+./OfficeIMO.PowerPoint.dll
+./OfficeIMO.AsciiDoc.dll
+./OfficeIMO.Reader.Image.dll
+./OfficeIMO.Reader.Excel.dll
+./OfficeIMO.Email.Html.dll
+./OfficeIMO.Pdf.Ocr.dll
+./OfficeIMO.PowerPoint.Html.dll
+./OfficeIMO.OneNote.Markdown.dll
+./pt-BR/System.CommandLine.resources.dll
+./OfficeIMO.Reader.DjVu.dll
+./DbaClientX.Dbf.dll
+./ExcelVBAInspect.dll
+./OfficeIMO.Reader.Visio.dll
+./AngleSharp.dll
+./OfficeIMO.Mhtml.dll
+./de/System.CommandLine.resources.dll
+./ExcelVBAInspect
+./AngleSharp.Css.dll
+./System.IO.Packaging.dll
+
+```
+compared to 11 files on .Net Framework for excel:
+
+```sh
+ls ../program/excel/Program/bin/Debug/*{dll,exe}
+```
+```text
+../program/excel/Program/bin/Debug/ExcelVBAInspect.exe*
+../program/excel/Program/bin/Debug/DocumentFormat.OpenXml.dll*
+../program/excel/Program/bin/Debug/DocumentFormat.OpenXml.Framework.dll*
+../program/excel/Program/bin/Debug/Microsoft.Bcl.AsyncInterfaces.dll*
+../program/excel/Program/bin/Debug/OfficeIMO.Core.dll*
+../program/excel/Program/bin/Debug/OfficeIMO.dll*
+../program/excel/Program/bin/Debug/OfficeIMO.Excel.dll*
+../program/excel/Program/bin/Debug/System.Memory.dll*
+../program/excel/Program/bin/Debug/System.Runtime.CompilerServices.Unsafe.dll*
+../program/excel/Program/bin/Debug/System.Threading.Tasks.Extensions.dll*
+../program/excel/Program/bin/Debug/Utils.dll*
+```
+and 5 binary for access (including our own `Utility.dll`:
+``` sh
+ls ../program/access/Program/bin/Debug/*{dll,exe}
+```
+```text
+../program/access/Program/bin/Debug/AccessVBAInspect.exe*
+../program/access/Program/bin/Debug/OfficeIMO.Access.dll*
+../program/access/Program/bin/Debug/OfficeIMO.Core.dll*
+../program/access/Program/bin/Debug/OfficeIMO.dll*
+../program/access/Program/bin/Debug/Utils.dll*
+```
+running the application
+
 ```sh
 export IMAGE=test-excel
 docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/ExcelVBAInspect macro-enabled_workbook1.xlsm --extract Modules
 ```
+
 ```text
 ExcelVBAInspect Extracting: Modules
 Opened /xl/vbaProject.bin: Sheet1,Sheet1 (Sheetname1),ThisWorkbook
@@ -1314,6 +2192,195 @@ the intended layout is (truncated):
 └───system.threading.tasks.extensions.4.6.3
     └───lib
         └───net462
+```
+Download the latest recommended nuget.exe (v8.0.0) directly from the NuGet Gallery [Downloads Page](https://www.nuget.org/downloads)  [link](https://dist.nuget.org/win-x86-commandline/v7.6.0/nuget.exe)
+
+
+```cmd
+%userprofile%\downloads\nuget.exe restore Program/packages.config  -PackagesDirectory ../packages  -Verbosity detailed
+```
+```text
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Core',Version='3.6.2')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO',Version='3.6.2')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml',Version='3.5.1')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml.Framework',Version='3.5.1')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='Microsoft.Bcl.AsyncInterfaces',Version='10.0.9')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Threading.Tasks.Extensions',Version='4.6.3')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Memory',Version='4.6.3')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Excel',Version='3.6.2')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO',Version='3.6.2.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml.Framework',Version='3.5.1.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Core',Version='3.6.2.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='Microsoft.Bcl.AsyncInterfaces',Version='10.0.9.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='DocumentFormat.OpenXml',Version='3.5.1.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Threading.Tasks.Extensions',Version='4.6.3.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Memory',Version='4.6.3.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='OfficeIMO.Excel',Version='3.6.2.0')
+GET https://www.myget.org/F/workflow/api/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1.0.0')
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO.Excel'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO.Core'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+```
+
+need to supply `nuget-test.config`
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="nuget.org"
+         value="https://api.nuget.org/v3/index.json" />
+  </packageSources>
+</configuration>
+```
+
+```cmd
+%userprofile%\downloads\nuget.exe restore Program/packages.config  -PackagesDirectory ../packages  -ConfigFile %CD%\nuget.config -Verbosity detailed
+```
+```text
+GET https://api.nuget.org/v3/index.json/Packages(Id='DocumentFormat.OpenXml.Framework',Version='3.5.1')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='OfficeIMO.Excel',Version='3.6.2')
+GET https://api.nuget.org/v3/index.json/Packages(Id='DocumentFormat.OpenXml',Version='3.5.1')
+GET https://api.nuget.org/v3/index.json/Packages(Id='Microsoft.Bcl.AsyncInterfaces',Version='10.0.9')
+GET https://api.nuget.org/v3/index.json/Packages(Id='OfficeIMO',Version='3.6.2')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Memory',Version='4.6.3')
+GET https://api.nuget.org/v3/index.json/Packages(Id='OfficeIMO.Core',Version='3.6.2')
+GET https://api.nuget.org/v3/index.json/Packages(Id='OfficeIMO.Core',Version='3.6.2.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='Microsoft.Bcl.AsyncInterfaces',Version='10.0.9.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='OfficeIMO',Version='3.6.2.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Threading.Tasks.Extensions',Version='4.6.3')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Threading.Tasks.Extensions',Version='4.6.3.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='OfficeIMO.Excel',Version='3.6.2.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='DocumentFormat.OpenXml',Version='3.5.1.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Memory',Version='4.6.3.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='DocumentFormat.OpenXml.Framework',Version='3.5.1.0')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1')
+GET https://api.nuget.org/v3/index.json/Packages(Id='System.Runtime.CompilerServices.Unsafe',Version='6.1.0.0')
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO.Excel'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.6.2' of package 'OfficeIMO.Core'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.5.1' of package 'DocumentFormat.OpenXml'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '3.5.1' of package 'DocumentFormat.OpenXml.Framework'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '10.0.9' of package 'Microsoft.Bcl.AsyncInterfaces'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '4.6.3' of package 'System.Memory'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '6.1.0' of package 'System.Runtime.CompilerServices.Unsafe'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+System.InvalidOperationException: Unable to find version '4.6.3' of package 'System.Threading.Tasks.Extensions'.
+   at NuGet.PackageHelper.ResolvePackage(IPackageRepository repository, String packageId, SemanticVersion version)
+   at NuGet.Commands.RestoreCommand.RestorePackage(IFileSystem packagesFolderFileSystem, String packageId, SemanticVersion version, Boolean packageRestoreConsent, ConcurrentQueue`1 satellitePackages)
+   at NuGet.Commands.RestoreCommand.<>c__DisplayClass5.<>c__DisplayClass7.<ExecuteInParallel>b__2()
+   at System.Threading.Tasks.Task`1.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+
+```
+- need to make protocol explicit in `nuget.config`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="nuget.org"
+         value="https://api.nuget.org/v3/index.json"
+         protocolVersion="3" />
+  </packageSources>
+</configuration>
+```
+```
+PATH=%PATH%;c:\Program Files (x86)\SharpDevelop\5.1\AddIns\Misc\PackageManagement  
+nuget.exe restore Program/packages.config -PackagesDirectory ../packages -ConfigFile %CD%\nuget.config -Verbosity detailed
+```
+```text
+Installing 'DocumentFormat.OpenXml.Framework 3.5.1'.
+Installing 'OfficeIMO.Core 3.6.2'.
+Installing 'DocumentFormat.OpenXml 3.5.1'.
+Installing 'Microsoft.Bcl.AsyncInterfaces 10.0.9'.
+Installing 'OfficeIMO 3.6.2'.
+Installing 'System.Memory 4.6.3'.
+Installing 'OfficeIMO.Excel 3.6.2'.
+Installing 'System.Runtime.CompilerServices.Unsafe 6.1.0'.
+Successfully installed 'System.Runtime.CompilerServices.Unsafe 6.1.0'.
+Successfully installed 'System.Memory 4.6.3'.
+Installing 'System.Threading.Tasks.Extensions 4.6.3'.
+Successfully installed 'Microsoft.Bcl.AsyncInterfaces 10.0.9'.
+Successfully installed 'System.Threading.Tasks.Extensions 4.6.3'.
+Successfully installed 'DocumentFormat.OpenXml.Framework 3.5.1'.
+Successfully installed 'OfficeIMO 3.6.2'.
+Successfully installed 'OfficeIMO.Excel 3.6.2'.
+Successfully installed 'DocumentFormat.OpenXml 3.5.1'.
+Successfully installed 'OfficeIMO.Core 3.6.2'.
+```
+```
+nuget.exe restore Test\packages.config -PackagesDirectory ../packages -ConfigFile %CD%\nuget.config -Verbosity detailed
+```
+```text
+Installing 'NUnit 2.6.4'.
+Successfully installed 'NUnit 2.6.4'.
+```
+```cmd
+cd ..\access
+nuget.exe restore Program/packages.config -PackagesDirectory ../packages -ConfigFile %CD%\nuget.config -Verbosity detailed
+```
+```text
+GET https://www.nuget.org/api/v2/Packages(Id='OfficeIMO.Access',Version='3.6.2')
+Installing 'OfficeIMO.Access 3.6.2'.
+GET https://www.nuget.org/api/v2/package/OfficeIMO.Access/3.6.2
+Successfully installed 'OfficeIMO.Access 3.6.2'.
+All packages listed in packages.config are already installed.
 ```
 ### See Also:
 
