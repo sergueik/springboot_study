@@ -1201,6 +1201,211 @@ sequenceDiagram
     COM-->>Script: Return value
 ```
 
+
+NOTE: 
+
+
+With __MSXML__ the chain is relatively straightforward:
+
+```code
+VBA
+ |
+ v
+COM activation
+ |
+ v
+MSXML native COM server
+ |
+ v
+IDispatch
+ |
+ v
+Automation object
+
+```
+and the sequence diagram stops at the native COM boundary. 
+
+Other COM objects, notably __DAO__ introduces another architectural layer that is worth making explicit.
+__Microsoft Access__ is an especially interesting case because __COM__
+is not merely an interoperability facility bolted onto the application. It is part of the application's architecture:
+
+> NOTE: the example is written in Powershell but it is "pure COM VB":
+
+```powershell
+# 1. COM activation: resolve Access.Application ProgID and instantiate Access
+$access = New-Object -ComObject Access.Application
+
+# 2. Invoke a method on the Access.Application Automation object.
+#    Access creates a new Form object and returns an object reference.
+$form = $access.CreateForm()
+
+# 3. Invoke another Access.Application method.
+#    CurrentDb returns a DAO.Database Automation object.
+$db = $access.CurrentDb()
+```
+
+What happens at each line?
+
+|Line|Object / component	|Interpretation|
+|----|--------------------|--------------|
+|1	|`Access.Application`	|Initial and explict [Access.Application](https://learn.microsoft.com/en-us/office/vba/api/access.application) COM activation|
+|2	|`Access.Application` → `Access.Form`	|Access creates and returns a [Form](https://learn.microsoft.com/en-us/office/vba/api/access.form) object|
+|3	|`Access.Application` → `DAO.Database`	|Access returns a [DAO](https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-object-dao) database object|
+
+There is an important distinction about line 2:
+
+`CreateForm()` is a method of the __Access Application__ object. 
+It does not mean PowerShell independently activates another COM server through a new `ProgID`/`CLSID` lookup.
+
+However, the returned Form is itself an Automation object, with its own COM identity and interface.
+
+Line 3 is even more interesting. `CurrentDb()` returns a __DAO Database__ object. 
+
+
+One subtlety worth retaining: DAO.Database is a distinct COM object, but that does not necessarily mean a separate COM server process or even a separate DLL activation. Access can supply the object through its existing Automation interface.
+
+The educational punchline: COM activation is only the entrance. Once inside an Automation object model, methods can return objects belonging to entirely different COM libraries and object models.
+
+For legacy Access modernization, this is precisely why a source-code inventory of CreateObject() and New statements is insufficient. The returned-object graph matters just as much
+
+
+That object belongs to the __DAO__ object model, rather than being another __Access Application__ object.
+```code
+flowchart TD
+    PS[PowerShell]
+    APP[Access.Application]
+    FORM[Access.Form]
+    DAO[DAO.Database]
+
+    PS -->|New-Object -ComObject| APP
+    APP -->|CreateForm| FORM
+    APP -->|CurrentDb| DAO
+
+    style APP fill:#dceeff,stroke:#3478b8
+    style DAO fill:#fff0d9,stroke:#bd8130
+```
+
+![Capture Powershell VB interpo](screenshots/capture-powershell-vb.png)
+
+
+```mermaid
+flowchart TD
+    PS[PowerShell]
+    APP[Access.Application]
+    FORM[Access.Form]
+    DAO[DAO.Database]
+
+    PS -->|New-Object -ComObject| APP
+    APP -->|CreateForm| FORM
+    APP -->|CurrentDb| DAO
+
+    style APP fill:#dceeff,stroke:#3478b8
+    style DAO fill:#fff0d9,stroke:#bd8130
+```
+
+With __Office interop__ __DAO__, the registry's `InprocServer32` entry can reveal a much more interesting implementation:
+```code
+VBA / Access
+     |
+     v
+COM Runtime
+     |
+     v
+CLSID / ProgID resolution
+     |
+     v
+InprocServer32
+     |
+     +---- mscoree.dll
+     |
+     v
+CLR activation
+     |
+     v
+.NET assembly identification
+     |
+     +---- Assembly name
+     +---- Class name
+     +---- Version
+     +---- Culture
+     +---- PublicKeyToken
+     |
+     v
+Managed COM Callable Wrapper (CCW)
+     |
+     v
+.NET DAO implementation
+     |
+     v
+IDispatch / IUnknown
+     |
+     v
+VBA Automation client
+```
+
+There is an important technical distinction here: `mscoree.dll` is the native __CLR__ __COM__ activation shim. 
+It is not the __DAO__ implementation itself. The assembly identity and class information lead to the managed implementation.
+
+I'd extend your Mermaid diagram with a separate activation sequence, rather than hiding this discovery inside the existing COM-server participant.
+
+```code
+sequenceDiagram
+    autonumber
+    participant VBA as Excel / Access VBA
+    participant COM as COM Runtime
+    participant REG as Windows Registry
+    participant SHIM as mscoree.dll
+    participant CLR as .NET CLR
+    participant ASM as DAO Interop Assembly
+    participant OBJ as Managed DAO Object
+
+    VBA->>COM: CreateObject(ProgID)
+    COM->>REG: Resolve ProgID to CLSID
+    REG-->>COM: CLSID
+    COM->>REG: Read InprocServer32
+    REG-->>COM: mscoree.dll
+
+    COM->>SHIM: DllGetClassObject
+    SHIM->>REG: Read CLR class registration
+    REG-->>SHIM: Assembly, Class, Version, Culture, PublicKeyToken
+    SHIM->>CLR: Activate managed class
+    CLR->>ASM: Load assembly
+    ASM-->>CLR: Managed class metadata
+    CLR->>OBJ: Instantiate DAO object
+    OBJ-->>COM: Expose COM interfaces
+    COM-->>VBA: Return Automation object
+```
+
+![Capture DAO COM NET Resolution](screenshots/capture-COM-NET-Sequence.png)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant VBA as Excel / Access VBA
+    participant COM as COM Runtime
+    participant REG as Windows Registry
+    participant SHIM as mscoree.dll
+    participant CLR as .NET CLR
+    participant ASM as DAO Interop Assembly
+    participant OBJ as Managed DAO Object
+
+    VBA->>COM: CreateObject(ProgID)
+    COM->>REG: Resolve ProgID to CLSID
+    REG-->>COM: CLSID
+    COM->>REG: Read InprocServer32
+    REG-->>COM: mscoree.dll
+
+    COM->>SHIM: DllGetClassObject
+    SHIM->>REG: Read CLR class registration
+    REG-->>SHIM: Assembly, Class, Version, Culture, PublicKeyToken
+    SHIM->>CLR: Activate managed class
+    CLR->>ASM: Load assembly
+    ASM-->>CLR: Managed class metadata
+    CLR->>OBJ: Instantiate DAO object
+    OBJ-->>COM: Expose COM interfaces
+    COM-->>VBA: Return Automation object
+```
+
 ```vbscript
 
 Option Explicit
