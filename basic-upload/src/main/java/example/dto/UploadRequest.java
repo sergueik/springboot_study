@@ -5,8 +5,6 @@ import java.util.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import example.controller.MapController;
-
 public class UploadRequest {
 	private static final Logger logger = LoggerFactory.getLogger(UploadRequest.class);
 

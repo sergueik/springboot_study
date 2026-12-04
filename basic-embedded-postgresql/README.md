@@ -11,7 +11,7 @@ mvn spring-boot:run
 ~/.embedpostgresql
 ```
 #### Windows Specific Issues
-* on Widows the application is not ntirely stable:
+* on Widows the application is not entirely stable:
 
  + in first run fails with
 ```text

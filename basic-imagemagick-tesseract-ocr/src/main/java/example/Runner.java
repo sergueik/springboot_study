@@ -63,6 +63,7 @@ public class Runner {
 		if (cli.containsKey("help") || !cli.containsKey("outputfile") || !cli.containsKey("screenfile")) {
 			System.err.println(
 					String.format("Usage: jar " + "-screenfile <filename> -outputfile <filename> -font <font>\r\n"));
+			System.err.println(cli.keySet());
 			return;
 		}
 		if (cli.containsKey("outputfile"))
@@ -214,6 +215,9 @@ public class Runner {
 
 	// Extremely simple CLI parser: -key value
 	private static Map<String, String> parseArgs(String[] args) {
+		if (String.join("", args).indexOf("debug") != -1) {
+		}
+
 		Map<String, String> map = new HashMap<>();
 		for (int i = 0; i < args.length - 1; i++) {
 			if (args[i].startsWith("-")) {

@@ -160,8 +160,9 @@ docker container rm $NAME
 docker run --name $NAME --entrypoint='' -it jauderho/yt-dlp:$TAG sh
 ```
 then make the command arguments verbose
-```
-yt-dlp -v  --extractor-args "youtube:player_client=tv" -f 251 "https://www.youtube.com/watch?v=V5TDl7EtpjY"
+```sh
+URL='https://www.youtube.com/watch?v=V5TDl7EtpjY'
+yt-dlp -v --extractor-args "youtube:player_client=tv" -f 251 $URL
 ```
 examine the error (truncated):
 ```text

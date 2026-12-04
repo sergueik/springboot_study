@@ -181,164 +181,205 @@ r*\w?@????4?f+y????????fN8@r?C???#???l?
 ```
 
 
-  What the signatures tell us
+What the signatures tell us
 
-  |File|Size|Signature|Interpretation|
-  |----|----|---------|----------------|
-  |f_00216c|80 KB|1F 8B 08|gzip-compressed content|
-  |f_00216d|128 KB|1F 8B 08|gzip-compressed content|
-  |f_00218b|24 KB|unknown binary|possibly encoded/compressed/cache object|
-  |f_002237|48 KB|77 4F 46 32|WOFF2 web font|
-  |f_002245|56 KB|unknown binary|likely binary resource|
-  |f_002247|29 KB|unknown binary|likely binary resource|
-
-
-  ```
-  $cache = "$env:LOCALAPPDATA\Google\Chrome\User Data.BACKUP\Default\Cache\Cache_Data"
-  cd $cache
-
-  foreach ($name in @("f_00216c", "f_00216d")) {
-      $file = Join-Path $cache $name
-
-      $input = [System.IO.File]::OpenRead($file)
-      $gzip = New-Object System.IO.Compression.GZipStream(
-          $input,
-          [System.IO.Compression.CompressionMode]::Decompress
-      )
-
-      $output = New-Object System.IO.MemoryStream
-      $gzip.CopyTo($output)
-
-      $gzip.Dispose()
-      $input.Dispose()
-
-      $bytes = $output.ToArray()
-      $output.Dispose()
-
-      $text = [System.Text.Encoding]::UTF8.GetString($bytes)
-
-      Write-Host "`n===== $name : decompressed $($bytes.Length) bytes ====="
-
-      # First 1000 characters
-      Write-Host $text.Substring(0, [Math]::Min(1000, $text.Length))
-
-      Write-Host "`n--- interesting strings ---"
-
-      [regex]::Matches(
-          $text,
-          '.{0,100}(?:baggage|bagage|personal.?item|small.?item|dimension|40.{0,30}30|30.{0,30}20|15.?cm|20.?cm).{0,200}',
-          [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
-      ) |
-      Select-Object -First 20 |
-      ForEach-Object {
-          Write-Host $_.Value
-      }
-  }
-  ```
+|File|Size|Signature|Interpretation|
+|----|----|---------|----------------|
+|f_00216c|80 KB|`1F` `8B` `08`|gzip-compressed content|
+|f_00216d|128 KB|`1F` `8B` `08`|gzip-compressed content|
+|f_00218b|24 KB|unknown binary|possibly encoded/compressed/cache object|
+|f_002237|48 KB|`77` `4F` `46` `32`|WOFF2 web font|
+|f_002245|56 KB|unknown binary|likely binary resource|
+|f_002247|29 KB|unknown binary|likely binary resource|
 
 
-  ```text
-   Copyright The Closure Library Authors.
-   SPDX-License-Identifier: Apache-2.0
-  */
-  /*
+```powershell
+$cache = "$env:LOCALAPPDATA\Google\Chrome\User Data.BACKUP\Default\Cache\Cache_Data"
+cd $cache
 
-   Copyright Google LLC
-   SPDX-License-Identifier: Apache-2.0
-  */
-  /*
-   SPDX-License-Identifier: Apache-2.0
-  */
-  /*
+foreach ($name in @('f_00216c', 'f_00216d')) {  $file = Join-Path $cache $name
 
-   Copyright 2024 Google, Inc
-   SPDX-License-Identifier: MIT
-  */
-  /*
+$input = [System.IO.File]::OpenRead($file)
+$gzip = new-object System.IO.Compression.GZipStream( $input, [System.IO.Compression.CompressionMode]::Decompress )
 
-   Copyright 2005, 2007 Bob Ippolito. All Rights Reserved.
-   Copyright The Closure Library Authors.
-   SPDX-License-Identifier: MIT
-  */
-  /*
+$output = New-Object System.IO.MemoryStream;  $gzip.CopyTo($output); $gzip.Dispose()
+$input.Dispose()
 
-   Copyright Google LLC All Rights Reserved.
+$bytes = $output.ToArray()
+$output.Dispose()
 
-   Use of this source code is governed by an MIT-style license that can be
-   found in the LICENSE file at https://angular.dev/license
-  */
-  var ja,aaa,Ia,Ja,baa,Ma,eb,ub,wb,xb,yb,Bb,Fb,faa,Vb,$b,ac,bc,cc,ec,fc,mc,gaa,haa,oc,qc,wc,xc,Ac,kaa,jaa,yc,maa,Jc,Sc,Tc,ed,jd,md,rd,nd,Kd,Gd,Hd,R
-  d,uaa,ge,xaa,zaa,ne,ye,Aaa,Fe,Ge,Ie,Ke,Ne,We,Ve,Te,Xe,Ye,qf,Daa,Ff,Gf,Kf,Eaa,Pf,rg,Haa,Iaa,Jaa,Kaa,xg,Ag,Mg,Sg,Ug,Vg,$g,bh,fh,jh,hh,Raa,ph,Saa,Ta
-  a,Uaa,Vaa,Waa,Xaa,Lh,Y
+$text = [System.Text.Encoding]::UTF8.GetString($bytes)
 
-  --- interesting strings ---
-  .Xk[2]&8),tca=!!(_.Xk[2]&2),uca=!!(_.Xk[2]&4);var gl,Yb,wca,ke,tb,il,jl;gl=Wk(1,!0);Yb=el?jca:Wk(610401301,!1);_.vca=el?fl||!kca:Wk(1331761403,!0
-  );wca=el?lca:Wk(651175828,!1);ke=el?fl||!mca:Wk(748402147,!0);_.xca=el?nca:Wk(861377723,!1);_.hl=el?oca:Wk(861377724,!1);_.yca=el?fl||!pca:Wk(869
-  336904,gl);_.zc
+Write-Host "`n===== $name : decompressed $($bytes.Length) bytes ====="
+Write-Host $text.Substring(0, [Math]::Min(1000, $text.Length))
+Write-Host "`n--- interesting strings ---"
+[regex]::Matches( $text, '.{0,100}(?:baggage|bagage|personal.?item|small.?item|dimension|40.{0,30}30|30.{0,30}20|15.?cm|20.?cm).{0,200}', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase  ) |
+select-object -First 20 | ForEach-Object { Write-Host $_.Value }  }
+```
 
-  ===== f_00216d : decompressed 362284 bytes =====
-  "use strict";_F_installCss(":root{--boq-chrometransition-background:#eee;--boq-chrometransition-active-background-opacity:0.8}.KL4X6e{background:
-  var(--boq-chrometransition-background);bottom:0;left:0;opacity:0;position:absolute;right:0;top:0}.TuA45b{opacity:var(--boq-chrometransition-activ
-  e-background-opacity)}sentinel{}");
-  this.default_OneGoogleWidgetUi=this.default_OneGoogleWidgetUi||{};(function(_){var window=this;
-  try{
-  _.EA=function(a){if(a instanceof _.DA)return a.j;throw Error("x");};_.FA=function(a){return new _.DA(_.Pa,a[0].toLowerCase())};_.GA=function(a,b)
-  {var c,d,e;return _.Mk(function(f){if(f.l==1){_.hg(a);a[_.Sf]||_.Qf(a);if(a.zd&&!a[_.Sf])return f.return(Promise.resolve(_.jg(a,b)));c=new Promis
-  e(function(g,h){a[_.Sf](g,function(k){_.nf(k)?g(k):h(k)})});return f.j(c,2)}d=f.o;return f.return(_.ig(d,_.Of(a),(e=b)==null?void 0:e.optional))}
-  )};
-  _.HA=function(a,b){_.hg(a);var c=_.fg();if(a[_.Sf]){var d=null;return function(){return d?d:d=_.gg(c,function(){return _.GA(a,b)})}}va
+this dumps the expanded pages
+```text
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+/*
 
-  --- interesting strings ---
-  ribute("dir")}};hha=/<[^>]*>|&[^;]+;/g;lha=RegExp("[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud
-  804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]");
-  jha=RegExp("^[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\
-  ufe00-\ufe6f\ufefd-\uffff]*[\u0591-\u06ef\u06fa-\u08ff\u200f\ud802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc]");kha=/^http:\/\/.*/;_.nha=RegE
+ Copyright Google LLC
+ SPDX-License-Identifier: Apache-2.0
+*/
+/*
+ SPDX-License-Identifier: Apache-2.0
+*/
+/*
 
-  xp("[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe
-  6f\ufefd-\uffff][^\u0591-\u06ef\u06fa-\u08ff\u200f\ud802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc]*$");
-  802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc][^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud
-  804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]*$");iha=/\s+/;mha=/[\d\u06f0-\u06f9]/;
+ Copyright 2024 Google, Inc
+ SPDX-License-Identifier: MIT
+*/
+/*
 
-  ```
-  ```powershell
+ Copyright 2005, 2007 Bob Ippolito. All Rights Reserved.
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: MIT
+*/
+/*
 
-  $cache = "$env:LOCALAPPDATA\Google\Chrome\User Data.BACKUP\Default\Cache\Cache_Data"
-  cd $cache
+ Copyright Google LLC All Rights Reserved.
 
-  $files = @(
-      "f_00218b",
-      "f_002245",
-      "f_002247"
-  )
+ Use of this source code is governed by an MIT-style license that can be
+ found in the LICENSE file at https://angular.dev/license
+*/
+var ja,aaa,Ia,Ja,baa,Ma,eb,ub,wb,xb,yb,Bb,Fb,faa,Vb,$b,ac,bc,cc,ec,fc,mc,gaa,haa,oc,qc,wc,xc,Ac,kaa,jaa,yc,maa,Jc,Sc,Tc,ed,jd,md,rd,nd,Kd,Gd,Hd,R
+d,uaa,ge,xaa,zaa,ne,ye,Aaa,Fe,Ge,Ie,Ke,Ne,We,Ve,Te,Xe,Ye,qf,Daa,Ff,Gf,Kf,Eaa,Pf,rg,Haa,Iaa,Jaa,Kaa,xg,Ag,Mg,Sg,Ug,Vg,$g,bh,fh,jh,hh,Raa,ph,Saa,Ta
+a,Uaa,Vaa,Waa,Xaa,Lh,Y
 
-  foreach ($name in $files) {
-      $file = Join-Path $cache $name
-      $bytes = [System.IO.File]::ReadAllBytes($file)
+--- interesting strings ---
+.Xk[2]&8),tca=!!(_.Xk[2]&2),uca=!!(_.Xk[2]&4);var gl,Yb,wca,ke,tb,il,jl;gl=Wk(1,!0);Yb=el?jca:Wk(610401301,!1);_.vca=el?fl||!kca:Wk(1331761403,!0
+);wca=el?lca:Wk(651175828,!1);ke=el?fl||!mca:Wk(748402147,!0);_.xca=el?nca:Wk(861377723,!1);_.hl=el?oca:Wk(861377724,!1);_.yca=el?fl||!pca:Wk(869
+336904,gl);_.zc
 
-      Write-Host "`n========================================"
-      Write-Host "$name : $($bytes.Length) bytes"
-      Write-Host "========================================"
+===== f_00216d : decompressed 362284 bytes =====
+"use strict";_F_installCss(":root{--boq-chrometransition-background:#eee;--boq-chrometransition-active-background-opacity:0.8}.KL4X6e{background:
+var(--boq-chrometransition-background);bottom:0;left:0;opacity:0;position:absolute;right:0;top:0}.TuA45b{opacity:var(--boq-chrometransition-activ
+e-background-opacity)}sentinel{}");
+this.default_OneGoogleWidgetUi=this.default_OneGoogleWidgetUi||{};(function(_){var window=this;
+try{
+_.EA=function(a){if(a instanceof _.DA)return a.j;throw Error("x");};_.FA=function(a){return new _.DA(_.Pa,a[0].toLowerCase())};_.GA=function(a,b)
+{var c,d,e;return _.Mk(function(f){if(f.l==1){_.hg(a);a[_.Sf]||_.Qf(a);if(a.zd&&!a[_.Sf])return f.return(Promise.resolve(_.jg(a,b)));c=new Promis
+e(function(g,h){a[_.Sf](g,function(k){_.nf(k)?g(k):h(k)})});return f.j(c,2)}d=f.o;return f.return(_.ig(d,_.Of(a),(e=b)==null?void 0:e.optional))}
+)};
+_.HA=function(a,b){_.hg(a);var c=_.fg();if(a[_.Sf]){var d=null;return function(){return d?d:d=_.gg(c,function(){return _.GA(a,b)})}}va
 
-      # ASCII strings
-      $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
+--- interesting strings ---
+ribute("dir")}};hha=/<[^>]*>|&[^;]+;/g;lha=RegExp("[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud
+804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]");
+jha=RegExp("^[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\
+ufe00-\ufe6f\ufefd-\uffff]*[\u0591-\u06ef\u06fa-\u08ff\u200f\ud802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc]");kha=/^http:\/\/.*/;_.nha=RegE
 
-      Write-Host "`n-- ASCII strings --"
+xp("[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe
+6f\ufefd-\uffff][^\u0591-\u06ef\u06fa-\u08ff\u200f\ud802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc]*$");
+802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc][^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud
+804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]*$");iha=/\s+/;mha=/[\d\u06f0-\u06f9]/;
 
-      [regex]::Matches($ascii, '[ -~]{12,}') |
-          Select-Object -First 40 |
-          ForEach-Object {
-              Write-Host $_.Value
-          }
+```
+  
+```powershell
+$cache = "$env:LOCALAPPDATA\Google\Chrome\User Data.BACKUP\Default\Cache\Cache_Data"
+cd $cache
 
-      # UTF-16LE strings
-      $unicode = [System.Text.Encoding]::Unicode.GetString($bytes)
+$files = @( 'f_00218b', 'f_002245','f_002247' )
 
-      Write-Host "`n-- UTF-16LE strings --"
+foreach ($name in $files) {
+    $file = Join-Path $cache $name
+    $bytes = [System.IO.File]::ReadAllBytes($file)
 
-      [regex]::Matches($unicode, '[\x20-\x7E]{8,}') |
-          Select-Object -First 40 |
-          ForEach-Object {
-              Write-Host $_.Value
-          }
-  }
-  ```
+    Write-Host "`n===========`n$name : $($bytes.Length) bytes`n================"
+
+    # ASCII strings
+    $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
+
+    Write-Host "`n-- ASCII strings --"
+
+    [regex]::Matches($ascii, '[a-z0-9."! -~]{12,}') |
+        Select-Object -First 12 |
+        ForEach-Object {
+            Write-Host $_.Value
+        }
+
+    # UTF-16LE strings
+    $unicode = [System.Text.Encoding]::Unicode.GetString($bytes)
+
+    Write-Host "`n-- UTF-16LE strings --"
+
+    [regex]::Matches($unicode, '[\x20-\x7E]{8,}') |
+        Select-Object -First 12 |
+        ForEach-Object {
+            Write-Host $_.Value
+        }
+}
+
+```
+
+```text
+
+
+===========
+f_00218b : 24534 bytes
+================
+
+-- ASCII strings --
+N???@?2?Z?Xs?
+M/???c????}u?
+l\?HVN?{_?_?Q??
+?\??pc?Mp?Ed????@8cp
+????/Q?@~????
+?n??]E?B9.?????1s????W???4?wt???H?*?)??;???boiF??(?z???>
+?,??JJ??????\
+?*?6????.n'Udi&!x?,??LB??
+q1z??7?,?m???????
+{_???(p?sw.'??
+Z?G?C??0[o?8?
+%,?^,+y????.([
+
+-- UTF-16LE strings --
+
+===========
+f_002245 : 56176 bytes
+================
+
+-- ASCII strings --
+]?(??#``d?s&"?8
+`????sqk?pO???}??
+???b??S?>3???t?E?K?C???[
+{o?j???$]?]?
+?V?}??U?cb?a??
+?????$ ????VU?
+??-?7_N$'???t?
+ ?????"??????k?????:?
+??9??VN?>??e???
+?[?o/???????F
+?c?,???V?W?????|?:U???#~S-7S?U??????.K?2Ll%?
+}???T??MK5t'??
+
+-- UTF-16LE strings --
+
+===========
+f_002247 : 29044 bytes
+================
+
+-- ASCII strings --
+?XM?}2v?q##Q?(?K-?
+$=*??%???hO?k?'??a?C?t?
+????}?F*???:
+???8?(???UpK
+?C??0??????U?X?
+?9???g??W???5??
+?Cm???8?Pba????)
+???3????gv?????K?
+??t?Y??(?JZ????/
+<???????????W
+b)Dm?????0?\J=
+?????????^?W?$H
+
+-- UTF-16LE strings --
+
+```

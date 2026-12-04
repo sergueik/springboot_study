@@ -1,4 +1,5 @@
-### Info
+
+https://tcserver.docs.pivotal.io/4x/docs-tcserver/topics/tcserver-with-docker.html### Info
 
 This directory contains [tcserver] (https://tcserver.docs.pivotal.io/4x/docs-tcserver/topics/tcserver-with-docker.html) images based on centos and alpine
 
@@ -128,7 +129,7 @@ application.value(from file) = some data
 </pre>
 </body></html>
 ```
-NOTE: the [encryption of the applicstion properties](ttps://tcserver.docs.pivotal.io/4x/docs-tcserver/topics/encoding-properties.html)
+NOTE: the [encryption of the application properties](https://tcserver.docs.pivotal.io/4x/docs-tcserver/topics/encoding-properties.html)
 still does not work (this is work in progrss). Switching from custom `application.properties` to default `catalina.properties` in `index.jsp` does not help
 the page shows the `pbkdf2://` prefixed data instead of the real password. 
 

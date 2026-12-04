@@ -1197,6 +1197,7 @@ docker image inspect 'texlive/texlive:latest-small' |jq '.[0].Config.Labels'
 }
 ```
   * https://github.com/natlownes/docker-latex
+  * [Latex template styles for Powerspoint with enterprise layout](https://habr.com/ru/companies/yadro/articles/1068600/) (in Russian) and [vvp-cfd/beamer-template-kit](https://github.com/vvp-cfd/beamer-template-kit) repository
 
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)

@@ -1477,6 +1477,8 @@ The Workflows that themselves invoke __Docker++ may require [Docker-in-Docker (D
 
    * Emmanuel Frecon [repositories](https://github.com/efrecon?tab=repositories)
    * [woodpecker-ci](https://github.com/woodpecker-ci) - lightweight, community-driven CI application for self-hosted environments
+   * [herrhotzenplotz/gcli](https://github.com/herrhotzenplotz/gcli) - an Portable Git(hub|lab|tea)/Forgejo/Bugzilla CLI tool
+
    
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)

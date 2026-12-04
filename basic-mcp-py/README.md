@@ -890,7 +890,8 @@ Only explicit generator expressions like `(x for x in y)` are lazy.
   * Pydantic [Tutorial](https://www.youtube.com/watch?v=XIdQ6gO3Anc) • Solving Python's Biggest Problem
   * Python FastAPI [Tutorial](https://www.youtube.com/watch?v=iWS9ogMPOI0&pp=ugUEEgJlbg%3D%3D): Build a REST API in 15 Minute
 
-
+  * [langflow](https://docs.langflow.org/)
+  * [local langflow librechat mcp](https://habr.com/ru/companies/alfa/articles/1000342/) - node stack (in Russian)
 
 
 ### Author

@@ -342,6 +342,436 @@ Successfully installed 'Xwt.Gtk 0.2.251'.
 Exited with code: 0
 
 ```
+
+# RPA and Mainframe / 3270 Integration
+
+## The short answer
+
+Classic RPA products such as **UiPath** and **Blue Prism** are **not limited to interacting with a mainframe by driving a visible Windows 3270 emulator window**.
+
+They can use other integration mechanisms.
+
+However, an important distinction is:
+
+> **Avoiding the visible emulator is not the same thing as bypassing the 3270 application interface.**
+
+UiPath, for example, can establish a **direct TN3270 connection** itself, without a separately installed terminal emulator. It can also communicate with an existing emulator through interfaces such as **EHLLAPI**.
+
+Blue Prism similarly supports mainframe integration through **HLLAPI/EHLLAPI** and emulator-specific interfaces.
+
+---
+
+## 1. The simplest mental model
+
+A traditional setup might look like:
+
+```text
+RPA
+ |
+ v
+Windows 3270 Emulator
+ |
+ | TN3270
+ v
+Mainframe
+```
+
+Here the RPA is effectively controlling the emulator.
+
+The emulator displays the familiar green-screen / 3270 application and provides the connection to the mainframe.
+
+But this is not the only architecture.
+
+---
+
+## 2. UiPath: direct terminal connection
+
+UiPath has a **Terminal Activities** capability.
+
+One option is a **Direct Connection** provider.
+
+In that arrangement:
+
+```text
+UiPath Robot
+     |
+     | TN3270
+     v
+Mainframe
+```
+
+There does not have to be a separate Windows 3270 emulator application running visibly on the desktop.
+
+UiPath provides the terminal-emulation/session layer itself.
+
+This is significant because it means that:
+
+> "RPA requires a human-style 3270 emulator window"
+
+is not technically true.
+
+The RPA can establish the terminal session directly.
+
+---
+
+## 3. UiPath: communicating with an existing emulator
+
+UiPath can also work with existing terminal-emulation products through interfaces such as **EHLLAPI**.
+
+**EHLLAPI** means **Enhanced High-Level Language Application Programming Interface**.
+
+The original IBM concept is generally referred to as **HLLAPI**, or **High-Level Language Application Programming Interface**.
+
+These APIs allow an external program to communicate with a terminal emulator without simply pretending to be a human moving a mouse around the screen.
+
+Conceptually:
+
+```text
+UiPath
+   |
+   | EHLLAPI / emulator API
+   v
+3270 Emulator
+   |
+   | TN3270
+   v
+Mainframe
+```
+
+The RPA can therefore ask the emulator for things such as:
+
+* screen contents
+* fields
+* cursor position
+* field attributes
+* host responses
+
+and can send terminal operations such as:
+
+* typing into fields
+* Enter
+* PF keys
+* function keys
+* other 3270 keyboard operations
+
+This is substantially different from ordinary Windows UI automation.
+
+---
+
+## 4. Blue Prism
+
+Blue Prism has a similar architectural distinction.
+
+Its mainframe integration supports mechanisms including:
+
+* **HLLAPI / EHLLAPI**
+* emulator-specific APIs
+* COM-based interfaces for some terminal products
+* generic HLLAPI support
+
+The exact mechanism depends on the terminal emulator being used.
+
+Conceptually:
+
+```text
+             Blue Prism
+                 |
+       +---------+---------+
+       |                   |
+   HLLAPI/EHLLAPI     Emulator API
+       |                   |
+       v                   v
+   3270 Emulator      3270 Emulator
+       |                   |
+       +---------+---------+
+                 |
+               TN3270
+                 |
+                 v
+             Mainframe
+```
+
+So the RPA product does not necessarily need to interact with the emulator by manipulating its Windows controls.
+
+---
+
+## 5. What is TN3270?
+
+**TN3270** is the protocol commonly used to carry IBM 3270 terminal sessions over TCP/IP.
+
+Very roughly:
+
+```text
+Windows / RPA
+      |
+      | TCP/IP
+      | TN3270
+      v
+Mainframe
+```
+
+The important point is that TN3270 is a **terminal/session protocol**.
+
+It does not expose the internal COBOL program as an object model.
+
+---
+
+## 6. What HLLAPI / EHLLAPI actually changes
+
+Suppose the mainframe application displays:
+
+```text
+CUSTOMER NUMBER: 123456
+ACCOUNT STATUS: ACTIVE
+
+PF3 = EXIT
+```
+
+With ordinary screen automation, an RPA might essentially be doing:
+
+```text
+find the emulator window
+find a screen location
+click/type
+send Enter
+read screen
+```
+
+With an HLLAPI/EHLLAPI-style interface, the interaction can instead be more like:
+
+```text
+connect to terminal session
+read presentation-space data
+locate/read field
+write field
+send Enter
+wait for host response
+read resulting presentation-space data
+```
+
+The latter is still **terminal automation**, but it is much less dependent on the physical appearance of the Windows window.
+
+---
+
+## 7. The important architectural boundary
+
+This is the distinction that is easy to miss:
+
+```text
+                    RPA
+                     |
+       +-------------+-------------+
+       |                           |
+       | terminal API              | direct terminal
+       |                           | connection
+       v                           v
+   3270 emulator             RPA terminal layer
+       |                           |
+       +-------------+-------------+
+                     |
+                   TN3270
+                     |
+                     v
+                Mainframe
+                     |
+              +------+------+
+              |             |
+            CICS          TSO
+              |
+          COBOL programs
+```
+
+The RPA normally sees the **terminal presentation layer**.
+
+It does not automatically see:
+
+```text
+COBOL variable
+CICS transaction object
+VSAM record
+DB2 row
+internal application service
+```
+
+merely because it has established a 3270 connection.
+
+---
+
+## 8. Therefore: "no emulator" does NOT mean "no 3270"
+
+This is probably the most useful sentence to remember.
+
+There are two different statements:
+
+### A. No visible emulator
+
+```text
+RPA
+ |
+ | TN3270
+ v
+Mainframe
+```
+
+This is possible.
+
+### B. No terminal/presentation interface
+
+```text
+RPA
+ |
+ | native application API
+ v
+Mainframe application
+```
+
+That is a fundamentally different architecture.
+
+The second approach requires an actual application/service interface — for example, a web service, REST API, SOAP service, message interface, transaction gateway, database/service layer, or some other explicitly exposed application interface.
+
+It does not appear automatically merely because the RPA product is implemented using Windows/.NET assemblies.
+
+---
+
+## 9. What about the "plain Windows managed assembly DLLs"?
+
+The fact that an RPA installation contains many Windows PE DLLs — including managed .NET assemblies — does not by itself tell us how the mainframe connection works.
+
+There can be several layers:
+
+```text
+RPA .NET assemblies
+        |
+        +---- RPA terminal implementation
+        |
+        +---- wrapper around native API
+        |
+        +---- COM interface
+        |
+        +---- HLLAPI/EHLLAPI DLL
+        |
+        +---- emulator
+        |
+        +---- TN3270
+        |
+        +---- mainframe
+```
+
+A managed .NET assembly may therefore be only the **wrapper/orchestration layer** around a native terminal API.
+
+Conversely, a vendor can implement the terminal protocol itself and eliminate the external emulator.
+
+So inspecting the Windows DLLs is interesting, but the presence of managed assemblies alone does not establish that the RPA is communicating directly with COBOL or CICS.
+
+---
+
+## 10. Why this matters for modernization
+
+There is a useful three-level distinction:
+
+```text
+LEVEL 1
+Screen automation
+
+RPA
+ |
+ v
+Visible 3270 emulator
+ |
+ v
+Mainframe
+```
+
+The RPA behaves much like a very fast virtual user.
+
+---
+
+```text
+LEVEL 2
+Terminal/API automation
+
+RPA
+ |
+ | HLLAPI / EHLLAPI / direct TN3270
+ v
+Terminal session
+ |
+ v
+Mainframe
+```
+
+The visible GUI may disappear, and the automation can become considerably more robust.
+
+But it is still fundamentally interacting with the **terminal application interface**.
+
+---
+
+```text
+LEVEL 3
+Application/service integration
+
+RPA / modern application
+ |
+ | API / service / message / transaction interface
+ v
+Application services
+ |
+ v
+Mainframe systems
+```
+
+Now the integration is no longer fundamentally dependent on the 3270 presentation layer.
+
+That is a much more meaningful modernization boundary.
+
+---
+
+## 11. Bottom line
+
+So the answer to the original question is:
+
+**Yes.**
+
+UiPath and Blue Prism can interact with mainframe applications in ways other than simply driving a visible 3270 emulator window.
+
+The principal alternatives include:
+
+* direct TN3270 connections
+* HLLAPI/EHLLAPI
+* emulator-specific APIs
+* COM-based emulator interfaces
+* other terminal integration mechanisms
+
+But there is an important qualification:
+
+> **These alternatives can remove the Windows GUI/emulator as the automation mechanism without necessarily removing the 3270 terminal/application interface itself.**
+
+For a modernization discussion, I would therefore avoid describing all RPA-to-mainframe integration as "screen scraping."
+
+A more accurate classification is:
+
+```text
+Screen scraping
+       ↓
+Emulator API / HLLAPI
+       ↓
+Direct TN3270 terminal integration
+       ↓
+Application/service/API integration
+```
+
+These are progressively different integration boundaries.
+
+The last one — an actual application/service interface — is the point at which the discussion changes from **automating the legacy terminal interface** to **integrating with the application itself**.
+
+
+IBM knows a tremendous number of ways of moving information around. But if what you're asking for is a JDBC/ODBC-style semantic interface hiding behind 3270... that's not one of the things 3270 knows how to do.
+
+When UiPath or Blue Prism says it can integrate with a mainframe, is it merely giving me a better 3270, or does it have an equivalent of SAP RFC that crosses the application boundary?”
+
+
+---
+
 ### See Also
 
   * [pure Javascript OCR](https://github.com/naptha/tesseract.js)

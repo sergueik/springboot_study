@@ -21,7 +21,7 @@ import org.springframework.web.client.RestTemplate;
 import com.google.gson.Gson;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT, properties = {
-		"serverPort=8085" })
+		"serverPort=8086" })
 @PropertySource("classpath:application.properties")
 
 @SuppressWarnings("unchecked")
@@ -32,7 +32,7 @@ public class RedirectWithParamControlleTest {
 	// @Value("${server.port:8085}")
 	// @Value("${serverPort}")
 	// private int randomServerPort;
-	private int randomServerPort = 8085;
+	private int randomServerPort = 8086;
 	// NOTE: when not initialized sets set to zero, which leads to crashing tests
 	private static String route = null;
 

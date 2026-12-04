@@ -12,13 +12,13 @@ ENV EDITOR=nano
 
 ARG USER_NAME=docker_user
 ARG GROUP_NAME=docker_user
+USER root
 RUN echo "@edge http://nl.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories && \
     apk --allow-untrusted update && apk add --allow-untrusted --no-cache $EDITOR
 RUN getent group $GROUP_NAME >/dev/null || addgroup -S $GROUP_NAME
 # solving
 RUN getent passwd $UID || adduser -h /home/$USER_NAME -u $UID -s /bin/sh -D -G $GROUP_NAME $USER_NAME 
 RUN mkdir -p /home/$USER_NAME && chown -R $USER_NAME:$GROUP_NAME /home/$USER_NAME
-USER root
 RUN echo -e "$PASSWORD\n$PASSWORD" | passwd $USER_NAME
 USER $USER_NAME
 RUN echo "Run following commands as $(whoami)"

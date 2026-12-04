@@ -138,6 +138,8 @@ def main():
 
   parser.add_argument('--resume', action='store_true', help='Resume upload from server offset')
 
+  # NOTE: Pausing an upload in the tus protocol does not require a specific "pause" API call. Instead, the protocol handles this at the network level by simply aborting or terminating the current open HTTP request (such as a PATCH request)
+
   parser.add_argument('--from-offset', type=int, default=None, help='Force start offset (advanced override)')
 
   args = parser.parse_args()

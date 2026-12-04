@@ -58,5 +58,24 @@ public class TusFileUploadController {
 		else
 			logger.info("upload not started");
 		servletResponse.addHeader("Access-Control-Expose-Headers", "Location,Upload-Offset,Upload-Length");
+		/*
+to offload to golang tusd, Java end must  essentially be acting as a mini HTTP server inside Spring application. 
+It is operating at the Servlet API level and expects to:
+
+read arbitrary request headers;
+consume the request body stream directly;
+set status codes and response headers itself;
+sometimes return an empty body;
+preserve protocol details exactly.
+
+So it behaves like a reverse proxy with protocol awareness.
+
+    // 1. copy method + headers
+    // 2. stream body (if present)
+    // 3. forward to tusd
+    // 4. stream response back
+That makes it somewhat awkward to wrap with RestTemplate. 
+
+		 */
 	}
 }

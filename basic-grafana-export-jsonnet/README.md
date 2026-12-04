@@ -12,6 +12,7 @@ open `http://localhost:3000/grafana`
    * python script to generate jsonnet files from Grafana exported dashboard json https://github.com/parinapatel/migrateGrafanaDashboards
    * https://www.baeldung.com/jackson-name-of-property
    * https://howtodoinjava.com/gson/gson-serializedname/
+   * https://github.com/grafana/grafonnet
 ### Author
    
 

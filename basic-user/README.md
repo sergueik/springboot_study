@@ -121,6 +121,7 @@ docker image rm $IMAGE
 docker image prune -f
 ```
 ### NOTE 
+
  * observed errors in `docker-compose` on repeated rebuilds:
 ```sh
 addgroup: group 'docker_user' in use
@@ -136,6 +137,18 @@ the only way to cure is to purging the containers and images, including `alpine;
 docker image rm $IMAGE
 docker image rm alpine:3.9.5
 ```
+### TODO
+
+when building in a VirtualBox VM,
+oberving error
+```sh
+docker-compose up --build
+```
+```text
+basic-user-user-nano-1  | Error opening terminal: unknown.
+basic-user-user-nano-1 exited with code 1
+```
+
 ### See Also
 
   * original "coding interview"-grade [discussion](https://www.cyberforum.ru/shell/thread2707382.html) (in Russian)

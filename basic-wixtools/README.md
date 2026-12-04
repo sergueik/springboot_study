@@ -10,7 +10,7 @@ sed -i "s|UID=[0-9][0-9]*|UID=$UID|g" Dockerfile
 curl -sLko mono.msi https://dl.winehq.org/wine/wine-mono/6.0.0/wine-mono-6.0.0-x86.msi
 curl -sLko wix.zip https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311-binaries.zip
 mkdir wix
-unzip wix.zip -d wix
+unzip -qq wix.zip -d wix
 ```
 ```sh
 IMAGE=basic-wix

@@ -1320,6 +1320,9 @@ TLDR: Dorian accidentally gave us a free bonus country on the itinerary and feel
 We also won Norwegian's Business Class upgrade lottery on the Fort Lauderdale–Stockholm flight and ended up sitting next to a genuine seasoned traveler. We exchanged Facebook contacts and I followed his travels afterward. Sometimes the best travel stories begin with a disrupted itinerary rather than a perfectly executed one.
 
 
+
+> NOTE: Observing that `npm` was attempting to contact `https://registry.npmjs.org` despite being inside an enterprise environment is a classic symptom that only the proxy environment variables were configured, while `npm` itself still had its default registry. Setting `npm config set registry` corrected that by directing npm to the organization's approved registry.
+Many companies don't simply proxy the `registry.npmjs.org`; they often use an internal repository manager such as __Sonatype Nexus__ Repository, __JFrog__ Artifactory etc. That registry may mirror only approved/vetted packages, require authentication, or even rewrite package URLs.
 ### See Also
 
 
