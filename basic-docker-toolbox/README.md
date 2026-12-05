@@ -810,6 +810,19 @@ update user home directory path in
 }
 
 ```
+### Terminal Toolbar Launcher
+|name| value |
+|----|-------|
+|  Target| `"C:\Program Files\Git\bin\bash.exe" --login -i "C:\Program Files\Docker Toolbox\start.sh"` |
+| Start in | `"C:\Program Files\Docker Toolbox"`|
+| Icon | `%SystemDrive%\Program Files\Docker Toolbox/docker-quickstart-terminal.ico` |
+|Target Type| Application|
+| Target Location | bin|
+| Name| __Docker Quickstart Terminal__|
+|Location| C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar|
+| File Type|Shortcut (`.lnk`)|
+
+```
 ### See Also
 
   * fork of __Docker Toolbox__ maintained (with custom location of the [boot2docker.iso](https://github.com/kaosagnt/boot2docker-xfs-ng)). the windows installer can be downloaded from release assets directory [Toolbox2docker-29.9.2.exe](https://github.com/kaosagnt/toolbox2docker/releases/tag/29.9.2)

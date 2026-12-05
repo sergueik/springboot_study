@@ -213,7 +213,7 @@ WINEPREFIX=~/.wine_dotnet WINEARCH=win32 winetricks -q dotnet48
 
 ### See Also
 
- Docker hub [docker-wine](https://hub.docker.com/r/scottyhardy/docker-wine/) and [repository](https://github.com/scottyhardy/docker-wine)
+ * Avaiable on __Docker Hub__ [docker-wine](https://hub.docker.com/r/scottyhardy/docker-wine/) and [repository](https://github.com/scottyhardy/docker-wine)
  by Scotty Hardy, with Wine и Winetricks. 
  Can be configured to run headless (RDP server mode) - based on ubuntu (through [scottyhardy/docker-remote-desktop](https://github.com/scottyhardy/docker-remote-desktop/blob/master/Dockerfile)) 
  NOTE: 1.2GB heavy packed image.
