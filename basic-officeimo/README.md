@@ -57,7 +57,7 @@ docker pull mcr.microsoft.com/dotnet/runtime:8.0-alpine
 ```
 ```sh
 export IMAGE=test-access
-docker build -f Dockerfile.access -t $IMAGE .
+docker build --build-arg APP=AccessVBAInspect -f Dockerfile.app -t $IMAGE .
 ```
 ```text
 Step 1/12 : FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
@@ -123,7 +123,7 @@ cp ../OfficeIMO/OfficeIMO.Access.Tests/Fixtures/Application/objects-ace12.accdb 
 ```sh
 export IMAGE=test-access
 export WORKDIR=$(pwd)
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
 ```
 
 
@@ -132,7 +132,7 @@ export IMAGE=test-access
 export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
 export WORKDIR=/c/Users/${USERNAME}/data
 cp application.accdb ${WORKDIR}
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect --help
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect --help
 ```
 
 ```text
@@ -155,7 +155,7 @@ Options:
 ```
 
 ```sh
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect application.accdb --extract Forms --extract Queries --extract Modules
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect application.accdb --extract Forms --extract Queries --extract Modules
 ```
 ```text
 AccessVBAInspect Exctacting: Forms,Queries,Modules
@@ -199,7 +199,7 @@ export IMAGE=test-access
 export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
 export WORKDIR=/c/Users/${USERNAME}/data
 cp Access_Example_VBA.accdb ${WORKDIR}
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE sh
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE sh
 ```
 in the container:
 
@@ -270,9 +270,12 @@ Option Compare Database
 ...
 Status: Success
 ```
+```
+docker cp example/ExcelVBAInspect/ExcelVBAInspect.csproj $IMAGE:/tmp
+```
 ```sh
 apk add libxml2-utils
-xmllint --xpath '//Project/ItemGroup/PackageReference/@Include' a.xml
+xmllint --xpath '//Project/ItemGroup/PackageReference/@Include' /tmp/ExcelVBAInspect.csproj
 ```
 ```text
  Include="OfficeIMO"
@@ -280,7 +283,18 @@ xmllint --xpath '//Project/ItemGroup/PackageReference/@Include' a.xml
  Include="OfficeIMO.Core"
  Include="System.CommandLine"
 ```
-
+```powerhshell
+$o = select-xml -path ( (resolve-path -path '.').path + '\app\example\ExcelVBAInspect\ExcelVBAInspect.csproj') -XPath "//PackageReference" ;$o|foreach-object {write-output $_.Node.Include }
+```
+```text
+OfficeIMO
+OfficeIMO.Excel
+OfficeIMO.Core
+System.CommandLine
+DocumentFormat.OpenXml.Framework
+DocumentFormat.OpenXml
+System.IO.Packaging
+```
 ```sh
 xmllint --xpath '//PackageReference/@Include' a.xml | sed 's|Include=||g'
 ```
@@ -291,17 +305,40 @@ xmllint --xpath '//PackageReference/@Include' a.xml | sed 's|Include=||g'
  "System.CommandLine"
 ```
 ```sh
-docker run -it --rm mcr.microsoft.com/dotnet/sdk:8.0-alpine sh
+cd /app
+cp ExcelVBAInspect* /data/
+xmllint --xpath '//Project/ItemGroup/PackageReference/@Include' /tmp/ExcelVBAInspect.csproj | sed 's|Include=||g;s|"||g' | xargs -IX  cp X.dll /data
+cd /data
+```
+```
+./ExcelVBAInspect --extract Modules --inputfile macro-enabled_workbook1.xlsm
+```
+```text
+Unhandled exception: System.IO.FileNotFoundException: Could not load file or assembly 'DocumentFormat.OpenXml.Framework, Version=3.5.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17'. The system cannot find the file specified.
+
+File name: 'DocumentFormat.OpenXml.Framework, Version=3.5.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17'
+   at ExcelVBAInspect.Program.InspectFiles(FileInfo[] files, ExtractionTarget[] targets)
+   at ExcelVBAInspect.Program.<>c__DisplayClass3_0.<Main>b__1(ParseResult parseResult) in /source/ExcelVBAInspect/Program.cs:line 163
+   at System.CommandLine.Invocation.AnonymousSynchronousCommandLineAction.Invoke(ParseResult parseResult)
+   at System.CommandLine.Invocation.InvocationPipeline.Invoke(ParseResult parseResult)
+Status: Error
+```
+```text
+Failed to inspect /data/macro-enabled_workbook1.xlsm: Could not load file or assembly 'System.IO.Packaging, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. The system cannot find the file specified.
 ```
 ```sh
-docker cp 9465:/app/AccessVBAInspect.dll .
-docker cp AccessVBAInspect.dll  d6dd2d91168d:/tmp
+docker run --rm --name dotnet -it --rm mcr.microsoft.com/dotnet/sdk:8.0-alpine sh
 ```
 ```sh
+docker cp $IMAGE:/app/ExcelVBAInspect.dll .
+docker cp ExcelVBAInspect.dll dotnet:/tmp
+```
+```sh
+export IMAGE=test-excel
 dotnet tool update -g refdump
 export PATH="$PATH:/root/.dotnet/tools"
 
-refdump /tmp/AccessVBAInspect.dll  -g
+refdump /tmp/AccessVBAInspect.dll -g
 AccessVBAInspect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 /tmp/AccessVBAInspect.dll
 OfficeIMO.Access, Version=3.6.2.0, Culture=neutral, PublicKeyToken=null
@@ -313,6 +350,65 @@ System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
 System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
 ```
 
+```sh
+refdump /tmp/ExcelVBAInspect.dll -g
+```
+```text
+ExcelVBAInspect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+/tmp/ExcelVBAInspect.dll
+OfficeIMO.Core, Version=3.6.1.0, Culture=neutral, PublicKeyToken=null
+OfficeIMO.Excel, Version=3.6.1.0, Culture=neutral, PublicKeyToken=null
+System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.CommandLine, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35
+System.Console, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+```
+
+```sh
+docker cp $IMAGE:/app/OfficeIMO.Excel.dll .
+docker cp OfficeIMO.Excel.dll dotnet:/tmp
+```
+
+```sh
+refdump /tmp/OfficeIMO.Excel.dll -g
+```
+```text
+OfficeIMO.Excel, Version=3.6.1.0, Culture=neutral, PublicKeyToken=null
+/tmp/OfficeIMO.Excel.dll
+DocumentFormat.OpenXml, Version=3.5.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17
+DocumentFormat.OpenXml.Framework, Version=3.5.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17
+OfficeIMO.Core, Version=3.6.1.0, Culture=neutral, PublicKeyToken=null
+System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Collections.Concurrent, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.ComponentModel.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.ComponentModel.TypeConverter, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Data.Common, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.IO.Compression, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.IO.Compression.ZipFile, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+System.IO.Packaging, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Linq.Expressions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+System.Net.Http, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Net.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Runtime.InteropServices, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Runtime.Intrinsics, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+System.Runtime.Numerics, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Runtime.Serialization.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Security.Cryptography, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Text.Encoding.CodePages, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Text.Encoding.Extensions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+System.Text.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51
+System.Text.RegularExpressions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Threading, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Threading.Tasks.Parallel, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Xml.ReaderWriter, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Xml.XDocument, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+
+```
 ### Fixtures
 
 |Fixture|Contents|Extraction target|
@@ -336,14 +432,14 @@ export IMAGE=test-access
 export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
 export WORKDIR=/c/Users/${USERNAME}/data
 cp ~/Downloads/generated-fixture.accdb ${WORKDIR}/application.accdb
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
 ```
 ```text
 export IMAGE=test
 export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
 export WORKDIR=/c/Users/${USERNAME}/data
 cp application.accdb ${WORKDIR}
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect
 
 ```
 ```text
@@ -379,7 +475,7 @@ but the file is probably corrupt:
 
 ```sh
 base64 -d < fixtures/broken.accdb.base64 > $WORKDIR/broken.accdb
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect broken.accdb --extract Modules --extract Forms --extract Forms  --extract Queries
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect broken.accdb --extract Modules --extract Forms --extract Forms  --extract Queries
 ```
 ```text
 File: /data/broken.accdb
@@ -402,7 +498,7 @@ Status: Error
 alternatively
 ```sh
 base64 -d < fixtures/broken.accdb.base64 > $WORKDIR/broken.accdb
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect broken.accdb --extract Modules --extract Forms --extract Forms  --extract Queries
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect broken.accdb --extract Modules --extract Forms --extract Forms  --extract Queries
 ```
 ```text
 File: /data/broken.accdb
@@ -429,7 +525,7 @@ after repair and compact in Access the error disappears
 
 
 ```sh
-docker run -it -w  /source/AccessVBAInspect -v /c/Users/$USERNAME/data:/source/AccessVBAInspect test-access /app/AccessVBAInspect
+docker run --rm --name $IMAGE -it -w  /source/AccessVBAInspect -v /c/Users/$USERNAME/data:/source/AccessVBAInspect test-access /app/AccessVBAInspect
 ```
 ```text
 Form1:
@@ -449,6 +545,7 @@ curl -skLo $WORKDIR/Access_Example_VBA.accdb https://github.com/Access-projects/
 ```
 ```text
 Access-examples/raw/refs/heads/master/Access_Example_VBA.accdb
+```
 ```sh
 ls -hl $WORKDIR/Access_Example_VBA.accdb
 ```
@@ -460,11 +557,10 @@ file $WORKDIR/Access_Example_VBA.accdb
 ```
 ```text
 Access_Example_VBA.accdb: Microsoft Access Database
-
 ```
 ```sh
 export IMAGE=test-access
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect Access_Example_VBA.accdb --extract Modules --extract Forms --extract Forms  --extract Queries | tee result.txt
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect Access_Example_VBA.accdb --extract Modules --extract Forms --extract Forms  --extract Queries | tee result.txt
 ```
 or run Program version:
 
@@ -745,7 +841,7 @@ Status: Success
 ```
 ```sh
 export IMAGE=test-excel
-docker build -f Dockerfile.excel -t $IMAGE .
+docker build --build-arg APP=ExcelVBAInspect -f Dockerfile.app -t $IMAGE .
 ```
 > NOTE: after the `dotnet restore` - the tool internally resolves all transient dependencies producing an unimpressively looking:
 ```text
@@ -1626,7 +1722,7 @@ running the application
 
 ```sh
 export IMAGE=test-excel
-docker run -it -w /data -v ${WORKDIR}:/data $IMAGE /app/ExcelVBAInspect macro-enabled_workbook1.xlsm --extract Modules
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/ExcelVBAInspect macro-enabled_workbook1.xlsm --extract Modules
 ```
 
 ```text
