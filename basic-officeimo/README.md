@@ -189,6 +189,129 @@ SQL unavailable
 Status: Success
 ```
 
+### Minimal Application
+
+```sh
+export IMAGE=test-access
+export WORKDIR=$(pwd)
+
+export IMAGE=test-access
+export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
+export WORKDIR=/c/Users/${USERNAME}/data
+cp Access_Example_VBA.accdb ${WORKDIR}
+docker run -it -w /data -v ${WORKDIR}:/data $IMAGE sh
+```
+in the container:
+
+```sh
+pwd
+cp /app/AccessVBAInspect .
+cp /app/AccessVBAInspect.* .
+cp /app/System.CommandLine.dll  .
+cp /app/OfficeIMO.Core.dll   .
+cp /app/OfficeIMO.Access.dll .
+cp /app/OfficeIMO.dll   .
+./AccessVBAInspect Access_Example_VBA.accdb --extract Forms --extract Queries --extract Modules
+```
+this processes the file successfully
+```text
+AccessVBAInspect Exctacting: Forms,Queries,Modules
+Modules:
+Forms:
+Forms/12/Blob: 167568 bytes
+Forms/12/PropData: 22 bytes
+....
+Public Function HeaderString() As String
+'--------------------------------------------------------------------------------------------------------------------
+' Purpose:              To show the filters from the main form
+'
+' Ver.  Date            Author              Details
+' 1.00  09 JUL 2007     Anthony Duguid      Initial version
+'-----------------------------------------------------------------------------------------------------------------
+...
+...
+Query: ~sq_dzzz510_Gas_Line_Pulls_rpt~sq_dsrp002_Organization_Logo_srp
+SELECT LOGO_TB.*
+FROM [LOGO_TB]
+WHERE (((LOGO_TB.ORGN_LOGO_ID)=2));....
+Status: Success
+```
+```
+IMAGE=test-minimal-access
+docker build -f Dockerfile.minimal-access -t $IMAGE .
+```
+```sh
+docker images $IMAGE
+```
+```text
+REPOSITORY            TAG                 IMAGE ID            CREATED             SIZE
+test-minimal-access   latest              881946d87fb6        5 seconds ago       95.2MB
+```
+
+```sh
+IMAGE=test-minimal-access
+export WORKDIR=$(pwd)
+NAME=test-minimal-access
+IMAGE=test-minimal-access
+export WORKDIR=$(echo ${USERPROFILE}| sed 's|\\|/|g;s|c:|/c|i')/data
+export WORKDIR=/c/Users/${USERNAME}/data
+cp Access_Example_VBA.accdb ${WORKDIR}
+docker run --name $NAME --rm -it -w /data -v ${WORKDIR}:/data $IMAGE /app/AccessVBAInspect Access_Example_VBA.accdb  --extract Forms --extract Queries --extract Modules | tee a.log
+```
+```sh
+head a.log
+```
+```text
+AccessVBAInspect Exctacting: Forms,Queries,Modules
+Modules:
+Attribute VB_Name = "modFileFunctions"
+Option Compare Database
+'------------------------------------------------------------------------------------------------------------
+...
+Status: Success
+```
+```sh
+apk add libxml2-utils
+xmllint --xpath '//Project/ItemGroup/PackageReference/@Include' a.xml
+```
+```text
+ Include="OfficeIMO"
+ Include="OfficeIMO.Access"
+ Include="OfficeIMO.Core"
+ Include="System.CommandLine"
+```
+
+```sh
+xmllint --xpath '//PackageReference/@Include' a.xml | sed 's|Include=||g'
+```
+```text
+ "OfficeIMO"
+ "OfficeIMO.Access"
+ "OfficeIMO.Core"
+ "System.CommandLine"
+```
+```sh
+docker run -it --rm mcr.microsoft.com/dotnet/sdk:8.0-alpine sh
+```
+```sh
+docker cp 9465:/app/AccessVBAInspect.dll .
+docker cp AccessVBAInspect.dll  d6dd2d91168d:/tmp
+```
+```sh
+dotnet tool update -g refdump
+export PATH="$PATH:/root/.dotnet/tools"
+
+refdump /tmp/AccessVBAInspect.dll  -g
+AccessVBAInspect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+/tmp/AccessVBAInspect.dll
+OfficeIMO.Access, Version=3.6.2.0, Culture=neutral, PublicKeyToken=null
+OfficeIMO.Core, Version=3.6.2.0, Culture=neutral, PublicKeyToken=null
+System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.CommandLine, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35
+System.Console, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a
+```
 
 ### Fixtures
 
@@ -1837,6 +1960,23 @@ one reads an entirely legitimate line
 Dim db: set db = access.CurrentDB
 ```
 one just extracted a potentially non working code.
+A few other "informative" errors one can encounter when caller is Powershell interacting with COM:
+
+```text
+You made an illegal function call
+```
+```text
+The Property `...` cannot be found on this object
+```
+```text
+You cannot call a method  on a null-valued expression
+```
+
+Message	Dialect / ecosystem	What it really means
+You made an illegal function call	Classic VB / VBScript	The runtime rejects the operation or arguments
+The Property '...' cannot be found on this object	PowerShell	The object does not expose the requested property
+You cannot call a method on a null-valued expression	PowerShell	The expression evaluated to $null
+
 
 Extracting source code does not establish that the extracted code remains executable in another environment despite the
 presence of documented alternative route to accomplish the same operation supported by the application.
@@ -2382,6 +2522,20 @@ GET https://www.nuget.org/api/v2/package/OfficeIMO.Access/3.6.2
 Successfully installed 'OfficeIMO.Access 3.6.2'.
 All packages listed in packages.config are already installed.
 ```
+
+### Why automated extraction matters for RAG grounding
+
+Despite its age, Microsoft Access can host surprisingly complex business applications. Even moderately sophisticated database elements can involve interdependent queries, relationships, forms, event handlers, VBA modules, macros and external COM/Office references.
+
+Consequently, producing a faithful textual representation of an Access application is not a trivial file-conversion or documentation exercise. Manual extraction is technically demanding and carries a risk of overlooking dependencies or behavioural details that matter to the business process.
+
+This creates two challenges for RAG grounding:
+
+1. **Accuracy:** The extracted representation must preserve sufficient structural and behavioural context to provide reliable grounding, rather than merely collecting disconnected snippets of source code and database metadata.
+2. **Maintainability:** The representation must remain aligned with its authoritative Access source as the application evolves. An accurate initial extraction is of limited value if keeping it current requires repeating an expensive manual or desktop-COM-dependent process.
+
+Automated, repeatable extraction therefore offers value beyond convenience: it provides a practical foundation for maintaining traceable, refreshable and trustworthy RAG grounding resources.
+
 ### See Also:
 
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
