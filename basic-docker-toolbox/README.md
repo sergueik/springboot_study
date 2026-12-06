@@ -3,7 +3,7 @@
 this directory contains example for one of [late available](https://github.com/boot2docker/boot2docker/releases) __Docker Toolbox__ releases (__0.16.1__, build `cce350d`).
 
 Since circa 2016 the Docker tagged deprecated and released the __Docker Toolbox__ project [source](https://github.com/docker-archive/toolbox)
-to make it easier for developers who work on Mac and Windows to get started using __Docker__. The details of how the project is actually build are in [Dockerfile.windows](source/Dockerfile.windows) 
+to make it easier for developers who work on Mac and Windows to get started using __Docker__. The details of how the project is actually build are in [Dockerfile.windows](source/Dockerfile.windows)
 and `components/cli/scripts/build/windows` from repository
 [docker/docker-ce](https://github.com/docker/docker-ce) (also tagged deprecated in 2023). The [script](https://github.com/docker-archive/docker-ce/commit/fa3049db0864a9c3ae3ee0cf447a9fdcac2015b0#diff-bfa98b6cb60a23b8de433f140347999b064bae375fd868c2f47c16fe7b1c29e3) in question being a basic go command
 ```sh
@@ -77,7 +77,7 @@ First in git bash that is launched by __Docker Toolbox__
 cd /c/Program Files/Docker Toolbox
 cd $TEMP
 VERSION=2.14.0
-curl -skLo docker-compose.exe https://github.com/docker/compose/releases/download/v$VERSION/docker-compose-windows-x86_64.exe 
+curl -skLo docker-compose.exe https://github.com/docker/compose/releases/download/v$VERSION/docker-compose-windows-x86_64.exe
 ```
 one can try later releases e.g. `VERSION=2.21.0`
 verify
@@ -97,7 +97,7 @@ finally start a new __Docker Toolbox__ bash shell. Verify version of the `docker
 ```sh
 docker-compose --version
 ```
-or 
+or
 ```sh
 docker-compose.exe version
 ```
@@ -327,7 +327,7 @@ the connection to docker machine will takes place over __Virtual Box__ __Host-On
 
 
 
-NOTE: certain versions of Docker-Compose, e.g.  
+NOTE: certain versions of Docker-Compose, e.g.
 ```
 Docker Compose version v2.17.3
 ```
@@ -550,7 +550,7 @@ Depending on the operation, a file copy may also lead to:
 * Inotify ↔ Windows notification translation
 
 
-#### SCP 
+#### SCP
 
 In the corporate controlled domain, if application is using WSL2 and the WSL instance binds to an IPv6 address, there are several ways to use `scp`. The easiest depends on whether you're connecting from Windows to __WSL__ on host or from another machine to __WSL__.
 
@@ -651,7 +651,7 @@ $config.VirtualBox.Machine.Hardware.Memory.RAMSize = ( "{0}" -f $RAMSize )
 $config.Save($filepath)
 
 ```
-> NOTE: it is not enough to restart the machine: 
+> NOTE: it is not enough to restart the machine:
 ```sh
 docker-machine restart
 ```
@@ -665,7 +665,7 @@ free
 ```text
               total        used        free      shared  buff/cache   available
 Mem:        4039632       70072     3666632      281428      302928     3644556
-Swap:       1948692 
+Swap:       1948692
 ```
 one probably has to stop machine, reconfigure then start machine
 the command
@@ -684,7 +684,7 @@ Options:
 /ReregServer:	unregister and register COM server
 no options:	run the server
 ---------------------------
-OK   
+OK
 ---------------------------
 
 ```
@@ -704,7 +704,7 @@ Reason: there are multiple actors:
 * VBoxSVC
 * VirtualBox GUI
 
-all touching the same VM definition. Therefore editing the generated ".vbox" file directly 
+all touching the same VM definition. Therefore editing the generated ".vbox" file directly
 loses to the management layer that owns it.
 
 ### Copying the Docker Machine VM across development hosts
@@ -718,8 +718,8 @@ VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component MediumWrap,i
 ```
 and similar errors
 update the `default` machine through VirtualBox UI and
-update user home directory path in 
-`CertDir` , `CaCertPath`, `CaPrivateKeyPath`, `SSHKeyPath`, `StorePath`, `ServerKeyPath`, and other setings in 
+update user home directory path in
+`CertDir` , `CaCertPath`, `CaPrivateKeyPath`, `SSHKeyPath`, `StorePath`, `ServerKeyPath`, and other setings in
 `%USERPROFILE%\.docker\machine\machines\default\config.json`:
 
 ```JSON
@@ -811,21 +811,79 @@ update user home directory path in
 
 ```
 ### Terminal Toolbar Launcher
+
+
 |name| value |
 |----|-------|
-|  Target| `"C:\Program Files\Git\bin\bash.exe" --login -i "C:\Program Files\Docker Toolbox\start.sh"` |
+| Target| `"C:\Program Files\Git\bin\bash.exe" --login -i "C:\Program Files\Docker Toolbox\start.sh"` |
 | Start in | `"C:\Program Files\Docker Toolbox"`|
 | Icon | `%SystemDrive%\Program Files\Docker Toolbox/docker-quickstart-terminal.ico` |
-|Target Type| Application|
-| Target Location | bin|
-| Name| __Docker Quickstart Terminal__|
-|Location| C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar|
+| Target Type| Application |
+| Target Location | `bin` |
+| Name| __Docker Quickstart Terminal__ |
+| Location| `"C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar"`|
 | File Type|Shortcut (`.lnk`)|
 
+to construct the shortcut paste
+
+in powershell console (no `script execution policy`  safety feature in Windows that control the conditions under which PowerShell loads configuration files and runs scripts is needed)
+
+
+
+```powershell
+$o = new-object -ComObject WScript.Shell
+$name = 'Docker Quickstart Terminal'
+$filename = ('{0}.lnk' -f $name)
+new-item -path $filename -itemtype file -erroraction silentlycontinue
+$destination = (resolve-path -path $filename).path
+
+$s = $o.CreateShortcut($Destination)
+$s.TargetPath = "C:\Program Files\Git\bin\bash.exe"
+$s.Arguments = '--login -i "C:\Program Files\Docker Toolbox\start.sh"'
+$s.IconLocation = '%SystemDrive%\Program Files\Docker Toolbox/docker-quickstart-terminal.ico'
+$s.Save()
 ```
+
+> NOTE: Windows 11 is very advanced: it __blocks__ *direct* dragging or pinning if the shortcut points to a folder, website, or non-executable file
+one way to finish the action is __Shift-F10__ and __Pin to Taskbar__
+
+![Capture Classic Context Menu](screenshots/capture-legacy-context-menu.png)
+
+To Make the classic menu the default, there is a registry workaround. It is per-user and reversible.
+
+```cmd
+reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve
+```
+
+restart Explorer:
+```cmd
+taskkill.exe /f /im explorer.exe
+start explorer.exe
+```
+To undo:
+```cmd
+reg.exe delete "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f
+```
+
+> NOTE: This is an undocumented workaround, and recent Windows 11 builds have made it unreliable.
+
+The relevant `Shell.Application` COM objects are:
+
+  - `Shell.Application`
+  - `Shell.Namespace()`
+  - `Folder`
+  - `FolderItem`
+  - `FolderItem.Verbs()`
+
+
+The interesting part is that __Pin To Taskbar__ is *not* a documented `Shell.Application` method.
+It is a shell verb, where available, rather than a expicit method such as `PinToTaskbar()`.
+
 ### See Also
 
   * fork of __Docker Toolbox__ maintained (with custom location of the [boot2docker.iso](https://github.com/kaosagnt/boot2docker-xfs-ng)). the windows installer can be downloaded from release assets directory [Toolbox2docker-29.9.2.exe](https://github.com/kaosagnt/toolbox2docker/releases/tag/29.9.2)
+  * [about](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)
+the PowerShell execution policies that safety feature in Windows that control the conditions under which PowerShell loads configuration files *and* runs scripts
 
 ---
 ### Author
