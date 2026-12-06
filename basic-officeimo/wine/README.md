@@ -209,6 +209,54 @@ WHERE (((LOGO_TB.ORGN_LOGO_ID)=2));
 ```
 
 * repeat with Access
+
+### Using Prebuilt
+```sh
+export IMAGE=chambm/wine-dotnet:wine7-net4.8-x64
+docker pull $IMAGE
+```
+```sh
+export NAME=wine7-net4.8
+docker run -it --rm --name $NAME $IMAGE sh
+```
+```sh
+export NAME=wine7-net4.8
+for F in $(ls -1 *.dll *.exe *.accdb  *.xlsm); do docker cp $F $NAME:/tmp; done
+```
+
+```sh
+cd /tmp
+wine ExcelVBAInspect.exe -inputfile=sample.xlsm -extract=Modules
+```
+
+```text
+024:err:environ:run_wineboot boot event wait timed out
+004c:err:winediag:nodrv_CreateWindow Application tried to create a window, but no driver could be loaded.
+004c:err:winediag:nodrv_CreateWindow Make sure that your X server is running and that $DISPLAY is set correctly.
+004c:err:systray:initialize_systray Could not create tray window
+Opened /xl/vbaProject.bin: Sheet1,Sheet1 (Sheetname1),ThisWorkbook
+Attribute VB_Name = "ThisWorkbook"
+Attribute VB_Base = "0{00020819-0000-0000-C000-000000000046}"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = True
+Attribute VB_TemplateDerived = False
+Attribute VB_Customizable = True
+Sub NameSheetsFromAList()
+
+    'iterate from 2 to last row count, name them. then name sheet 1
+    'then delete content of sheet 1
+
+...tuncated
+
+```
+> NOTE: image size:
+```sh
+docker images $IMAGE
+```
+```text
+```
 ### Cleanup
 
 ```sh
