@@ -37,23 +37,25 @@ namespace Program
 			}
 			var parseArgs = new ParseArgs(System.Environment.CommandLine);
 
-			targets = ParseExtractionTargets(parseArgs, "extract");
+			try {
+				targets = ParseExtractionTargets(parseArgs, "extract");
+			} catch (ArgumentException e) {
+				Logger.Log(String.Format("Invalid extract argument value: {0}", e.Message));
+				usage();
+				Environment.Exit(1);
+			}
 
 			if (parseArgs.GetMacro("debug") != String.Empty)
 				debug = true;
 			if (parseArgs.GetMacro("help") != String.Empty) {
-				var values =	new List<ExtractionTarget> { };
-				values.AddRange((IEnumerable<ExtractionTarget>)Enum.GetValues(typeof(ExtractionTarget)));
-				Console.Error.WriteLine(String.Format(
-					@"Usage: {0} -extract=[{1}] -inputfile=<filename> -outputfile=<filename>",
-					Assembly.GetExecutingAssembly().GetName().Name,
-					String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
+				usage();
 				Environment.Exit(0);
 			}
 			if (debug)
 				targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
 			else if (parseArgs.GetMacro("extract") == String.Empty) {
 				Logger.Log("Missing argument: extract");
+				usage();
 				Environment.Exit(1);
 			}
 
@@ -95,8 +97,7 @@ namespace Program
 			}
 		}
 
-		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name)
-		{
+		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name) {
 			string value = args.GetMacro(name);
 
 			if (String.IsNullOrEmpty(value))
@@ -119,6 +120,12 @@ namespace Program
 			}
 
 			return result.ToArray();
+		}
+
+		private static void usage(){
+			var values =	new List<ExtractionTarget> { };
+			values.AddRange((IEnumerable<ExtractionTarget>) Enum.GetValues(typeof(ExtractionTarget)));
+			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename> -outputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
 		}
 
 	}
