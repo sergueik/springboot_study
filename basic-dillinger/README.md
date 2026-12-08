@@ -1321,6 +1321,8 @@ The practical lesson is that a seemingly innocent patch should not be made befor
   * https://unicode.org/emoji/charts/full-emoji-list.html#keycap
   * [Python MarkItDown: Convert Documents Into LLM-Ready Markdown](https://realpython.com/python-markitdown/)
   * [Complete markdown syntax guide and cheat sheet](https://dillinger.io/guide)
+  * [md_view](https://github.com/SanyaZ7/md_view) native built in C,QT
+  * [MarkMello](https://github.com/dartdavros/MarkMello) in .net 10 C# - no x86 release available
 ---
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)
