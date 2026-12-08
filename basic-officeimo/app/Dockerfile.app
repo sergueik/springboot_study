@@ -5,6 +5,9 @@ COPY example/${APP}/${APP}.csproj ./${APP}/${APP}.csproj
 RUN dotnet restore ./${APP}/${APP}.csproj --runtime linux-musl-x64
 COPY example ./
 WORKDIR /source/${APP}
+# do not 'tee' - too much output
+RUN dotnet build -v:diag -clp:ShowCommandLine > /tmp/build.log 2>&1
+# the log will be 5 MB
 RUN dotnet build -c Release -o /app
 
 # make a release build
@@ -14,4 +17,5 @@ RUN dotnet publish --no-self-contained --runtime linux-musl-x64 \
 FROM mcr.microsoft.com/dotnet/runtime:8.0-alpine AS publish
 WORKDIR /app
 COPY --from=build /app .
+COPY --from=build /tmp/build.log .
 
