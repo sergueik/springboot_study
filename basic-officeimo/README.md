@@ -2995,6 +2995,121 @@ unzip -jq ~/Downloads/system.commandline.2.0.0.nupkg lib/net8.0/System.CommandLi
 unzip -jq ~/Downloads/system.io.packaging.10.0.8.nupkg lib/net8.0/System.IO.Packaging.dll
 
 ```
+```sh
+export IMAGE=build-access
+docker build --build-arg APP=AccessVBAInspect -f Dockerfile.build -t $IMAGE .
+```
+
+```sh
+export IMAGE=build-access
+export WORKDIR=$(pwd)
+docker build --build-arg APP=AccessVBAInspect -f Dockerfile.build-access -t $IMAGE .
+```
+```text
+Step 1/10 : FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+ ---> 5e56dd94b4c2
+Step 2/10 : WORKDIR /source
+ ---> Using cache
+ ---> 030120880d27
+Step 3/10 : ARG APP=AccessVBAInspect
+ ---> Using cache
+ ---> d511d0b5820f
+Step 4/10 : COPY example/${APP}/${APP}.csproj ./${APP}/${APP}.csproj
+ ---> Using cache
+ ---> 1394fb885cee
+Step 5/10 : COPY example/${APP}/Program.cs ./
+ ---> Using cache
+ ---> c314f271a705
+Step 6/10 : RUN cd /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0 && cp mscorlib.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll   /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll /source
+ ---> Running in 605cac4b88c2
+Removing intermediate container 605cac4b88c2
+ ---> f93ebb44bd6f
+Step 7/10 : ADD OfficeIMO.Access.dll OfficeIMO.Core.dll OfficeIMO.dll System.CommandLine.dll System.IO.Packaging.dll ./
+ ---> ebb1f0ec6ff8
+Step 8/10 : RUN /usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /nowarn:1701,1702,1701,1702 /nostdlib+ /errorreport:prompt /warn:8 /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.CommandLine.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.IO.Packaging.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
+ ---> Running in 4fff2ee82b83
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Removing intermediate container 4fff2ee82b83
+ ---> a3cfb8bd37f0
+Step 9/10 : RUN echo '{ "runtimeOptions": { "tfm": "net8.0", "framework": { "name": "Microsoft.NETCore.App", "version": "8.0.0" } } }' > AccessVBAInspect.runtimeconfig.json
+ ---> Running in 0a197a2d3582
+Removing intermediate container 0a197a2d3582
+ ---> 80a9ae9b934e
+Step 10/10 : ENTRYPOINT ["dotnet", "/source/AccessVBAInspect.dll"]
+ ---> Running in a3c32fbfd4e8
+Removing intermediate container a3c32fbfd4e8
+ ---> 1bdbeaf21611
+Successfully built 1bdbeaf21611
+Successfully tagged build-access:latest
+
+```
+
+```sh
+docker images $IMAGE
+```
+```text
+
+REPOSITORY     TAG       IMAGE ID       CREATED              SIZE
+build-access   latest    370a0c17de3b   About a minute ago   95.2MB
+```
+```sh
+export IMAGE=build-access
+export WORKDIR=$(pwd)
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE -help
+```
+```text
+Description:
+  Examine Access file. Extract Modules, Queries, References, Forms
+
+Usage:
+  AccessVBAInspect <files>... [options]
+
+Arguments:
+  <files>  files to examine
+
+Options:
+  --extract <extract>  Content to extract. Specify additional content by 
+                       repetition. Accepted values: 
+                       Modules,Forms,Queries,References
+  -?, -h, --help       Show help and usage information
+  --version            Show version information
+
+Status: Success
+
+```
+```sh
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE --extract Queries --extract Modules basic.accdb
+```
+```text
+AccessVBAInspect Exctacting: Queries,Modules
+Modules:
+Attribute VB_Name = "FixtureModule"
+Option Compare Database
+
+Option Compare Database
+Option Explicit
+
+Public Function FixtureValue() As Long
+  FixtureValue = 42
+End Function
+
+Public Function FixtureDescription() As String
+  FixtureDescription = "Generated by PowerShell COM automation"
+End Function
+
+Queries:
+Query: qdfNew
+SELECT Id, FixtureName, FixtureValue
+FROM [FixtureTable];
+Query: ~sq_fForm1
+SQL unavailable
+Status: Success
+
+```
+
+> TODO: examine versions of `System.IO.Packaging.dll`
 
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/

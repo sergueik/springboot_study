@@ -5,18 +5,18 @@ COPY example/${APP}/${APP}.csproj ./${APP}/${APP}.csproj
 COPY example/${APP}/Program.cs ./
 
 RUN cd /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0 && cp mscorlib.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll  \
- /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll /source
+ System.Collections.dll  \
+ System.ComponentModel.dll  \
+ System.Configuration.dll  \
+ System.Console.dll  \
+ System.Data.dll  \
+ System.Diagnostics.Debug.dll  \
+ System.dll  \
+ System.IO.dll  \
+ System.IO.FileSystem.dll  \
+ System.Linq.dll  \
+ System.Reflection.dll  \
+ System.Runtime.dll /source
 
 ADD OfficeIMO.Access.dll OfficeIMO.Core.dll OfficeIMO.dll System.CommandLine.dll System.IO.Packaging.dll ./
 
