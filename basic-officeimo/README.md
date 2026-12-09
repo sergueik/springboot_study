@@ -564,6 +564,8 @@ Forms/8/BlobDelta: 0 bytes
 curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Access.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
+curl -skLo ~/Downloads/system.commandline.2.0.0.nupkg https://globalcdn.nuget.org/packages/system.commandline.2.0.0.nupkg?packageVersion=2.0.0
+curl -skLo ~/Downloads/system.io.packaging.10.0.8.nupkg https://globalcdn.nuget.org/packages/system.io.packaging.10.0.10.nupkg?packageVersion=10.0.10
 ```
 ```sh
 curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg https://globalcdn.nuget.org/packages/officeimo.excel.3.6.2.nupkg?packageVersion=3.6.2
@@ -2954,203 +2956,45 @@ docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE sh
 in the container experiment construct a command to build `AccessVB` with resonably small number of dependencies
 by copying the relevant ones locally (to be able to kepe the commanline short) 
 ```sh
- cp /root/.nuget/packages/anglesharp.css/1.1.3/lib/net8.0/AngleSharp.Css.dll  .
- cp /root/.nuget/packages/anglesharp/1.8.3/lib/net8.0/AngleSharp.dll  .
- cp /root/.nuget/packages/dbaclientx.dbf/1.0.12/lib/net8.0/DbaClientX.Dbf.dll  .
- cp /root/.nuget/packages/documentformat.openxml/3.5.1/lib/net8.0/DocumentFormat.OpenXml.dll  .
- cp /root/.nuget/packages/documentformat.openxml.framework/3.5.1/lib/net8.0/DocumentFormat.OpenXml.Framework.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.CSharp.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.Core.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Registry.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/mscorlib.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/netstandard.dll  .
  cp /root/.nuget/packages/officeimo.access/3.6.2/lib/net8.0/OfficeIMO.Access.dll  .
  cp /root/.nuget/packages/officeimo.core/3.6.2/lib/net8.0/OfficeIMO.Core.dll  .
  cp /root/.nuget/packages/officeimo/3.6.2/lib/net8.0/OfficeIMO.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.AppContext.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Buffers.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Concurrent.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Immutable.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.NonGeneric.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Specialized.dll  .
  cp /root/.nuget/packages/system.commandline/2.0.0/lib/net8.0/System.CommandLine.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Annotations.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.DataAnnotations.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.EventBasedAsync.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.TypeConverter.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Core.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.Common.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.DataSetExtensions.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Contracts.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.DiagnosticSource.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.FileVersionInfo.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Process.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.StackTrace.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TextWriterTraceListener.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tools.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TraceSource.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tracing.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Dynamic.Runtime.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Asn1.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Tar.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Calendars.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Extensions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.Brotli.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.FileSystem.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.ZipFile.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.AccessControl.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.DriveInfo.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Watcher.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.IsolatedStorage.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.MemoryMappedFiles.dll  .
  cp /root/.nuget/packages/system.io.packaging/10.0.8/lib/net8.0/System.IO.Packaging.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.AccessControl.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.UnmanagedMemoryStream.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Expressions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Parallel.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Queryable.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Memory.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.Json.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.HttpListener.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Mail.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NameResolution.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NetworkInformation.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Ping.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Quic.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Requests.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Security.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.ServicePoint.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Sockets.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebClient.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebHeaderCollection.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebProxy.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.Client.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.Vectors.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ObjectModel.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.DispatchProxy.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.ILGeneration.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.Lightweight.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Extensions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Metadata.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.TypeExtensions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Reader.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.ResourceManager.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Writer.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.Unsafe.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.VisualC.dll  .
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Extensions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Handles.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.JavaScript.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.RuntimeInformation.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Intrinsics.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Loader.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Numerics.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Formatters.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Json.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Xml.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.AccessControl.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Claims.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Algorithms.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Cng.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Csp.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Encoding.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.OpenSsl.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Primitives.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.X509Certificates.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.Windows.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.SecureString.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceModel.Web.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceProcess.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.CodePages.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.Extensions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encodings.Web.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Json.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.RegularExpressions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Channels.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Overlapped.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Dataflow.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Extensions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Parallel.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Thread.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.ThreadPool.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Timer.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.Local.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ValueTuple.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.HttpUtility.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Windows.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Linq.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.ReaderWriter.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Serialization.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XDocument.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlDocument.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlSerializer.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.XDocument.dll  .
- cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/WindowsBase.dll .
-```
-```sh
-/usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /errorreport:prompt /warn:8 /define:TRACE;DEBUG;NET;NET8_0 /highentropyva+ /nullable:enable /reference:AngleSharp.Css.dll /reference:AngleSharp.dll /reference:mscorlib.dll /reference:netstandard.dll /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.Collections.Specialized.dll /reference:System.CommandLine.dll /reference:System.ComponentModel.Annotations.dll /reference:System.ComponentModel.DataAnnotations.dll /reference:System.ComponentModel.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Core.dll /reference:System.Data.Common.dll /reference:System.Data.DataSetExtensions.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.Globalization.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.Linq.Expressions.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /reference:System.Runtime.Loader.dll /reference:System.Security.dll /reference:System.Security.Principal.dll /reference:System.Text.Encoding.dll /reference:System.Text.RegularExpressions.dll /reference:System.Windows.dll /reference:System.Xml.dll /reference:System.Xml.Linq.dll /reference:WindowsBase.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
-```
-```sh
-/usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /nowarn:1701,1702,1701,1702 /nostdlib+ /errorreport:prompt /warn:8 /reference:mscorlib.dll /reference:netstandard.dll /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.Collections.Specialized.dll /reference:System.CommandLine.dll /reference:System.ComponentModel.Annotations.dll /reference:System.ComponentModel.DataAnnotations.dll /reference:System.ComponentModel.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Core.dll /reference:System.Data.Common.dll /reference:System.Data.DataSetExtensions.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.Globalization.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.Linq.Expressions.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /reference:System.Runtime.Loader.dll /reference:System.Security.dll /reference:System.Security.Principal.dll /reference:System.Text.Encoding.dll /reference:System.Text.RegularExpressions.dll /reference:System.Windows.dll /reference:System.Xml.dll /reference:System.Xml.Linq.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
-```
-
-```sh
-/usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /nowarn:1701,1702,1701,1702 /nostdlib+ /errorreport:prompt /warn:8 /reference:mscorlib.dll /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.Collections.Specialized.dll /reference:System.CommandLine.dll /reference:System.ComponentModel.Annotations.dll /reference:System.ComponentModel.DataAnnotations.dll /reference:System.ComponentModel.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Core.dll /reference:System.Data.Common.dll /reference:System.Data.DataSetExtensions.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.Globalization.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.Linq.Expressions.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /reference:System.Runtime.Loader.dll /reference:System.Security.dll /reference:System.Security.Principal.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
-
-```
-```sh
-/usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /nowarn:1701,1702,1701,1702 /nostdlib+ /errorreport:prompt /warn:8 /reference:mscorlib.dll /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.Collections.Specialized.dll /reference:System.CommandLine.dll /reference:System.ComponentModel.Annotations.dll /reference:System.ComponentModel.DataAnnotations.dll /reference:System.ComponentModel.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Core.dll /reference:System.Data.Common.dll /reference:System.Data.DataSetExtensions.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.Globalization.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /reference:System.Runtime.Loader.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
-```
-```sh
-/usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /nowarn:1701,1702,1701,1702 /nostdlib+ /errorreport:prompt /warn:8 /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.CommandLine.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /reference:System.Runtime.Loader.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
-
 ```
 ```sh
 /usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" /noconfig /nowarn:1701,1702,1701,1702 /nostdlib+ /errorreport:prompt /warn:8 /reference:OfficeIMO.Access.dll /reference:OfficeIMO.Core.dll /reference:OfficeIMO.dll /reference:System.Collections.dll /reference:System.CommandLine.dll /reference:System.Configuration.dll /reference:System.Console.dll /reference:System.Data.dll /reference:System.Diagnostics.Debug.dll /reference:System.dll /reference:System.IO.dll /reference:System.IO.FileSystem.dll /reference:System.Linq.dll /reference:System.Reflection.dll /reference:System.Runtime.dll /debug+ /debug:portable /filealign:512 /optimize- /out:AccessVBAInspect.dll /target:exe /warnaserror- /utf8output /langversion:12.0 Program.cs
-
 ```
 > NOTE: In __.Net__ __8.0__, `System.IO.FileInfo` is defined in `System.IO.FileSystem.dll` and type-forwarded/exposed through `System.Runtime.dll`
+```sh
+curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Access.3.6.2.nupkg
+curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
+curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
+curl -skLo ~/Downloads/system.commandline.2.0.0.nupkg https://globalcdn.nuget.org/packages/system.commandline.2.0.0.nupkg?packageVersion=2.0.0
+curl -skLo ~/Downloads/system.io.packaging.10.0.8.nupkg https://globalcdn.nuget.org/packages/system.io.packaging.10.0.10.nupkg?packageVersion=10.0.10
+```
+```sh
+unzip -jq ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net8.0/OfficeIMO.dll
+unzip -jq ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net8.0/OfficeIMO.Access.dll
+unzip -jq ~/Downloads/OfficeIMO.Core.3.6.2.nupkg lib/net8.0/OfficeIMO.Core.dll
+unzip -jq ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net8.0/OfficeIMO.Access.dll
+unzip -jq ~/Downloads/system.commandline.2.0.0.nupkg lib/net8.0/System.CommandLine.dll
+unzip -jq ~/Downloads/system.io.packaging.10.0.8.nupkg lib/net8.0/System.IO.Packaging.dll
+
+```
 
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/

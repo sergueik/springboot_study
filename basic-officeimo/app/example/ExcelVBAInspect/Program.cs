@@ -9,6 +9,9 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Text;
 using System.CommandLine;
+using System;
+using System.IO;
+using System.IO.Packaging;
 
 /**
  * Copyright 2026 Serguei Kouzmine
