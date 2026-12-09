@@ -8,7 +8,7 @@
 
 ```sh
 TAG=latest
-TAG=2026.03.17
+TAG=2026.12.06
 docker pull jauderho/yt-dlp:$TAG
 docker run --rm jauderho/yt-dlp:$TAG
 ```
@@ -68,7 +68,7 @@ Options:
 NOTE, sometimes downloads do not finish
 
 ```sh
-TAG=2026.03.17
+TAG=2026.12.06
 NAME=ytdlp
 docker run --name $NAME --entrypoint='' -it jauderho/yt-dlp:$TAG sh
 ```
@@ -124,7 +124,7 @@ yt-dlp -x --audio-format mp3 --audio-quality 320K "$URL"
 
 When trying to downoad playlist using  `yt-dlp` for offline listening
 ```sh
-TAG=2026.03.17
+TAG=2026.12.06
 NAME=ytdlp
 docker pull jauderho/yt-dlp:$TAG
 docker run --name $NAME --entrypoint='' -it jauderho/yt-dlp:$TAG sh
@@ -149,7 +149,7 @@ __Reason__:  YouTube [has](https://news.ycombinator.com/item?id=45358980) been p
 
 > NOTE: BotGuard-issued Proof-of-Origin (PO) token enforcement.The Mechanism: This token requires video playback requests to prove they are originating from a genuine client (such as an official Web browser, iOS, or Android app).The Impact: It actively prevents automated scripts, scrapers, and third-party downloaders (like yt-dlp) from fetching video URLs without a verified device attestation. Lacking this proof results in 403 Forbidden errors or IP blocks.2. The Content Frontier: C2PA CredentialsTo combat deepfakes and generic automation, YouTube introduced visual proof of origin markers:"Captured with a camera": YouTube supports the C2PA (Coalition for Content Provenance and Authenticity) standard. If a creator uses a device or software supporting C2PA (version 2.1 or higher) and the video remains completely unedited, YouTube automatically displays a verification label guaranteeing the footage is a real, unaltered recording.AI Disclosure Labels: Conversely, videos that are synthetically generated or meaningfully altered must bear a "Made with AI" label in the description. If creators do not self-disclose, YouTube uses automated tools to apply the label retroactively.3. Monetization Integrity: Crackdown on "Inauthentic Content"YouTube has rebranded its old "Repetitious Content" monetization guidelines to "Inauthentic Content".The Rule: To protect advertisers, YouTube's Partner Program aggressively strips monetization from channels that utilize mass-produced AI visuals, text-to-speech templated scripts, or low-effort generic formats.The Requirement: Creators must prove a "unique human contribution" or significant transformative value to keep earning ad revenue.I'll tailor my next response. Just tell me:Developer/scraping perspective regarding PO tokensCreator/monetization perspective regarding content labelsSecurity/compliance perspective regarding AI toolsJust reply with your choice or a new query to continue.GitHubYouTube PO Token Guide - yt-dlp/yt-dlp Wiki - GitHubProof of Origin (PO) Token is a parameter that YouTube requires to be sent with requests from some clients. Without it, requests f...SSRN eLibraryA Blockchain Framework for Automated Copyright ...Jul 17, 2025 — Proof of Origin: A Blockchain Framework for Automated Copyright Enforcement in the. Generative AI Era. Non-Fungible Token Provenan...Punchy StudioYouTube's New Move to Verify Authentic Video ContentOct 30, 2024 — How the Label Works. YouTube's new label relies on technology designed to verify the origin of videos. It uses the C2PA standard . The  token requires video playback requests to prove they are originating from a genuine clien
 
-First reproduce with a later tag:
+First reproduce with a later tag: 
 
 ```sh
 TAG=2026.07.04
@@ -200,7 +200,7 @@ yt_dlp.utils.ExtractorError: [youtube] V5TDl7EtpjY: Requested format is not avai
 ```
 query the formats present in the media
 ```sh
-yt-dlp -x --list-formats --audio-quality 320K "$URL"
+yt-dlp -x --list-formats --no-playlist --audio-quality 320K "$URL"
 ```
 ```text
 sb2 mhtml 48x27        0    │                 mhtml │ images                               storyboard
@@ -228,7 +228,7 @@ sb0 mhtml 90x90        1    │                 mhtml │ images                
 ```
 update the ofiginal upload command. Also replace audio-qualiity argument to fetch the original audio
 ```
-yt-dlp -x --audio-format m4a -f bestaudio "$URL"
+yt-dlp -x --audio-format m4a --no-playlist -f bestaudio "$URL"
 ```
 this now logs success
 ```text
@@ -268,11 +268,23 @@ copy files locally
 NAME=ytdlp
 docker cp $NAME:/downloads .
 ```
+or if run on __Docker Toolbox__
+
+```sh
+NAME=ytdlp
+mkdir /c/Users/$USERNAME/Data
+pushd ~/Data
+docker cp $NAME:/downloads .
+ls -a downloads/
+```
+
 ```text
 Successfully copied 209MB to .
 ```
 
-
+```cmd
+for /F "tokens=*" %. in ('dir /b *m4a') do @ffmpeg.exe -c:a libmp3lame -b:a 320k "%~n..mp3" -i "%."
+```
 ```sh
 export URL='https://www.youtube.com/watch?v=8gXkDz4yqBk&list=RD8gXkDz4yqBk&start_radio=1'; yt-dlp -x --audio-format mp3 --audio-quality 320K "$URL"
 
@@ -285,12 +297,12 @@ export FILENAME2
 ID=$(docker container ls -a | grep $NAME|awk '{print $1}')
 docker cp $ID:"/downloads/$FILENAME" .
 ```
-> NOTE: the destination directory will be world read,write, execute
+> NOTE: the destination directory will be world read,write,execute
 
 ### Cleanup
 
 ```sh
-export TAG=2026.03.17
+export TAG=2026.12.06
 export IMAGE=jauderho/yt-dlp:$TAG
 docker stop $NAME
 docker container prune -f
@@ -298,6 +310,6 @@ docker volume prune -f
 docker image prune -f
 docker image rm $IMAGE
 ```
-
+---
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)
