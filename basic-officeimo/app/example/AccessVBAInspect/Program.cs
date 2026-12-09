@@ -1,4 +1,4 @@
-﻿using OfficeIMO;
+using OfficeIMO;
 using OfficeIMO.Access;
 using OfficeIMO.Core;
 
@@ -7,6 +7,8 @@ using System.CommandLine.Parsing;
 using System.Linq;
 using System.Collections.Generic;
 using System.Reflection;
+using System;
+using System.IO;
 
 namespace AccessVBAInspect {
   public enum ExtractionTarget {
