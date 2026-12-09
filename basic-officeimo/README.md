@@ -2990,7 +2990,6 @@ curl -skLo ~/Downloads/system.io.packaging.10.0.8.nupkg https://globalcdn.nuget.
 unzip -jq ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net8.0/OfficeIMO.dll
 unzip -jq ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net8.0/OfficeIMO.Access.dll
 unzip -jq ~/Downloads/OfficeIMO.Core.3.6.2.nupkg lib/net8.0/OfficeIMO.Core.dll
-unzip -jq ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net8.0/OfficeIMO.Access.dll
 unzip -jq ~/Downloads/system.commandline.2.0.0.nupkg lib/net8.0/System.CommandLine.dll
 unzip -jq ~/Downloads/system.io.packaging.10.0.8.nupkg lib/net8.0/System.IO.Packaging.dll
 
@@ -3108,6 +3107,33 @@ SQL unavailable
 Status: Success
 
 ```
+
+```sh
+curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
+curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
+curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Excel.3.6.2.nupkg
+curl -skLo ~/Downloads/system.commandline.2.0.0.nupkg https://globalcdn.nuget.org/packages/system.commandline.2.0.0.nupkg?packageVersion=2.0.0
+curl -skLo ~/Downloads/system.io.packaging.10.0.8.nupkg https://globalcdn.nuget.org/packages/system.io.packaging.10.0.10.nupkg?packageVersion=10.0.10
+curl -skLo ~/Downloads/documentformat.openxml.framework.3.5.1.nupkg https://globalcdn.nuget.org/packages/documentformat.openxml.framework.3.5.1.nupkg?packageVersion=3.5.1
+curl -skLo ~/Downloads/documentformat.openxml.3.5.1.nupkg https://globalcdn.nuget.org/packages/documentformat.openxml.3.5.1.nupkg?packageVersion=3.5.1
+```
+
+```sh
+unzip -jq ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net8.0/OfficeIMO.dll
+unzip -jq ~/Downloads/OfficeIMO.Core.3.6.2.nupkg lib/net8.0/OfficeIMO.Core.dll
+unzip -jq ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg lib/net8.0/OfficeIMO.Excel.dll
+unzip -jq ~/Downloads/system.commandline.2.0.0.nupkg lib/net8.0/System.CommandLine.dll
+unzip -jq ~/Downloads/system.io.packaging.10.0.8.nupkg lib/net8.0/System.IO.Packaging.dll
+unzip -jq ~/Downloads/documentformat.openxml.3.5.1.nupkg lib/net8.0/DocumentFormat.OpenXml.dll
+unzip -jq ~/Downloads/documentformat.openxml.framework.3.5.1.nupkg lib/net8.0/DocumentFormat.OpenXml.Framework.dll
+```
+
+```sh
+export IMAGE=build-excel
+export WORKDIR=$(pwd)
+docker build --build-arg APP=ExcelVBAInspect -f Dockerfile.build-excel -t $IMAGE .
+```
+
 
 > TODO: examine versions of `System.IO.Packaging.dll`
 
