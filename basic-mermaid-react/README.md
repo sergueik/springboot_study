@@ -1287,6 +1287,75 @@ save `package-lock.json`. discard the container and locally installed ancient np
 -rw-r--r-- 1 kouzm 197609 25670 Nov 13 12:23 p.zip.64
 -rw-r--r-- 1 kouzm 197609 77518 Nov 13 12:18 package-lock.json
 ```
+Need to run directly:
+
+```powershell
+
+[string]$link_filepath = ('C:\Users\{0}\Desktop\{1}' -f $env:USERNAME, 'launch.lnk')
+
+$w = New-Object -ComObject WScript.Shell
+$s = $w.CreateShortcut($link_filepath)
+
+Write-Host "Shortcut object:"
+$S | Get-Member -Name Description, FullName, Save | write-host
+
+Write-Host "Before: [$($s.Description)]"
+Write-Host "File:   [$($s.FullName)]"
+<#
+Before: []
+PS C:\developer\sergueik\springboot_study\basic-mermaid-react> Write-Host "File:   [$($s.FullName)]"
+#>
+[string]$description = '' 
+$package = (get-content -raw package.json)| convertfrom-json
+$name = $package.name
+$version1  = $package.version
+# 0.3.0
+$version2 = ( $package| select-object -expandproperty dependencies | select-object  -expandproperty mermaid ) -replace '[~>^]', '' 
+# ^12.4.0
+
+$description = ('{0} {1} / mermaid {2}' -f $name ,$version1,$version2)
+<#
+NOTE: cannot new lines
+$description = (@'
+{0} {1}
+mermaid {2}
+'@ -f $name ,$version1,$version2)
+After:  [
+mermaid System.Object[]]
+
+#> 
+$description = (@'
+{0} {1}
+mermaid {2}
+'@ -f $name ,$version1,$version2)
+
+# $description = $description -replace '\r?\n',  ''
+
+$s.Description = $description
+
+$s.Save()
+
+# Reopen from disk, not from the existing COM object
+$v = $W.CreateShortcut($link_filepath)
+
+Write-Host "After:  [$($v.Description)]"
+```
+
+![capture tooltip](screenshots/capture-tooltip.png)
+
+|UX element|Observed behavior|
+|-------|-----------------|
+|PowerShell Write-Host|Actual line break|
+|Shortcut Properties → Comment|Invisible control character|
+|Explorer hover tooltip|Line break represented as `/`|
+
+![capture property](screenshots/capture-property-comment.png)
+
+
+The clipboard experiment is particularly useful: copying from the Comment field and pasting elsewhere recovers the line break. So the edit control is not displaying the embedded newline visibly, but it hasn't discarded it.
+
+The underlying `IShellLink::SetDescription` [spec](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkw-setdescription)  indicates API accepts an application-defined string. 
+Microsoft does not document a guarantee for multiline rendering across Explorer interfaces.
 
 ### Windows Subtle 
 
@@ -1299,6 +1368,10 @@ This is a surprisingly fundamental Windows distinction: the Shell namespace is *
 The __Desktop__ is a *virtual* *aggregation* *point*. It can expose objects from multiple locations, including the user's desktop and the Public (Common) Desktop. It is not simply a directory containing everything the user sees on the screen.
 
 In other words, what Explorer calls a folder is not necessarily a directory as understood by the filesystem.
+
+### Note
+
+the quotation escaped its original ideological context and became part of the Soviet collective vocabulary.
 
 ### See Also:
   * https://github.com/mermaid-js/mermaid
