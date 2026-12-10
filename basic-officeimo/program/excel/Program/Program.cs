@@ -6,30 +6,27 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Diagnostics;
-using Utils;
 using System.Text;
-// using Microsoft.Bcl.AsyncInterfaces;
+
+using Utils;
+
 /**
  * Copyright 2026 Serguei Kouzmine
  */
 
-namespace Program
-{
-	public enum ExtractionTarget
-	{
+namespace Program {
+	public enum ExtractionTarget {
 		Macros,
 		Modules
 	}
 
-	public class Program
-	{
+	public class Program {
 		private static bool debug = false;
 		public static bool Debug { set { debug = value; } }
 		private static string inputfile = null;
 		private static ExtractionTarget[] targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
 
-		public  static void Main(string[] args)
-		{
+		public  static void Main(string[] args) {
 
 			if (Debugger.IsAttached) {
 				debug = true;

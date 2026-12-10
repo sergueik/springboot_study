@@ -2027,6 +2027,8 @@ Based on age of the product and the timeline of their nuget package releases the
 attempt to rerun the __Restore Packages__ action in console:
 ```cmd
 PATH=%PATH%;c:\Program Files (x86)\SharpDevelop\5.1\AddIns\Misc\PackageManagement
+PATH=%PATH%;c:\Program Files\SharpDevelop\5.1\AddIns\Misc\PackageManagement
+
 nuget.exe restore Program/packages.config  -PackagesDirectory ../packages  -Verbosity detailed
 ```
 this will print the already known information in verbose variant:
@@ -3136,6 +3138,315 @@ docker build --build-arg APP=ExcelVBAInspect -f Dockerfile.build-excel -t $IMAGE
 
 
 > TODO: examine versions of `System.IO.Packaging.dll`
+
+### Visio Processing
+
+
+There is a big number of deep examination [tests](https://github.com/EvotecIT/OfficeIMO/tree/master/Sources/OfficeIMO.Visio.Tests) for `OfficeIMO.Visio`:
+
+
+```text
+Visio.ArcGeometryContracts.cs
+Visio.ArcMasterScaling.cs
+Visio.ArchitectureDiagramBuilder.cs
+Visio.AssetPagesOnly.cs
+Visio.AssetSamples.cs
+Visio.BackgroundPages.cs
+Visio.BacklogP1.cs
+Visio.BasicDocument.cs
+Visio.BlockDiagramBuilder.cs
+Visio.BuiltinMasterAliases.cs
+Visio.Callouts.cs
+Visio.Cancellation.cs
+Visio.CircleAndTriangleGeometry.cs
+Visio.Comments.cs
+Visio.ConnectionPoints.cs
+Visio.ConnectorArrows.cs
+Visio.ConnectorDynamicMaster.cs
+Visio.ConnectorLabels.Rendering.cs
+Visio.ConnectorTextFrames.cs
+Visio.Connectors.cs
+Visio.Containers.cs
+Visio.DependencyDiagramBuilder.cs
+Visio.DesktopValidation.cs
+Visio.DiagramPageBackground.cs
+Visio.DocumentSettings.cs
+Visio.DocumentStructure.cs
+Visio.DocumentValidation.cs
+Visio.Drawing.Backgrounds.cs
+Visio.Drawing.Geometry.cs
+Visio.Drawing.OptionsSnapshot.cs
+Visio.Drawing.PdfFailureEvidence.cs
+Visio.Drawing.PdfFidelity.cs
+Visio.Drawing.Projection.cs
+Visio.Drawing.ReviewRegressions.cs
+Visio.DrawingScale.Rendering.cs
+Visio.Duplication.Formulas.cs
+Visio.Duplication.cs
+Visio.EllipseAndDiamondGeometry.cs
+Visio.FlowchartBuilder.cs
+Visio.Fluent.cs
+Visio.ForeignImage.Backgrounds.cs
+Visio.ForeignImage.Codecs.cs
+Visio.ForeignImage.DrawingScale.cs
+Visio.ForeignImage.Pdf.cs
+Visio.ForeignImage.Rendering.cs
+Visio.FreeConnectors.cs
+Visio.GeneratedChildPrimitives.cs
+Visio.GeometricMasterCatalog.cs
+Visio.GeometryResizeValidation.cs
+Visio.GeometrySectionContracts.cs
+Visio.GraphDiagramBuilder.cs
+Visio.GraphDiagramDensity.cs
+Visio.GraphDiagramTitleLayout.cs
+Visio.GroupShapes.cs
+Visio.HiddenData.cs
+Visio.Hyperlinks.EffectiveMasters.cs
+Visio.Hyperlinks.RowNames.cs
+Visio.Hyperlinks.cs
+Visio.ImageExport.Clipping.cs
+Visio.ImageExport.TextShaping.cs
+Visio.ImageExport.cs
+Visio.InspectionSnapshot.cs
+Visio.Justify.Rendering.cs
+Visio.Layers.Rendering.cs
+Visio.Layers.cs
+Visio.Layout.cs
+Visio.LegacyBinary.Bounds.cs
+Visio.LegacyBinary.cs
+Visio.LegacyXml.CellMetadata.cs
+Visio.LegacyXml.ForeignData.cs
+Visio.LegacyXml.HyperlinkProducers.cs
+Visio.LegacyXml.Hyperlinks.cs
+Visio.LegacyXml.Layers.cs
+Visio.LegacyXml.Producers.cs
+Visio.LegacyXml.cs
+Visio.LineWeight.cs
+Visio.Load.cs
+Visio.LoadFidelity.cs
+Visio.LoadRelId.cs
+Visio.LoadSecurity.cs
+Visio.MalformedPackages.cs
+Visio.MasterEditing.cs
+Visio.MasterEdits.cs
+Visio.MasterFontOwnership.cs
+Visio.MasterGeometry.cs
+Visio.MasterInstances.cs
+Visio.MasterRegistry.cs
+Visio.MasterReplacement.Preservation.cs
+Visio.MasterReplacement.cs
+Visio.MasterShapeSize.cs
+Visio.MasterTextResources.cs
+Visio.MasterTextStyle.Serialization.cs
+Visio.Masters.cs
+Visio.MastersParity.cs
+Visio.Metadata.cs
+Visio.MultiPage.cs
+Visio.NativeCellMetadata.Assignments.cs
+Visio.NativeCellMetadata.Cloning.cs
+Visio.NativeCellMetadata.ImportMerging.cs
+Visio.NativeCellMetadata.StyleIdentities.cs
+Visio.NativeFontWire.cs
+Visio.NativeMasterFallback.cs
+Visio.NativeReflection.Rendering.cs
+Visio.NativeStyleReferencePreservation.cs
+Visio.NetworkDiagramBuilder.cs
+Visio.NetworkTopologyDiagramBuilder.cs
+Visio.OpenPathFill.cs
+Visio.OrgChartDiagramBuilder.cs
+Visio.PackageCreation.cs
+Visio.PackageMetadataContracts.cs
+Visio.PageHelpers.cs
+Visio.PageInstances.cs
+Visio.PageScale.cs
+Visio.PageSettings.cs
+Visio.PageSheet.NativeUnits.cs
+Visio.Pdf.ApiConsistency.cs
+Visio.PhysicalLengths.cs
+Visio.PngExport.cs
+Visio.PowerPointVisioRoadmap.cs
+Visio.PremiumVisualBaseline.cs
+Visio.Protection.cs
+Visio.Quality.cs
+Visio.Queries.cs
+Visio.RasterRotation.cs
+Visio.RectangleGeometry.cs
+Visio.ReflectedDiagramCoordinates.cs
+Visio.Regression.cs
+Visio.RichText.Bullets.Producer.cs
+Visio.RichText.Bullets.cs
+Visio.RichText.InheritanceBoundaries.cs
+Visio.RichText.ParagraphFallbacks.cs
+Visio.RichText.Paragraphs.cs
+Visio.RichText.Rendering.cs
+Visio.RichText.StyleInheritance.cs
+Visio.Routing.cs
+Visio.RoutingAtomicity.cs
+Visio.SaveApi.cs
+Visio.Security.AllSeverityBatch12.cs
+Visio.Security.AllSeverityBatch13.cs
+Visio.Security.AllSeverityBatch14.cs
+Visio.Security.AllSeverityBatch15.cs
+Visio.Security.AllSeverityBatch17.cs
+Visio.Security.AllSeverityBatch20.cs
+Visio.Security.AllSeverityBatch21.cs
+Visio.SequenceDiagramBuilder.cs
+Visio.ShapeAndConnectorStyles.cs
+Visio.ShapeBounds.cs
+Visio.ShapeData.ErrorPreservation.cs
+Visio.ShapeData.cs
+Visio.ShapeDataAndText.cs
+Visio.ShapeDataSchema.Preservation.cs
+Visio.ShapeLayout.cs
+Visio.ShapeProperties.cs
+Visio.ShapeResize.cs
+Visio.ShapeSheetSections.Preservation.cs
+Visio.ShowcaseSummary.cs
+Visio.Signatures.cs
+Visio.SourceProducerCorpus.cs
+Visio.StencilMigration.Artifacts.cs
+Visio.StencilMigration.DomainPresets.cs
+Visio.StencilMigration.cs
+Visio.StencilProfile.cs
+Visio.Stencils.cs
+Visio.StreamLoadCopies.cs
+Visio.Streams.cs
+Visio.StyleSheets.cs
+Visio.Styles.cs
+Visio.Svg.ImageTransforms.cs
+Visio.Svg.NonPaintingDefinitions.cs
+Visio.SvgExport.cs
+Visio.SvgPreviewGraphicsQuality.cs
+Visio.SwimlaneDiagramBuilder.cs
+Visio.TextBackground.cs
+Visio.TextFrame.Placement.cs
+Visio.TextSectionOwnership.cs
+Visio.TextSize.cs
+Visio.TextStylePreservation.cs
+Visio.TextStyles.cs
+Visio.Theme.cs
+Visio.TimelineDiagramBuilder.cs
+Visio.Validation.cs
+Visio.VsdxPackageValidatorTests.cs
+VisioDesktopBaselineValidator.cs
+VisioGeometryTests.cs
+
+```
+
+and fixtures
+```text
+angularjs-concepts.vdx
+angularjs-simple-scope.vdx
+clickhouse-distributed-insert.vdx
+clickhouse-replication.vdx
+nxbre-chocolatebox.vdx
+nxbre-ie3.vsx
+pronom-visio2002.vsx
+pronom-visio2002.vtx
+shorewall-netfilter.vdx
+vdxtosvg-basicshapes.vdx
+```
+* An audiophile might admire a vintage Dual or Thorens turntable, but would hardly consider a 3D-printed replica an equivalent. It might reproduce the look, but not the feel.
+
+* There is a more telling historical example: Microsoft Excel deliberately preserved Lotus 1-2-3 compatibility quirks, including the fictitious February 29, 1900 and the `/` command key. These were not elegant business requirements; they were behavioral details discovered by studying the predecessor.
+
+**The lesson:** Reverse-engineering preserves knowledge that nobody thought to document as a business requirement. Replacing an original implementation with an AI-generated interpretation of a supposedly clear functional description risks reproducing the intended appearance while losing the actual behavior.
+
+Also
+Excel did not win simply by offering a better spreadsheet. It lowered the cost of switching by preserving the user's accumulated habits.
+
+There is an important distinction:
+- Lotus 1-2-3 users had learned a particular interaction model, including keyboard commands and conventions.
+- Excel introduced a different interface and capabilities, but retained selected familiar behaviors.
+- Even the infamous 1900 leap-year bug became part of compatibility rather than something Microsoft could simply correct without consequences.
+The strategic argument is that zero retraining was worth preserving even historically incorrect behavior.
+
+A functional specification describes what a system should do. Its accumulated behavior reveals what the business cannot afford to lose.
+
+Microsoft's own Microsoft early spreadsheet predecessor, Multiplan, used R1C1 addressing rather than the A1 convention which was familiar to VisiCalc and Lotus users. Microsoft chose compatibility with Lotus's established conventions where it mattered commercially
+
+### Visio structural extraction proof of concept
+
+Demonstrates OfficeIMO.Visio reading a VSDX document and exposing its page, shape, master and connector information through C#.
+
+The extracted structural information is sufficient to reconstruct the original process topology as Mermaid, without relying on image recognition or visual diagram conversion.
+
+**Source Visio → C# structural extraction → Mermaid reconstruction.**
+
+![capture visio diagram](screenshots/capture-visio-diagram.png)
+
+```text
+Page: "VBackground-1"
+Shapes: 1
+Connectors: 0
+Shapes:
+Id: 2: Name: "Center Gradient" Master Name: "Center Gradient"
+Page: "Page-1"
+Shapes: 7
+Connectors: 7
+Shapes:
+Id: 4: Name: "Start/End" Master Name: "Start/End"
+Id: 5: Name: "Data" Master Name: "Data"
+Id: 6: Name: "Decision" Master Name: "Decision"
+Id: 7: Name: "Process" Master Name: "Process"
+Id: 8: Name: "Process.5" Master Name: "Process"
+Id: 9: Name: "Process.7" Master Name: "Process"
+Id: 10: Name: "Start/End.8" Master Name: "Start/End"
+Connectors:
+Id: 2 From: "Start/End" To: "Data"
+Id: 3 From: "Data" To: "Decision"
+Id: 11 From: "Decision" To: "Process.5"
+Id: 12 From: "Process.5" To: "Process.7"
+Id: 13 From: "Process.7" To: "Start/End.8"
+Id: 14 From: "Process" To: "Start/End.8"
+Id: 15 From: "Decision" To: "Process"
+
+
+```
+the following Mermaid is not manually transcribed from the Visio screenshot. 
+It is a graph representation reconstructed from the structural information exposed by OfficeIMO.Visio.
+
+```code
+
+flowchart TB
+
+Start((("Start/End")))
+End(("Start/End.8"))
+Decision{Decision}
+Data[/Data/]
+P5["Process 5"]
+P6[Process]
+P7["Process 7"]
+
+Start-->Data--> Decision
+Decision -->P5
+Decision -->P6
+
+P5-->P7
+P7-->End
+P6-->End
+```
+```mermaid
+
+flowchart TB
+
+Start((("Start/End")))
+End(("Start/End.8"))
+Decision{Decision}
+Data[/Data/]
+P5["Process 5"]
+P6[Process]
+P7["Process 7"]
+
+Start-->Data--> Decision
+Decision -->P5
+Decision -->P6
+
+P5-->P7
+P7-->End
+P6-->End
+```
+![capture visio mermaid](screenshots/capture-visio-mermaid.png)
 
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
