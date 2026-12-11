@@ -3448,6 +3448,45 @@ P6-->End
 ```
 ![capture visio mermaid](screenshots/capture-visio-mermaid.png)
 
+```sh
+export IMAGE=test-visio
+docker build --build-arg APP=VisioMermaidGen -f Dockerfile.app -t $IMAGE .
+```
+```sh
+cp ../fixtures/sample.vsdx  ~/Data/
+pushd  ~/Data/
+export IMAGE=test-visio
+docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/VisioMermaidGen sample.vsdx
+popd
+```
+```text
+Pages: 2
+Page: "VBackground-1"
+Shapes: 1
+Connectors: 0
+Shapes:
+Id: 2: Name: "Center Gradient" Master Name: "Center Gradient"
+Page: "Page-1"
+Shapes: 7
+Connectors: 7
+Shapes:
+Id: 4: Name: "Start/End" Master Name: "Start/End"
+Id: 5: Name: "Data" Master Name: "Data"
+Id: 6: Name: "Decision" Master Name: "Decision"
+Id: 7: Name: "Process" Master Name: "Process"
+Id: 8: Name: "Process.5" Master Name: "Process"
+Id: 9: Name: "Process.7" Master Name: "Process"
+Id: 10: Name: "Start/End.8" Master Name: "Start/End"
+Connectors:
+Id: 2 From: "Start/End" To: "Data"
+Id: 3 From: "Data" To: "Decision"
+Id: 11 From: "Decision" To: "Process.5"
+Id: 12 From: "Process.5" To: "Process.7"
+Id: 13 From: "Process.7" To: "Start/End.8"
+Id: 14 From: "Process" To: "Start/End.8"
+Id: 15 From: "Decision" To: "Process"
+Status: Success
+```
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
   * https://github.com/VerifyTests/Verify.OfficeIMO
