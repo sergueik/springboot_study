@@ -1,10 +1,5 @@
 using System;
 using System.IO;
-using OfficeIMO.Visio;
-using OfficeIMO;
-
-
-using System;
 using System.Linq;
 
 using System.Collections.Generic;
@@ -12,15 +7,25 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Text;
 
+using OfficeIMO.Visio;
+using OfficeIMO;
+
 using Utils;
 
-namespace Program {
+namespace Program
+{
 
-	public class Program {
+	public class Program
+	{
 		private static bool debug = false;
 		public static bool Debug { set { debug = value; } }
 		private static string inputfile = null;
-		public  static void Main(string[] args) {
+		private static string inputPage = null;
+		private static string inputShape = null;
+		private static bool dump = false;
+		
+		public  static void Main(string[] args)
+		{
 
 			if (Debugger.IsAttached) {
 				debug = true;
@@ -44,36 +49,58 @@ namespace Program {
 				Environment.Exit(1);
 			}
 
+			if (parseArgs.GetMacro("dump") != String.Empty)
+				dump = true;
+			if (Debugger.IsAttached) {
+				inputPage = "Page-1";				
+			} else if (parseArgs.GetMacro("page") != String.Empty)
+				inputPage = parseArgs.GetMacro("page");
+			if (parseArgs.GetMacro("shape") != String.Empty)
+				inputShape = parseArgs.GetMacro("shape");
+			
 			VisioDocument document = VisioDocument.Load(inputfile);
+			if (inputPage == null) {
+				Logger.Log(String.Format("Pages: {0} ({1} pages)", String.Join(",", document.Pages.Select(p => String.Format("\"{0}\"", p.NameU)).ToList()), document.Pages.Count));
+				return;
+			}
+			
+			IEnumerable<VisioPage> pages = inputPage!= null ? document.Pages.Where((obj) => obj.NameU.Contains(inputPage)).ToList() : document.Pages;
+			if (pages.Any()) {
+				foreach (VisioPage page in pages) {
+					IEnumerable<VisioShape> shapes = inputShape!= null ?  page.Shapes.Where((obj) => obj.NameU.Contains(inputShape)).ToList() : page.Shapes;
+					if (inputShape == null)
+						Logger.Log(String.Format("Page: \"{0}\"\nShapes: {1}\nConnectors: {2}", page.NameU, page.Shapes.Count, page.Connectors.Count));
+					if (shapes.Any()) {
+						Logger.Log("Shapes:");
+						foreach (VisioShape shape in shapes) {
+							Logger.Log(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", shape.Id, shape.NameU, shape.MasterNameU, (shape.Text ?? "").Trim()));
+						}
+					} else {
+						Logger.Log(String.Format("No shape: \"{0}\"", inputShape));			
+					}
+					if (inputShape == null)
+						if (page.Connectors.Count > 0) {
+							Logger.Log("Connectors:");
+							foreach (VisioConnector connector in page.Connectors) {
 	
-			Console.WriteLine("Pages: " + document.Pages.Count);
-			foreach (VisioPage page in  document.Pages) {
-				Logger.Log(String.Format("Page: \"{0}\"\nShapes: {1}\nConnectors: {2}", page.NameU, page.Shapes.Count, page.Connectors.Count));
-				if (page.Shapes.Count > 0) {
-					Logger.Log("Shapes:");
-					foreach (VisioShape obj in page.Shapes) {
-						Logger.Log(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", obj.Id, obj.NameU, obj.MasterNameU, (obj.Text?? "").Trim()));
+								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
+								// enum only defines 0,1 and 13
+								var beginArrow = connector.BeginArrow.HasValue ? String.Format("BeginArrow: {0}", connector.BeginArrow.Value.ToString()) : "";
+								var endArrow = connector.EndArrow.HasValue ? String.Format("EndArrow: {0}", connector.EndArrow.Value.ToString()) : "";
+						
+								Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", connector.Id, connector.From.NameU, connector.To.NameU, (connector.Label != null ? String.Format("Label: \"{0}\"", connector.Label.Trim()) : ""), beginArrow, endArrow));
+	
+							}
 					}
 				}
-
-				if (page.Connectors.Count > 0) {
-					Logger.Log("Connectors:");
-					foreach (VisioConnector obj in page.Connectors) {
-
-						// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
-						// enum only defines 0,1 and 13
-						var beginArrow = obj.BeginArrow.HasValue? String.Format("BeginArrow: {0}", obj.BeginArrow.Value.ToString()) : "" ;
-						var endArrow = obj.EndArrow.HasValue? String.Format("EndArrow: {0}", obj.EndArrow.Value.ToString()) : "" ;
-					
-						Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", obj.Id, obj.From.NameU, obj.To.NameU, (obj.Label!=null ? String.Format("Label: \"{0}\"", obj.Label.Trim()) : "" ) , beginArrow, endArrow ));
-
-					}
-				}
+			} else { 
+				Logger.Log(String.Format("No page: \"{0}\"", inputPage));
 			}
 		}
 
-		private static void usage() {
-			Logger.Log(String.Format(@"Usage: {0} -extract=[{1}] -inputfile=<filename>", Assembly.GetExecutingAssembly().GetName().Name));
+		private static void usage()
+		{
+			Logger.Log(String.Format(@"Usage: {0} [-page=<page>] [-shape=<shape>] -inputfile=<filename>", Assembly.GetExecutingAssembly().GetName().Name));
 		}
 	}
 }

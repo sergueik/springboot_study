@@ -3552,6 +3552,81 @@ Id: 14 From: "Process" To: "Start/End.8"
 Id: 15 From: "Decision" To: "Process"
 Status: Success
 ```
+
+`OfficeIMO.Visio` class exposes an fluent, strongly typed object model layered over Visio's underlying document model.
+
+
+|Term|Describes|
+|----|---------|
+|Object model|Hierarchy of __pages__, __shapes__, __connectors__, __cells__, etc.|
+|Fluent API|Chained method/property calls used to navigate or configure objects|
+|Domain-specific language (DSL)|A higher-level vocabulary for expressing operations|
+|Object graph traversal|Following relationships between custom objects|
+|Builder pattern|Constructing objects through chained configuration calls|
+|Adapter/facade|Hiding the underlying complexity behind a simpler interface|
+
+The options are: progressive, interactive object-graph exploration style:
+
+```text
+VisioInspect.exe diagram.vsdx --page:2 --shape:8
+```
+
+to select which shape on which page to show and list the available pages when no arguments are supplied.
+
+```cmd
+VisioMermaidGen.exe -help
+```
+```text
+Usage: VisioMermaidGen [-page=<page>] [-shape=<shape>] -inputfile=<filename>
+```
+```cmd
+VisioMermaidGen.exe -inputfile=sample.vsdx
+```
+```text
+Pages: "VBackground-1","Page-1" (2 pages)
+```
+```cmd
+
+VisioMermaidGen.exe -inputfile=sample.vsdx -page=Page1
+```
+```text
+No page: "Page1"
+```
+```cmd
+
+VisioMermaidGen.exe -inputfile=sample.vsdx -page=Page-1
+```
+```text
+Page: "Page-1"
+Shapes: 7
+Connectors: 7
+Shapes:
+Id: 4: Name: "Start/End" Master Name: "Start/End" Text: "Start"
+Id: 5: Name: "Data" Master Name: "Data" Text: "Data"
+Id: 6: Name: "Decision" Master Name: "Decision" Text: "Decision"
+Id: 7: Name: "Process" Master Name: "Process" Text: "Process"
+Id: 8: Name: "Process.5" Master Name: "Process" Text: "Process"
+Id: 9: Name: "Process.7" Master Name: "Process" Text: "Process"
+Id: 10: Name: "Start/End.8" Master Name: "Start/End" Text: "Stop"
+Connectors:
+Id: 2 From: "Start/End" To: "Data"   EndArrow: 4
+Id: 3 From: "Data" To: "Decision" Label: "Evaluate"  EndArrow: 4
+Id: 11 From: "Decision" To: "Process.5" Label: "No"  EndArrow: 4
+Id: 12 From: "Process.5" To: "Process.7"   EndArrow: 4
+Id: 13 From: "Process.7" To: "Start/End.8"   EndArrow: 4
+Id: 14 From: "Process" To: "Start/End.8"   EndArrow: 4
+Id: 15 From: "Decision" To: "Process" Label: "Yes"  EndArrow: 4
+
+```
+```cmd
+VisioMermaidGen.exe -inputfile=sample.vsdx -page=Page-1 -shape=Decision
+```
+```text
+Shapes:
+Id: 6: Name: "Decision" Master Name: "Decision" Text: "Decision"
+```
+The future option not impemented yet: `--dump`.
+
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
   * https://github.com/VerifyTests/Verify.OfficeIMO
