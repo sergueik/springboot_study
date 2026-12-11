@@ -92,6 +92,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Model\Model.csproj">
+      <Project>{dfa065e6-e824-4e29-bfb4-236f96c2149e}</Project>
+      <Name>Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Utils\Utils.csproj">
       <Project>{5e8a8396-1d35-4495-ba65-b564e3d33282}</Project>
       <Name>Utils</Name>

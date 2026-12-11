@@ -3627,6 +3627,30 @@ Id: 6: Name: "Decision" Master Name: "Decision" Text: "Decision"
 ```
 The future option not impemented yet: `--dump`.
 
+
+hat is already demonstrated
+| Visio information | Available in iterator | Mermaid mapping |
+|---|---|---|
+| Start/End | Master Name | ((...)) |
+| Decision | Master Name | {...} |
+| Data | Master Name | [/.../] |
+| Process | Master Name | [...] |
+| Shape text | Text | Node caption |
+| Connector endpoints | From / To | --> |
+| Connector label | Label | -->|...| |
+
+One particularly useful detail: your Process.5 and Process.7 names are instance identities, not shape types. You can preserve their uniqueness internally while using readable captions in Mermaid.
+3. The important qualification
+There are two different levels of fidelity:
+1. Structural fidelity: preserve nodes, connections, labels, and direction.
+2. Visual fidelity: preserve positions, dimensions, routing, grouping, colors, fonts, and other graphical properties.
+
+Property	Example	Meaning
+Id	8	Instance identifier
+NameU	Process.5	Instance name
+MasterNameU	Process	Shape kind
+Text	Process	Visible caption
+
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
   * https://github.com/VerifyTests/Verify.OfficeIMO
