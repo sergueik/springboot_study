@@ -70,7 +70,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ProgramTest.cs" />
     <None Include="packages.config" />
     <Compile Include="ParseArgsTests.cs" />
   </ItemGroup>

@@ -150,9 +150,9 @@ namespace Program {
 		}
 
 		private static void usage(){
-			var values =	new List<ExtractionTarget> { };
+			var values = new List<ExtractionTarget> { };
 			values.AddRange((IEnumerable<ExtractionTarget>) Enum.GetValues(typeof(ExtractionTarget)));
-			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename> -outputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
+			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
 		}
 	}
 }

@@ -1,76 +1,129 @@
 using OfficeIMO;
-using OfficeIMO.Visio;
 using OfficeIMO.Core;
-
-using System.CommandLine;
-using System.CommandLine.Parsing;
+using OfficeIMO.Excel;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.Reflection;
-using System;
-using System.IO;
-using System.IO.Packaging;
+using System.Diagnostics;
+using System.Text;
 
+using Utils;
 
-namespace VisioMermaidGen {
+/**
+ * Copyright 2026 Serguei Kouzmine
+ */
+
+namespace Program {
+	public enum ExtractionTarget {
+		Macros,
+		Modules
+	}
+
 	public class Program {
+		private static bool debug = false;
+		public static bool Debug { set { debug = value; } }
+		private static string inputfile = null;
+		private static ExtractionTarget[] targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
 
-		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
-		public static int InspectFiles(FileInfo[] files) {
-			var exitCode = 0;
-			foreach(FileInfo file in files) {
-				try {
-		
-						if (source is null){
-							Console.Error.WriteLine(String.Format("Source file {0} not read", file.FullName));
-							exitCode = 1;
-							continue;
-						}
-						InspectDocument(file.FullNAme);
-				} catch (InvalidDataException e) {
-					throw new InvalidOperationException( "Failed to inspect Access document.", e);
+		public  static void Main(string[] args) {
+
+			if (Debugger.IsAttached) {
+				debug = true;
+				System.Diagnostics.Debug.AutoFlush = true;
+			}
+			var parseArgs = new ParseArgs(System.Environment.CommandLine);
+
+			try {
+				targets = ParseExtractionTargets(parseArgs, "extract");
+			} catch (ArgumentException e) {
+				Logger.Log(String.Format("Invalid extract argument value: {0}", e.Message));
+				usage();
+				Environment.Exit(1);
+			}
+
+			if (parseArgs.GetMacro("debug") != String.Empty)
+				debug = true;
+			if (parseArgs.GetMacro("help") != String.Empty) {
+				usage();
+				Environment.Exit(0);
+			}
+			if (debug)
+				targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
+			else if (parseArgs.GetMacro("extract") == String.Empty) {
+				Logger.Log("Missing argument: extract");
+				usage();
+				Environment.Exit(1);
+			}
+
+			if (debug)
+				inputfile = "macro-enabled_workbook1.xlsm";
+			else if (parseArgs.GetMacro("inputfile") != String.Empty) {
+				inputfile = parseArgs.GetMacro("inputfile");
+			} else {
+				Logger.Log("Missing argument: inputfile");
+				Environment.Exit(1);
+			}
+
+			ExcelDocument source = ExcelDocument.Load(inputfile, new ExcelLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
+
+			if (targets.Contains(ExtractionTarget.Modules)) {
+				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Access/Model/AccessOpaqueValue.cs
+				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Excel/ExcelDocument.VbaSource.cs
+				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/Vba/OfficeVbaProject.cs
+				
+				
+				OfficeVbaProjectInfo info = source.InspectVbaProject();
+				Logger.Log(String.Format("Opened {0}: {1}", info.PartUri, String.Join(",", info.ModuleNames)));
+				OfficeVbaProject project = source.ReadVbaProject();
+				List<OfficeVbaModule> modules = project.Modules.Where(module => module.Kind == OfficeVbaModuleKind.Document).ToArray().ToList();
+				if (modules.Count > 0) {
+					foreach (OfficeVbaModule module in modules)
+						Logger.Log(module.Source ?? "source not available");
+				} else {
+					Logger.Log("No Modules");
 				}
 			}
-			return exitCode;
+			if (targets.Contains(ExtractionTarget.Macros)) {
+				byte[] macros = source.ExtractMacros();
+				if (macros != null) {
+					Logger.Log(String.Format("Macros:  {0}", Encoding.ASCII.GetString(macros)));
+				} else {
+					Logger.Log("No Macros");
+				}
+			}
 		}
 
-		public static int InspectDocument(string inputfile) {
-			VisioDocument document = VisioDocument.Load(inputfile);
-	
-			Console.WriteLine("Pages: " + document.Pages.Count);
-			foreach (VisioPage page in  document.Pages) {
-				Logger.Log(String.Format("Page: \"{0}\"\nShapes: {1}\nConnectors: {2}", page.NameU, page.Shapes.Count, page.Connectors.Count));
-				if (page.Shapes.Count > 0) {
-					Logger.Log("Shapes:");
-					foreach (VisioShape obj in page.Shapes) {
-						Logger.Log(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\"", obj.Id, obj.NameU, obj.MasterNameU));
-					}
+		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name) {
+			string value = args.GetMacro(name);
+
+			if (String.IsNullOrEmpty(value))
+				return new[] { ExtractionTarget.Macros };
+
+			var result = new List<ExtractionTarget>();
+
+			foreach (string item in value.Split(',')) {
+				ExtractionTarget target;
+
+				if (!Enum.TryParse<ExtractionTarget>(
+					    item.Trim(), true, out target)
+				    || !Enum.IsDefined(typeof(ExtractionTarget), target)) {
+					throw new ArgumentException(
+						"Invalid extraction target: " + item);
 				}
 
-				if (page.Connectors.Count > 0) {
-					Logger.Log("Connectors:");
-					foreach (VisioConnector obj in page.Connectors) {
-						Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\"", obj.Id, obj.From.NameU, obj.To.NameU));
-					}
-				}
-      			return 0;
+				if (!result.Contains(target))
+					result.Add(target);
+			}
+
+			return result.ToArray();
 		}
 
-		public static void Main(string[] args) {
-			// https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo?view=netframework-4.8
-			Argument <FileInfo[]>filesArgiment = new("files") {
-				Arity = ArgumentArity.OneOrMore,
-				Description = "files to examine"
-			};
+		private static void usage(){
+			var values = new List<ExtractionTarget> { };
+			values.AddRange((IEnumerable<ExtractionTarget>) Enum.GetValues(typeof(ExtractionTarget)));
+			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
+		}
 
-      // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.rootcommand?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
-			RootCommand rootCommand = new ("Examine Visio file. Extract Shapes and Connectors");
-			rootCommand.Arguments.Add(filesArgiment);
-			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
-      // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.parseresult?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
-			rootCommand.SetAction((ParseResult parseResult) => InspectFiles(parseResult.GetValue(filesArgiment)!));
-      Console.Error.WriteLine(String.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
-      return;
-    }
 	}
 }

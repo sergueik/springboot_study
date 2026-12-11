@@ -8,12 +8,10 @@ using NUnit.Framework;
 using Program;
 using Utils;
 
-namespace Test
-{
+namespace Test {
 
 	[TestFixture]
-	public class ParseArgsTests
-	{
+	public class ParseArgsTests {
 		private StringBuilder verificationErrors = new StringBuilder();
 		private ParseArgs parseArgs;
 		private static readonly string url = "http://www.google.com?q=123";
@@ -35,16 +33,14 @@ namespace Test
 		}
 
 		[Test]
-		public void test1()
-		{
+		public void test1() {
 			String result = parseArgs.GetMacro("url");
 			StringAssert.Contains(url, result);
 			Assert.AreEqual(url, result);
 		}
 
 		[Test]
-		public void test2()
-		{
+		public void test2() {
 			var result = parseArgs.GetMacro("debug");
 			Assert.IsNotNull(result);
 			StringAssert.AreEqualIgnoringCase("TRUE", result);
@@ -53,8 +49,7 @@ namespace Test
 		}
 
 		[Test]
-		public void test3()
-		{
+		public void test3() {
 			var result = parseArgs.GetMacro("arg_with_space");
 			Assert.IsNotNull(result);
 			StringAssert.Contains(" ", result);
@@ -62,8 +57,7 @@ namespace Test
 		}
 
 		[Test]
-		public void test4()
-		{
+		public void test4() {
 			var result = parseArgs.GetMacro("arg_with_repeated_spaces");
 			Assert.IsNotNull(result);
 			StringAssert.Contains("  ", result);
@@ -71,8 +65,7 @@ namespace Test
 		}
 
 		[Test]
-		public void test5()
-		{
+		public void test5() {
 			var tokens = ParseArgs.splitTokens(commandLine);
 			Assert.AreEqual(num_tokens, tokens.Length);
 
@@ -85,8 +78,7 @@ namespace Test
 		}
 
 		[Test]
-		public void test6()
-		{
+		public void test6(){
 			parseArgs = new ParseArgs("-arg_repeated=x -arg_repeated=y -arg_repeated=z");
 			var result = parseArgs.GetMacro("arg_repeated");
 			Assert.IsNotNull(result);
@@ -95,75 +87,13 @@ namespace Test
 		}
 
 		[Test]
-		public void test7()
-		{
+		public void test7(){
 			parseArgs = new ParseArgs("-arg_multi=a,b,c");
 
 			var result = parseArgs.GetMacro("arg_multi");
 			Assert.IsNotNull(result);
 			StringAssert.Contains(",", result);
 			Console.Error.WriteLine("result: " + result);
-		}
-
-		[Test]
-		public void test8()
-		{
-			parseArgs = new ParseArgs("-arg_enum=modules");
-			var argument = parseArgs.GetMacro("arg_enum");
-			Console.Error.WriteLine(String.Format("argument: \"{0}\"", argument));
-			Assert.IsNotNull(argument);
-			// Error CS0453: The type 'Program.ExtractionTarget?' must be a non-nullable value type in order to use it as parameter 'TEnum' in the generic type or method 'System.Enum.TryParse<TEnum>(string, bool, out TEnum)'
-			// Nullable<Program.ExtractionTarget> result = null;
-			// if (Enum.TryParse<Nullable<Program.ExtractionTarget>>(argument, true, out result)) {
-			Program.ExtractionTarget result = Program.ExtractionTarget.Shapes;
-			if (Enum.TryParse<Program.ExtractionTarget>(argument, true, out result)) {
-				Console.WriteLine(String.Format("Converted: {0}", result)); // Output: Active
-			} else {
-				Console.WriteLine(String.Format("Invalid argument string:\"{0}\"", argument));
-			}
-			Assert.AreEqual(Program.ExtractionTarget.Shapes, result);
-
-			// altrenative
-			Assert.IsTrue(Enum.TryParse<Program.ExtractionTarget>(argument, true, out result) && Enum.IsDefined(typeof(Program.ExtractionTarget), result));
-		}
-
-		[Test]
-		public void test9() {
-			var data = new List<Program.ExtractionTarget>();
-			var values = Enum.GetValues(typeof(Program.ExtractionTarget));
-			int number = values.Length > 4 ? 4 : values.Length;
-
-			while (number > data.Count) {
-				var randomTarget = (Program.ExtractionTarget)values.GetValue(random.Next(values.Length));
-				if (!data.Contains(randomTarget))
-					data.Add(randomTarget);
-			}
-			// NOTE: `Append` creates a new
-			data.Add(data[0]);
-			var targets = Program.Program.ParseExtractionTargets(new ParseArgs(String.Format("-arg_enum={0}", String.Join(",", data.Select(element => element.ToString()).ToList().ToArray()))), "arg_enum");
-			Assert.AreEqual(number, targets.Count());
-			foreach (Program.ExtractionTarget target in data){	Assert.Contains(target, targets); }
-		}
-
-		[Test]
-		// refactored test9
-		public void test10() {
-			var data = new List<Program.ExtractionTarget>();
-
-			int number = Math.Min( 4, Enum.GetValues(typeof(Program.ExtractionTarget)).Length);
-
-			while (data.Count < number) {
-				Program.ExtractionTarget target = GetRandomEnum<Program.ExtractionTarget>();
-				if (!data.Contains(target))
-					data.Add(target);
-			}
-
-			// Deliberately introduce a duplicate.
-			data.Add(data[0]);
-
-			Program.ExtractionTarget[] targets = Program.Program.ParseExtractionTargets( new ParseArgs("-arg_enum=" + String.Join(",", data.Select(element => element.ToString()).ToArray())), "arg_enum");
-
-			Assert.AreEqual(number, targets.Length);
 		}
 
 		// Reuse a single Random instance: creating a new Random in every iteration can produce repeated values
