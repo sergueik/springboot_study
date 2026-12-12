@@ -82,6 +82,10 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  
+  <ItemGroup>
+    <Compile Include="MermaidSerializer.cs" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
   </ItemGroup>

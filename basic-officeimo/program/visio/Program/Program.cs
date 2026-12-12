@@ -8,7 +8,7 @@ using System.Diagnostics;
 using System.Text;
 
 using OfficeIMO.Visio;
-using OfficeIMO;
+using OfficeIMO.Core;
 
 using Utils;
 using Model;
@@ -97,6 +97,7 @@ namespace Program {
 					}
 					flowcharts.Add(flowchart);
 				}
+				Logger.Log(MermaidSerializer.Serialize(flowcharts[0]));
 			} else {
 				Logger.Log(String.Format("No page: \"{0}\"", inputPage));
 			}

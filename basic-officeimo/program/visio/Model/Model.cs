@@ -8,23 +8,31 @@ using System.Diagnostics;
 using System.Text;
 
 using OfficeIMO.Visio;
-using Utils;
+
 
 namespace Model {
+	public enum NodeKind {
+	    Unknown,
+	    Process,
+	    Decision,
+	    StartEnd,
+	    Data,
+	    Document,
+	    Database
+	}
 	public class Flowchart {
 		public string PageName { get; set; }
 		public List<Node> Nodes { get; set; }
 		public List<Edge> Edges { get; set; }
 
-		public Flowchart()
-		{
+		public Flowchart() {
 			Nodes = new List<Node>();
 			Edges = new List<Edge>();
 		}
 	}
 
 	public class Node {
-	
+		private NodeKind kind;
 		public Node(string id, string masterNameU, string nameU, string text) {
 			this.Id = id;
 			this.MasterNameU = masterNameU;
@@ -34,7 +42,7 @@ namespace Model {
 	
 		// use constructor chaining
 		public Node(VisioShape shape)
-			: this(shape.Id, shape.MasterNameU, shape.NameU, (shape.Text ?? "").Trim()){ }
+			: this(shape.Id, shape.MasterNameU, shape.NameU, (shape.Text ?? "").Trim()) {  }
 		public string Id { get; set; }
 
 		// Instance identity
@@ -45,41 +53,39 @@ namespace Model {
 
 		// Display text
 		public string Text { get; set; }
-		/*
-		 private static string GetMermaidShape(Node node)
-{
-    string id = "S" + node.Id;
-    string text = EscapeMermaid(node.Text);
+		public NodeKind Kind {
+			get {
+				switch (this.MasterNameU) {
+						// Error CS0163: Control cannot fall through from one case label to another
+					case "Start/End":
+						kind = NodeKind.StartEnd;
+						break;
+					case "Decision":
+						kind = NodeKind.Decision;
+						break;
 
-    switch (node.MasterNameU)
-    {
-        case "Start/End":
-            return String.Format("{0}(({1}))", id, text);
+					case "Data":
+						kind = NodeKind.Data;
+						break;
 
-        case "Decision":
-            return String.Format("{0}{{{1}}}", id, text);
+					case "Process":           
+						kind = NodeKind.Process;
+						break;
 
-        case "Data":
-            return String.Format("{0}[/{1}/]", id, text);
+					default:
+						kind = NodeKind.Unknown;
+ 						break;
 
-        case "Process":
-            return String.Format("{0}[{1}]", id, text);
-
-        default:
-            throw new NotSupportedException(
-                String.Format(
-                    "Unsupported Visio master: \"{0}\" (shape: \"{1}\")",
-                    node.MasterNameU,
-                    node.NameU));
-    }
-}
-		 */
+				}
+				return kind;
+			}
+		}
 	}
 
 	public class Edge {
 		// normalize
 		public Edge(VisioConnector connector)
-			: this(connector.Id, connector.From.NameU, connector.To.NameU,  connector.Label != null ? connector.Label.Trim() : null, connector.BeginArrow.HasValue ? connector.BeginArrow.Value.ToString() : "", connector.EndArrow.HasValue ? connector.EndArrow.Value.ToString() : "") {	}
+			: this(connector.Id, connector.From.NameU, connector.To.NameU, String.IsNullOrEmpty(connector.Label)? null: connector.Label.Trim(), connector.BeginArrow.HasValue ? connector.BeginArrow.Value.ToString() : "", connector.EndArrow.HasValue ? connector.EndArrow.Value.ToString() : "") {	}
 		public Edge(string id, string fromNameU, string toNameU, string label, string beginArrow, string endArrow) {
 			this.Id = id;
 			this.FromNameU = fromNameU;
@@ -98,4 +104,5 @@ namespace Model {
 		public string BeginArrow { get; set; }
 		public string EndArrow { get; set; }
 	}
+	
 }
