@@ -563,7 +563,6 @@ Forms/8/BlobDelta: 0 bytes
 ```sh
 curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Access.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
-curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
 curl -skLo ~/Downloads/system.commandline.2.0.0.nupkg https://globalcdn.nuget.org/packages/system.commandline.2.0.0.nupkg?packageVersion=2.0.0
 curl -skLo ~/Downloads/system.io.packaging.10.0.8.nupkg https://globalcdn.nuget.org/packages/system.io.packaging.10.0.10.nupkg?packageVersion=10.0.10
 ```
@@ -643,8 +642,6 @@ The located assembly's manifest definition does not match the assembly reference
 ```text
  curl -kLo ~/Downloads/microsoft.bcl.asyncinterfaces.10.0.9.nupkg https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
  curl -skL https://globalcdn.nuget.org/packages/microsoft.bcl.asyncinterfaces.10.0.9.nupkg?packageVersion=10.0.9
- curl -skLo ~/Downloads/OfficeIMO.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.3.6.0.nupkg
- curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
  curl -skLo ~/Downloads/OfficeIMO.Access.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Access.3.6.0.nupkg
  curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Access.3.6.2.nupkg
  curl -skLo ~/Downloads/OfficeIMO.Core.3.6.0.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.0/OfficeIMO.Core.3.6.0.nupkg
@@ -692,7 +689,6 @@ rm -fr ../packages/OfficeIMO*
 mkdir -p ../packages/{OfficeIMO.Access,OfficeIMO.Core,OfficeIMO}.3.6.2
 mkdir -p ../packages/OfficeIMO.Excel.3.6.2
 unzip -u ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net472/OfficeIMO.Access.dll -d ../packages/OfficeIMO.Access.3.6.2
-unzip -u ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net472/OfficeIMO.dll -d ../packages/OfficeIMO.3.6.2
 unzip -u ~/Downloads/OfficeIMO.Core.3.6.2.nupkg lib/net472/OfficeIMO.Core.dll -d ../packages/OfficeIMO.Core.3.6.2
 unzip -u ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg lib/net472/OfficeIMO.Excel.dll -d ../packages/OfficeIMO.Excel.3.6.2
 find ../packages -type f
@@ -702,7 +698,6 @@ find ../packages -type f
 ../packages/NUnit.2.6.4/lib/nunit.framework.xml
 ../packages/NUnit.2.6.4/license.txt
 ../packages/NUnit.2.6.4/NUnit.2.6.4.nupkg
-../packages/OfficeIMO.3.6.0/lib/net472/OfficeIMO.dll
 ../packages/OfficeIMO.Access.3.6.0/lib/net472/OfficeIMO.Access.dll
 ../packages/OfficeIMO.Core.3.6.0/lib/net472/OfficeIMO.Core.dll
 ../packages/OfficeIMO.Excel.3.6.1/lib/net472/OfficeIMO.Excel.dll
@@ -2133,9 +2128,6 @@ the intended layout is (truncated):
 │       └───net462
 ├───NUnit.2.6.4
 │   └───lib
-├───OfficeIMO.3.6.2
-│   └───lib
-│       └───net472
 ├───OfficeIMO.Access.3.6.2
 │   └───lib
 │       └───net472
@@ -2304,7 +2296,6 @@ Installing 'DocumentFormat.OpenXml.Framework 3.5.1'.
 Installing 'OfficeIMO.Core 3.6.2'.
 Installing 'DocumentFormat.OpenXml 3.5.1'.
 Installing 'Microsoft.Bcl.AsyncInterfaces 10.0.9'.
-Installing 'OfficeIMO 3.6.2'.
 Installing 'System.Memory 4.6.3'.
 Installing 'OfficeIMO.Excel 3.6.2'.
 Installing 'System.Runtime.CompilerServices.Unsafe 6.1.0'.
@@ -2314,7 +2305,6 @@ Installing 'System.Threading.Tasks.Extensions 4.6.3'.
 Successfully installed 'Microsoft.Bcl.AsyncInterfaces 10.0.9'.
 Successfully installed 'System.Threading.Tasks.Extensions 4.6.3'.
 Successfully installed 'DocumentFormat.OpenXml.Framework 3.5.1'.
-Successfully installed 'OfficeIMO 3.6.2'.
 Successfully installed 'OfficeIMO.Excel 3.6.2'.
 Successfully installed 'DocumentFormat.OpenXml 3.5.1'.
 Successfully installed 'OfficeIMO.Core 3.6.2'.
@@ -2366,7 +2356,7 @@ msbuild access.sln /t:clean,build
 log:
 ```text
 CoreCompile:
-  C:\Windows\Microsoft.NET\Framework\v4.0.30319\Csc.exe /noconfig /unsafe- /checked- /nowarn:1591,0169,0414,0168,1701,1702 /nostdlib+ /platform:x86 /errorreport:prompt /warn:4 /baseaddress:4194304 /define:DEBUG;TRACE /highentropyva+ /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll" /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\packages\OfficeIMO.Access.3.6.2\lib\net472\OfficeIMO.Access.dll /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\packages\OfficeIMO.Core.3.6.2\lib\net472\OfficeIMO.Core.dll /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\packages\OfficeIMO.3.6.2\lib\net472\OfficeIMO.dll /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Configuration.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Core.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Data.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\Facades\System.Linq.dll" /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\access\Utils\bin\Debug\Utils.dll /debug+ /debug:Full /filealign:512 /optimize- /out:obj\Debug\AccessVBAInspect.exe /subsystemversion:6.00 /target:exe /warnaserror- /utf8output Program.cs "C:\Users\kouzm\AppData\Local\Temp\.NETFramework,Version=v4.8.AssemblyAttributes.cs"
+  C:\Windows\Microsoft.NET\Framework\v4.0.30319\Csc.exe /noconfig /unsafe- /checked- /nowarn:1591,0169,0414,0168,1701,1702 /nostdlib+ /platform:x86 /errorreport:prompt /warn:4 /baseaddress:4194304 /define:DEBUG;TRACE /highentropyva+ /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll" /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\packages\OfficeIMO.Access.3.6.2\lib\net472\OfficeIMO.Access.dll /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\packages\OfficeIMO.Core.3.6.2\lib\net472\OfficeIMO.Core.dll /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Configuration.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Core.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.Data.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll" /reference:"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\Facades\System.Linq.dll" /reference:c:\developer\sergueik\springboot_study\basic-officeimo\program\access\Utils\bin\Debug\Utils.dll /debug+ /debug:Full /filealign:512 /optimize- /out:obj\Debug\AccessVBAInspect.exe /subsystemversion:6.00 /target:exe /warnaserror- /utf8output Program.cs "C:\Users\kouzm\AppData\Local\Temp\.NETFramework,Version=v4.8.AssemblyAttributes.cs"
 ```
 run the explicit compile command listing all minimal required dependencies (NOTE: may still reduce by one or two):
 ```cmd
@@ -2986,12 +2976,10 @@ curl -skLo ~/Downloads/OfficeIMO.Access.3.6.2.nupkg https://github.com/EvotecIT/
 curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Excel.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.Visio.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Visio.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
-curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
 curl -skLo ~/Downloads/system.commandline.2.0.0.nupkg https://globalcdn.nuget.org/packages/system.commandline.2.0.0.nupkg?packageVersion=2.0.0
 curl -skLo ~/Downloads/system.io.packaging.10.0.8.nupkg https://globalcdn.nuget.org/packages/system.io.packaging.10.0.10.nupkg?packageVersion=10.0.10
 ```
 ```sh
-unzip -jq ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net8.0/OfficeIMO.dll
 unzip -jq ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg lib/net8.0/OfficeIMO.Excel.dll
 unzip -jq ~/Downloads/OfficeIMO.Access.3.6.2.nupkg lib/net8.0/OfficeIMO.Access.dll
 unzip -jq ~/Downloads/OfficeIMO.Visio.3.6.2.nupkg lib/net8.0/OfficeIMO.Visio.dll
@@ -3114,7 +3102,6 @@ Status: Success
 ```
 
 ```sh
-curl -skLo ~/Downloads/OfficeIMO.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.Core.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Core.3.6.2.nupkg
 curl -skLo ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg https://github.com/EvotecIT/OfficeIMO/releases/download/OfficeIMO-v3.6.2/OfficeIMO.Excel.3.6.2.nupkg
 curl -skLo ~/Downloads/system.commandline.2.0.0.nupkg https://globalcdn.nuget.org/packages/system.commandline.2.0.0.nupkg?packageVersion=2.0.0
@@ -3124,7 +3111,6 @@ curl -skLo ~/Downloads/documentformat.openxml.3.5.1.nupkg https://globalcdn.nuge
 ```
 
 ```sh
-unzip -jq ~/Downloads/OfficeIMO.3.6.2.nupkg lib/net8.0/OfficeIMO.dll
 unzip -jq ~/Downloads/OfficeIMO.Core.3.6.2.nupkg lib/net8.0/OfficeIMO.Core.dll
 unzip -jq ~/Downloads/OfficeIMO.Excel.3.6.2.nupkg lib/net8.0/OfficeIMO.Excel.dll
 unzip -jq ~/Downloads/system.commandline.2.0.0.nupkg lib/net8.0/System.CommandLine.dll

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0" DefaultTargets="Build">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -65,10 +65,10 @@
     <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System"/>
-    <Reference Include="System.Configuration"/>
-    <Reference Include="System.Data"/>
-    <Reference Include="System.Linq"/>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Linq" />
     <Reference Include="DocumentFormat.OpenXml">
       <HintPath>..\..\packages\documentformat.openxml.3.5.1\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
     </Reference>
@@ -87,12 +87,6 @@
     <Reference Include="System.Threading.Tasks.Extensions">
       <HintPath>..\..\packages\system.threading.tasks.extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
     </Reference>
-    <Reference Include="OfficeIMO">
-      <HintPath>..\..\packages\OfficeIMO.3.6.2\lib\net472\OfficeIMO.dll</HintPath>
-    </Reference>
-    <Reference Include="OfficeIMO">
-      <HintPath>..\..\packages\OfficeIMO.3.6.2\lib\net472\OfficeIMO.dll</HintPath>
-    </Reference>
     <Reference Include="OfficeIMO.Excel">
       <HintPath>..\..\packages\OfficeIMO.Excel.3.6.2\lib\net472\OfficeIMO.Excel.dll</HintPath>
     </Reference>
@@ -101,10 +95,10 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config"/>
+    <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config"/>
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs">
@@ -123,7 +117,7 @@
       <Name>Utils</Name>
     </ProjectReference>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

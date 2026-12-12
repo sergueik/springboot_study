@@ -10,7 +10,6 @@
     <RuntimeIdentifiers>linux-musl-x64</RuntimeIdentifiers>
   </PropertyGroup> 
   <ItemGroup>
-    <PackageReference Include="OfficeIMO" Version="3.6.1"/>
     <PackageReference Include="OfficeIMO.Excel" Version="3.6.1"/>
     <PackageReference Include="OfficeIMO.Core" Version="3.6.1"/>
     <PackageReference Include="System.CommandLine" Version="2.0.0"/>

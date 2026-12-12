@@ -72,9 +72,6 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Linq" />
-    <Reference Include="OfficeIMO">
-      <HintPath>..\..\packages\OfficeIMO.3.6.2\lib\net472\OfficeIMO.dll</HintPath>
-    </Reference>
     <Reference Include="OfficeIMO.Core">
       <HintPath>..\..\packages\OfficeIMO.Core.3.6.2\lib\net472\OfficeIMO.Core.dll</HintPath>
     </Reference>
@@ -82,7 +79,6 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  
   <ItemGroup>
     <Compile Include="MermaidSerializer.cs" />
   </ItemGroup>
