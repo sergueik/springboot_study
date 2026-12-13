@@ -17,7 +17,8 @@ namespace Program {
 
 			stringBuilder.AppendLine("flowchart TB");
 
-			foreach (Node node in flowchart.Nodes) {
+			foreach (KeyValuePair<string,Model.Node> pair in flowchart.Nodes) {
+				Node node  = pair.Value;
 				stringBuilder.AppendLine(
 					MermaidNodeFormatter.Format(node));
 			}

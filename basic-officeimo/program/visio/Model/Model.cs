@@ -20,15 +20,19 @@ namespace Model {
 	    Document,
 	    Database
 	}
-	public class Flowchart {
-		public string PageName { get; set; }
-		public List<Node> Nodes { get; set; }
-		public List<Edge> Edges { get; set; }
 
-		public Flowchart() {
-			Nodes = new List<Node>();
-			Edges = new List<Edge>();
-		}
+	public class Flowchart {
+	    public string PageName { get; set; }
+	    public Dictionary<string, Node> Nodes { get; set; }
+	    public List<Edge> Edges { get; set; }
+	
+	    public Flowchart() {
+	        Nodes = new Dictionary<string, Node>();
+	        Edges = new List<Edge>();
+	    }
+		public void AddNode(Node node) {
+		    Nodes.Add(node.NameU, node);
+		}	    
 	}
 
 	public class Node {

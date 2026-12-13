@@ -62,6 +62,7 @@ namespace Program {
 				return;
 			}
 			var flowcharts = new List<Flowchart>{};
+			// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.nameu
 			IEnumerable<VisioPage> pages = inputPage!= null ? document.Pages.Where((obj) => obj.NameU.Contains(inputPage)).ToList() : document.Pages;
 			if (pages.Any()) {
 				foreach (VisioPage page in pages) {
@@ -73,7 +74,11 @@ namespace Program {
 						Logger.Log("Shapes:");
 						foreach (VisioShape shape in shapes) {
 							var node = new Node(shape);
-							flowchart.Nodes.Add(node);
+							flowchart.AddNode(node);
+							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
+							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.mastershape
+							// https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioShape.cs#L127
+							// MasterNameU => Master?.NameU ?? NameU
 							Logger.Log(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
 						}
 					} else {
@@ -97,7 +102,7 @@ namespace Program {
 					}
 					flowcharts.Add(flowchart);
 				}
-				Logger.Log(MermaidSerializer.Serialize(flowcharts[0]));
+				Logger.Log(MermaidSerializer.Serialize(flowcharts.First()));
 			} else {
 				Logger.Log(String.Format("No page: \"{0}\"", inputPage));
 			}
