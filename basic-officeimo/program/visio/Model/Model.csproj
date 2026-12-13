@@ -30,6 +30,9 @@
       <HintPath>..\..\packages\OfficeIMO.Visio.3.6.2\lib\net472\OfficeIMO.Visio.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Web.Extensions">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model.cs" />

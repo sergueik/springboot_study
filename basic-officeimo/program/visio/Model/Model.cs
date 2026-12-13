@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
-
+using System.Web.Script.Serialization;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Diagnostics;
@@ -107,6 +107,10 @@ namespace Model {
 
 		public string BeginArrow { get; set; }
 		public string EndArrow { get; set; }
+		public override string ToString() { 
+			var serializer = new JavaScriptSerializer();
+			return serializer.Serialize(this);
+		}
 	}
 	
 }

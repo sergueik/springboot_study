@@ -1,24 +1,23 @@
 using System;
-using System.IO;
 using System.Linq;
 
 using System.Collections.Generic;
-using System.Reflection;
-using System.Diagnostics;
 
 using System.Text;
 
 using Model;
-
+using Utils;
 namespace Program {
-	public class MermaidSerializer  {
+
+	public class MermaidSerializer {
+
 		public static string Serialize(Flowchart flowchart) {
 			var stringBuilder = new StringBuilder();
 
 			stringBuilder.AppendLine("flowchart TB");
 
 			foreach (KeyValuePair<string,Model.Node> pair in flowchart.Nodes) {
-				Node node  = pair.Value;
+				Node node = pair.Value;
 				stringBuilder.AppendLine(
 					MermaidNodeFormatter.Format(node));
 			}
@@ -26,9 +25,16 @@ namespace Program {
 			stringBuilder.AppendLine();
 
 			foreach (Edge edge in flowchart.Edges) {
-				stringBuilder.AppendLine(
-					edge.Label==null? String.Format("{0} --> {1}", edge.FromNameU, edge.ToNameU): String.Format("{0} -- \"{2}\" --> {1}", edge.FromNameU, edge.ToNameU, edge.Label )
-				);
+				Node from = null;
+				Node to = null;
+				if ((flowchart.Nodes.TryGetValue(edge.ToNameU, out to)) &&
+				     (flowchart.Nodes.TryGetValue(edge.FromNameU, out from)))
+					stringBuilder.AppendLine(
+						edge.Label == null ? String.Format("{0} --> {1}", MermaidNodeFormatter.GetMermaidId(from), MermaidNodeFormatter.GetMermaidId(to)) : String.Format("{0} -- \"{1}\" --> {2}", MermaidNodeFormatter.GetMermaidId(from), edge.Label, MermaidNodeFormatter.GetMermaidId(to))
+							
+					);
+				else
+					Logger.Log("Unknown \"from\" or \"to\" node: " + edge);
 			}
 
 			return stringBuilder.ToString();
@@ -36,31 +42,36 @@ namespace Program {
 	}
 
 	public static class MermaidNodeFormatter {
-	    public static string Format(Node node) {
-	        string id = "S" + node.Id;
-	        // TODO: lookup
-	        string text = String.Format("\"{0}\"", node.Text); /* MermaidEscaper.Esflowchartcape(node.Text); */
-	        string format = null;
-	        switch (node.Kind) {
-	            case NodeKind.StartEnd:
-	                format = "{0}(({1}))";
-	                break;
-	            case NodeKind.Process:
-	                format = "{0}[[{1}]]";
-	                break;
-	            case NodeKind.Decision:
-	                format = "{0}{{{1}}}";
-	                break;
-	            case NodeKind.Data:
-	                format = "{0}[/{1}/]";
-	                break;	
-	            default:
-	                format = "{0}[{1}]";
-	                break;
-	        }
-	        return String.Format( format,/* id */ node.NameU, text);
-	    }
-	}	
+		public static string Format(Node node) {
+			string id = GetMermaidId(node);
+			string text = node.Text ?? node.NameU;
+			text = text.Replace("\"", "#quot;");
+			text = String.Format("\"{0}\"", text);
+			string format = null;
+			switch (node.Kind) {
+				case NodeKind.StartEnd:
+					format = "{0}(({1}))";
+					break;
+				case NodeKind.Process:
+					format = "{0}[[{1}]]";
+					break;
+				case NodeKind.Decision:
+					format = "{0}{{{1}}}";
+					break;
+				case NodeKind.Data:
+					format = "{0}[/{1}/]";
+					break;	
+				default:
+					format = "{0}[{1}]";
+					break;
+			}
+			return String.Format(format, id, text);
+		}
+
+		public static string GetMermaidId(Node node) {
+		    return String.Format("S{0}", node.Id);
+		}
+	}
 }
 
 
