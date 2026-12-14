@@ -18,9 +18,9 @@ namespace Program {
 	public class Program {
 		private static bool debug = false;
 		public static bool Debug { set { debug = value; } }
-		private static string inputfile = null;
-		private static string inputPage = null;
-		private static string inputShape = null;
+		private static string selectedfile = null;
+		private static string selectedPage = null;
+		private static string selectedShape = null;
 		private static bool dump = false;
 
 		public  static void Main(string[] args) {
@@ -39,36 +39,36 @@ namespace Program {
 			}
 
 			if (debug)
-				inputfile = "sample.vsdx";
-			else if (parseArgs.GetMacro("inputfile") != String.Empty) {
-				inputfile = parseArgs.GetMacro("inputfile");
+				selectedfile = "sample.vsdx";
+			else if (parseArgs.GetMacro("selectedfile") != String.Empty) {
+				selectedfile = parseArgs.GetMacro("selectedfile");
 			} else {
-				Logger.Log("Missing argument: inputfile");
+				Logger.Log("Missing argument: selectedfile");
 				Environment.Exit(1);
 			}
 
 			if (parseArgs.GetMacro("dump") != String.Empty)
 				dump = true;
 			if (Debugger.IsAttached) {
-				inputPage = "Page-1";
+				selectedPage = "Page-1";
 			} else if (parseArgs.GetMacro("page") != String.Empty)
-				inputPage = parseArgs.GetMacro("page");
+				selectedPage = parseArgs.GetMacro("page");
 			if (parseArgs.GetMacro("shape") != String.Empty)
-				inputShape = parseArgs.GetMacro("shape");
+				selectedShape = parseArgs.GetMacro("shape");
 
-			VisioDocument document = VisioDocument.Load(inputfile);
-			if (inputPage == null) {
+			VisioDocument document = VisioDocument.Load(selectedfile);
+			if (selectedPage == null) {
 				Logger.Log(String.Format("Pages: {0} ({1} pages)", String.Join(",", document.Pages.Select(p => String.Format("\"{0}\"", p.NameU)).ToList()), document.Pages.Count));
 				return;
 			}
 			var flowcharts = new List<Flowchart>{};
 			// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.nameu
-			IEnumerable<VisioPage> pages = inputPage!= null ? document.Pages.Where((obj) => obj.NameU.Contains(inputPage)).ToList() : document.Pages;
+			IEnumerable<VisioPage> pages = selectedPage!= null ? document.Pages.Where((obj) => obj.NameU.Contains(selectedPage)).ToList() : document.Pages;
 			if (pages.Any()) {
 				foreach (VisioPage page in pages) {
-					IEnumerable<VisioShape> shapes = inputShape!= null ?  page.Shapes.Where((obj) => obj.NameU.Contains(inputShape)).ToList() : page.Shapes;
+					IEnumerable<VisioShape> shapes = selectedShape!= null ?  page.Shapes.Where((obj) => obj.NameU.Contains(selectedShape)).ToList() : page.Shapes;
 					var flowchart = new Flowchart();
-					if (inputShape == null)
+					if (selectedShape == null)
 						Logger.Log(String.Format("Page: \"{0}\"\nShapes: {1}\nConnectors: {2}", page.NameU, page.Shapes.Count, page.Connectors.Count));
 					if (shapes.Any()) {
 						Logger.Log("Shapes:");
@@ -82,9 +82,9 @@ namespace Program {
 							Logger.Log(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
 						}
 					} else {
-						Logger.Log(String.Format("No shape: \"{0}\"", inputShape));
+						Logger.Log(String.Format("No shape: \"{0}\"", selectedShape));
 					}
-					if (inputShape == null)
+					if (selectedShape == null)
 						if (page.Connectors.Count > 0) {
 							Logger.Log("Connectors:");
 							foreach (VisioConnector connector in page.Connectors) {
@@ -104,12 +104,12 @@ namespace Program {
 				}
 				Logger.Log(MermaidSerializer.Serialize(flowcharts.First()));
 			} else {
-				Logger.Log(String.Format("No page: \"{0}\"", inputPage));
+				Logger.Log(String.Format("No page: \"{0}\"", selectedPage));
 			}
 		}
 
 		private static void usage() {
-			Logger.Log(String.Format(@"Usage: {0} [-page=<page>] [-shape=<shape>] -inputfile=<filename>", Assembly.GetExecutingAssembly().GetName().Name));
+			Logger.Log(String.Format(@"Usage: {0} [-page=<page>] [-shape=<shape>] -selectedfile=<filename>", Assembly.GetExecutingAssembly().GetName().Name));
 		}
 	}
 }
