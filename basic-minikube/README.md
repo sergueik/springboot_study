@@ -9,10 +9,22 @@ new-item -path .  -itemtype Directory -force -name 'minikube'
 $progresspreference = 'SilentlyContinue'
 $version = 'latest'
 $version = 'v1.39.0'
-$url = ('https://github.com/kubernetes/minikube/releases/{0}/download/minikube-windows-amd64.exe' -f $version)
+$url = ('https://github.com/kubernetes/minikube/releases/download/{0}/minikube-windows-amd64.exe' -f $version)
 $url = ('https://github.com/kubernetes/minikube/releases/download/{0}/minikube-installer.exe'  -f $version)
 invoke-webrequest -usebasicparsing -outfile './minikube/minikube.exe' -uri $url
 ```
+Likewise if your environment requires to pin an moderately older version, the same command applies:
+
+```sh
+VERSION=v1.33.0
+printf -v URL "https://github.com/kubernetes/minikube/releases/download/%s/minikube-windows-amd64.exe" "$VERSION"
+curl -skLo ~/Downloads/minikube-windows-amd64.exe $URL 
+```
+
+for really old historic versions like v1.30 the
+ https://storage.googleapis.com/minikube/releases/v<VERSION>/minikube-<OS>-<ARCH>
+
+
 ```powershell
 get-item .\minikube\minikube.exe | select-object  -property versioninfo,length|format-list
 ```
@@ -40,7 +52,7 @@ start .\minikube\minikube.exe
 > NOTE : the "1. Installation Click on the buttons that describe your target platform..." [page](https://minikube.sigs.k8s.io/docs/start/?arch=%2Fwindows%2Fx86-64%2Fstable%2F.exe+download) link provided on is likely incorrect / outdated hanging :
 
 > ```powershell
-> invoke-webrequest -usebasicparsing -outfile './minikube/minikube.exe' -uri 'https://github.com/kubernetes/minikube/releases/v1.39.0/download/minikube-windows-amd64.exe'
+> invoke-webrequest -usebasicparsing -outfile './minikube/minikube.exe' -uri 'https://github.com/kubernetes/minikube/releases/download/v1.30.0/minikube-windows-amd64.exe'
 > ```
 > ```text
 > invoke-webrequest : Not Found
@@ -50,6 +62,11 @@ start .\minikube\minikube.exe
 >     + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebException
 >     + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
 > ```
+
+```cmd
+minikube.exe dashboard
+```
+
 
 > 🤓 The old binary is not simply gone from __v1.39.0__.
 > The appliction release still lists `minikube-windows-amd64.exe`.
@@ -91,23 +108,40 @@ start .\minikube\minikube.exe
 ```cmd
 minikube.exe start
 ```
+![capture minikube dashboard](screenshots/capture-minikube-dashboard.png)
+
 lists the following version info.
 ```text
-* minikube v1.20.0 on Microsoft Windows 10 Pro 10.0.26200 Build 26200
+* minikube v1.30.1 on Microsoft Windows 11 Home 10.0.26200.9974 Build 26200.9974
 * Using the virtualbox driver based on existing profile
 * Starting control plane node minikube in cluster minikube
 * Restarting existing virtualbox VM for "minikube" ...
 * Found network options:
-  - NO_PROXY=192.168.99.100,192.168.99.103,192.168.99.104,192.168.99.102,192.168.99.101,192.168.99.105,192.168.99.106
-  - no_proxy=192.168.99.100,192.168.99.103,192.168.99.104,192.168.99.102,192.168.99.101,192.168.99.105,192.168.99.106
-* Preparing Kubernetes v1.20.2 on Docker 20.10.6 ...
-  - env NO_PROXY=192.168.99.100,192.168.99.103,192.168.99.104,192.168.99.102,192.168.99.101,192.168.99.105,192.168.99.106
-* Verifying Kubernetes components...
+  - NO_PROXY=192.168.99.100,192.168.99.101,192.168.99.102,192.168.99.103,192.168.99.104
+  - no_proxy=192.168.99.100,192.168.99.101,192.168.99.102,192.168.99.103,192.168.99.104
+! This VM is having trouble accessing https://registry.k8s.io
+* To pull new external images, you may need to configure a proxy: https://minikube.sigs.k8s.io/docs/reference/networking/proxy/
+* Preparing Kubernetes v1.26.3 on Docker 20.10.23 ...
+  - env NO_PROXY=192.168.99.100,192.168.99.101,192.168.99.102,192.168.99.103,192.168.99.104
+* Configuring bridge CNI (Container Networking Interface) ...
+  - Using image docker.io/kubernetesui/dashboard:v2.7.0
   - Using image gcr.io/k8s-minikube/storage-provisioner:v5
-* Enabled addons: default-storageclass, storage-provisioner
+  - Using image docker.io/kubernetesui/metrics-scraper:v1.0.8
+* Verifying Kubernetes components...
+* Some dashboard features require the metrics-server addon. To enable all features please run:
+
+        minikube addons enable metrics-server
+
+
+* Enabled addons: storage-provisioner, default-storageclass, dashboard
 * kubectl not found. If you need it, try: 'minikube kubectl -- get pods -A'
 * Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
 ```
+
+```cmd
+minikube dashboard
+```
+
 
 For Ubuntu Centos use binary download of Debian package
 ```sh
@@ -2832,7 +2866,7 @@ Deployment
      + [building a Kubernetes Cluster from Scratch: A Detailed Guide](https://codeproject.com/articles/Building-a-Kubernetes-Cluster-from-Scratch-A-Detai)
     * https://minikube.sigs.k8s.io/docs/handbook/persistent_volumes
     * https://kubernetes.io/docs/concepts/storage/persistent-volumes
-
+    * [Kubernetes Application Developer: Local Development, Testing, and Continuous Integration](https://www.skillsoft.com/course/kubernetes-application-developer-local-development-testing-and-continuous-integration-bdc59c59-016d-4564-8026-fdcd30b26fa4)
 
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)
