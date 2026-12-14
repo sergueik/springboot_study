@@ -15,7 +15,7 @@ namespace VisioMermaidGen {
 
 		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
 
-		public static int InspectFiles(FileInfo[] files, String[] selectedPages, String[] selectedShapes) {
+		public static int InspectFiles(FileInfo[] files, string selectedPage, string selectedShape) {
 			var exitCode = 0;
 			foreach(FileInfo file in files) {
 				try {
@@ -25,7 +25,7 @@ namespace VisioMermaidGen {
             exitCode = 1;
             continue;
           }
-          InspectDocument(source, selectedPages, selectedShapes);
+          InspectDocument(source, selectedPage, selectedShape);
 				} catch (InvalidDataException e) {
 					throw new InvalidOperationException( "Failed to inspect Access document.", e);
 				}
@@ -33,10 +33,8 @@ namespace VisioMermaidGen {
 			return exitCode;
 		}
 
-		public static int InspectDocument(VisioDocument document, String[] selectedPages, String[] selectedShapes ) {
+		public static int InspectDocument(VisioDocument document, string selectedPage, string selectedShape ) {
       
-      String selectedPage = selectedPages.Length > 0 ? selectedPages.First() : null;
-      String selectedShape = selectedShapes.Length > 0 ? selectedShapes.First() : null;
       if (selectedPage == null) {
 				Console.WriteLine(String.Format("Pages: {0} ({1} pages)", String.Join(",", document.Pages.Select(p => String.Format("\"{0}\"", p.NameU)).ToList()), document.Pages.Count()));
 				return -1;
@@ -46,8 +44,8 @@ namespace VisioMermaidGen {
       // https://learn.microsoft.com/en-us/office/vba/api/visio.shape.nameu
       IEnumerable<VisioPage> pages = selectedPage!= null ? document.Pages.Where((obj) => obj.NameU.Contains(selectedPage)).ToList() : document.Pages;
 			if (pages.Any()) {
-
-        Console.WriteLine("Pages: " + pages.Count());
+        if(pages.Count() > 1) 
+          Console.WriteLine("Pages: " + pages.Count());
         foreach (VisioPage page in  pages) {
 					IEnumerable<VisioShape> shapes = selectedShape!= null ?  page.Shapes.Where((obj) => obj.NameU.Contains(selectedShape)).ToList() : page.Shapes;
           var flowchart = new Flowchart();
@@ -97,13 +95,12 @@ namespace VisioMermaidGen {
 				Arity = ArgumentArity.OneOrMore,
 				Description = "files to examine"
 			};
-      Option<String[]> pageOption = new Option<String[]>("--page") {
-        Arity = ArgumentArity.ZeroOrMore,
+      Option<string> pageOption = new Option<string>("--page") {
+        Arity = ArgumentArity.ZeroOrOne,
         Description = "Page to convert. A fragment of name is sufficient"
       };
-
-      Option<String[]> shapeOption = new Option<String[]>("--shape") {
-        Arity = ArgumentArity.ZeroOrMore,
+      Option<string> shapeOption = new Option<string>("--shape") {
+        Arity = ArgumentArity.ZeroOrOne,
         Description = "Shape to convert. A fragment of name is sufficient"
       };
 
@@ -116,10 +113,10 @@ namespace VisioMermaidGen {
 			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.parseresult?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
 			rootCommand.SetAction((ParseResult parseResult) => {
-        String[] selectedPages = parseResult.GetValue(pageOption);
-        String[] selectedShapes = parseResult.GetValue(shapeOption);
+        String selectedPage = parseResult.GetValue(pageOption);
+        String selectedShape = parseResult.GetValue(shapeOption);
         FileInfo[] files = parseResult.GetValue(filesArgument);
-        InspectFiles(parseResult.GetValue(filesArgument)!, selectedPages, selectedShapes);
+        InspectFiles(parseResult.GetValue(filesArgument)!, selectedPage, selectedShape);
       });
       Console.Error.WriteLine(String.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
       return;

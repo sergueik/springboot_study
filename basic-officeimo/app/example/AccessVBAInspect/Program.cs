@@ -78,7 +78,7 @@ namespace AccessVBAInspect {
 
 		public static void Main(string[] args) {
 			// https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo?view=netframework-4.8
-			Argument <FileInfo[]>filesArgiment = new("files") {
+			Argument <FileInfo[]>filesArgument = new("files") {
 				Arity = ArgumentArity.OneOrMore,
 				Description = "files to examine"
 			};
@@ -91,11 +91,11 @@ namespace AccessVBAInspect {
 			};
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.rootcommand?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
 			RootCommand rootCommand = new ("Examine Access file. Extract Modules, Queries, References, Forms");
-			rootCommand.Arguments.Add(filesArgiment);
+			rootCommand.Arguments.Add(filesArgument);
 			rootCommand.Options.Add(extractOption);
 			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.parseresult?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
-			rootCommand.SetAction((ParseResult parseResult) => InspectFiles(parseResult.GetValue(filesArgiment)!, parseResult.GetValue(extractOption) ?? new[] { ExtractionTarget.Modules }));
+			rootCommand.SetAction((ParseResult parseResult) => InspectFiles(parseResult.GetValue(filesArgument)!, parseResult.GetValue(extractOption) ?? new[] { ExtractionTarget.Modules }));
       Console.Error.WriteLine(String.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
       return;
     }

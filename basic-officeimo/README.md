@@ -2618,63 +2618,6 @@ P6-->End
 
 ```sh
 export IMAGE=test-visio
-docker build --build-arg APP=VisioMermaidGen -f Dockerfile.app -t $IMAGE .
-```
-```sh
-cp ../fixtures/sample.vsdx  ~/Data/
-pushd  ~/Data/
-export IMAGE=test-visio
-docker run --rm --name $IMAGE -it -w /data -v .:/data $IMAGE /app/VisioMermaidGen sample.vsdx
-popd
-```
-```text
-Pages: 2
-Page: "VBackground-1"
-Shapes: 1
-Connectors: 0
-Shapes:
-Id: 2: Name: "Center Gradient" Master Name: "Center Gradient" Text: ""
-Page: "Page-1"
-Shapes: 7
-Connectors: 7
-Shapes:
-Id: 4: Name: "Start/End" Master Name: "Start/End" Text: "Start"
-Id: 5: Name: "Data" Master Name: "Data" Text: "Data"
-Id: 6: Name: "Decision" Master Name: "Decision" Text: "Decision"
-Id: 7: Name: "Process" Master Name: "Process" Text: "Process"
-Id: 8: Name: "Process.5" Master Name: "Process" Text: "Process"
-Id: 9: Name: "Process.7" Master Name: "Process" Text: "Process"
-Id: 10: Name: "Start/End.8" Master Name: "Start/End" Text: "Stop"
-Connectors:
-Id: 2 From: "Start/End" To: "Data"  BeginArrow:  EndArrow: 4
-Id: 3 From: "Data" To: "Decision" Label: "Evaluate" BeginArrow:  EndArrow: 4
-Id: 11 From: "Decision" To: "Process.5" Label: "No" BeginArrow:  EndArrow: 4
-Id: 12 From: "Process.5" To: "Process.7"  BeginArrow:  EndArrow: 4
-Id: 13 From: "Process.7" To: "Start/End.8"  BeginArrow:  EndArrow: 4
-Id: 14 From: "Process" To: "Start/End.8"  BeginArrow:  EndArrow: 4
-Id: 15 From: "Decision" To: "Process" Label: "Yes" BeginArrow:  EndArrow: 4
-flowchart TB
-S4(("Start"))
-S5[/"Data"/]
-S6{"Decision"}
-S7[["Process"]]
-S8[["Process"]]
-S9[["Process"]]
-S10(("Stop"))
-
-S4 --> S5
-S5 -- "Evaluate" --> S6
-S6 -- "No" --> S8
-S8 --> S9
-S9 --> S10
-S7 --> S10
-S6 -- "Yes" --> S7
-
-Status: Success
-```
-
-```sh
-export IMAGE=test-visio
 docker build --build-arg APP=VisioMermaidGen -f Dockerfile.build-visio -t $IMAGE .
 ```
 ```sh
