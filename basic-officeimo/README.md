@@ -4,6 +4,78 @@ and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/V
 and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio, https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio.Tests
 backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 
+
+```code
+
+
+flowchart LR
+Source@{shape: doc, label: "Source"}
+Assemblies@{shape: docs, label: "Nuget<br/>Assemblies"}
+Dockerfile1@{shape: doc, label: "Dockerfile"}
+Dockerfie2@{shape: doc, label: "Multi-step<br/>Dockerfile"}
+Dockerfile3@{shape: doc, label: "Multi-step<br/>Dockerfile"}
+
+Application>"Windows<br/>Application"]
+Container1@{ shape: cloud, label: "Container" }
+
+Container2@{ shape: cloud, label: "Container" }
+Wine(["🍷 Wine"])
+VS_Classic2[["Visual Studio<br/>Classic"]]
+VS_Classic1[["Visual Studio<br/>Classic"]]
+VS_dotnet[["Visual Studio<br/>.Net"]]
+
+subgraph SUBGRAPH1["🖥 Desktop"]
+VS_Classic2 -- " Package "--> Application
+end
+subgraph TB SUBGRAPH2["☁ Cloud"]
+Dockerfile1--> Container1
+Dockerfile1 --- Wine
+
+
+Dockerfie2 --"build<br/>step"--- VS_dotnet --> Dockerfile3 --"publish<br/>step"--> Container2
+
+end
+Source --- VS_Classic1 -- Compile -->Assemblies
+Application --> Dockerfile1
+Assemblies --> Dockerfie2
+Assemblies --> VS_Classic2
+```
+
+```mermaid
+
+flowchart LR
+Source@{shape: doc, label: "Source"}
+Assemblies@{shape: docs, label: "Nuget<br/>Assemblies"}
+Dockerfile1@{shape: doc, label: "Dockerfile"}
+Dockerfie2@{shape: doc, label: "Multi-step<br/>Dockerfile"}
+Dockerfile3@{shape: doc, label: "Multi-step<br/>Dockerfile"}
+
+Application>"Windows<br/>Application"]
+Container1@{ shape: cloud, label: "Container" }
+
+Container2@{ shape: cloud, label: "Container" }
+Wine(["🍷 Wine"])
+VS_Classic2[["Visual Studio<br/>Classic"]]
+VS_Classic1[["Visual Studio<br/>Classic"]]
+VS_dotnet[["Visual Studio<br/>.Net"]]
+
+subgraph SUBGRAPH1["🖥 Desktop"]
+VS_Classic2 -- " Package "--> Application
+end
+subgraph TB SUBGRAPH2["☁ Cloud"]
+Dockerfile1--> Container1
+Dockerfile1 --- Wine
+
+
+Dockerfie2 --"build<br/>step"--- VS_dotnet --> Dockerfile3 --"publish<br/>step"--> Container2
+
+end
+Source --- VS_Classic1 -- Compile -->Assemblies
+Application --> Dockerfile1
+Assemblies --> Dockerfie2
+Assemblies --> VS_Classic2
+
+```
 #### Access
 
 
