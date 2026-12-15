@@ -1382,6 +1382,9 @@ the quotation escaped its original ideological context and became part of the So
   * [Python MarkItDown: Convert Documents Into LLM-Ready Markdown](https://realpython.com/python-markitdown/)
   * [Complete markdown syntax guide and cheat sheet](https://dillinger.io/guide)
   * [Svelte](https://en.wikipedia.org/wiki/Svelte)
+  * [Gliffy](https://www.gliffy.com/p/try-gliffy) – an AI/Mermaid-enabled Confluence extension. Still supports the traditional, keyboard-only way of creating diagrams using Mermaid Markdown – no dragging and dropping required. Think Jackie Treehorn meets the Dude (Lebowski) <br/> __NOTE__: Apparently commercial.
+
+
 ---
 
 ### Author

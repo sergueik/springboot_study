@@ -168,8 +168,8 @@ Successfully tagged test-alpine:latest
 
 > NOTE: the error
 > ```text
-> unable to prepare context: unable to evaluate symlinks in Dockerfile path: 
-> CreateFile C:\Program Files\Docker Toolbox\Dockerfile: 
+> unable to prepare context: unable to evaluate symlinks in Dockerfile path:
+> CreateFile C:\Program Files\Docker Toolbox\Dockerfile:
 > The system cannot find the file specified.
 > ```
 > indicates the wrong working directory when running `docker` command
@@ -232,14 +232,14 @@ docker cp mermaid-live:/usr/share/nginx/html dist
 ```
 
 ```sh
-curl -o dist/index.html  http://localhost:8080 
+curl -o dist/index.html  http://localhost:8080
 ```
 The application is generated as a static web site (`docs/`). It can be served by any HTTP server.
 
 However, Simply opening `index.html` with the `file://` protocol will not work because modern browsers block module loading and requests such as `manifest.json` from the local file system.
 
 ```sh
-xdg-open dist/index.html 
+xdg-open dist/index.html
 ```
 ```sh
 echo $(pwd)/screenshots/capture-firefox-browser-console.png | xclip -sel clip
@@ -255,7 +255,7 @@ xsg-open dist
 ![Capture Chrome Browser DevTools Linux](screenshots/capture-chrome-linux.png)
 ```sh
 pishd dist
-sed -i 's|href="/|href="|g' index.html 
+sed -i 's|href="/|href="|g' index.html
 sed -i 's|href="/|href="|g' view.html
 ```
 ![Capture Chrome Browser DevTools Linux](screenshots/capture-chrome-take2-linux.png)
@@ -1015,7 +1015,7 @@ gitGraph
     commit
     commit
     commit
- 
+
     checkout main
     branch "bugfix"
     commit
@@ -1060,7 +1060,7 @@ gitGraph
     commit
     commit
     commit
- 
+
     checkout main
     branch "bugfix"
     commit
@@ -1116,7 +1116,7 @@ gitGraph
     commit
     commit
     commit
- 
+
     checkout main
     branch "bugfix"
     commit
@@ -1375,7 +1375,7 @@ flowchart LR
 Formal Rule way: **conditions** are *inputs* to the rule; **outcome** is the business *decision* produced by it.
 
 > Regular KYC
-> 
+>
 > | Rule   | Conditions                                               | Outcome                |
 > | ------ | -------------------------------------------------------- | ---------------------- |
 > | KYC-01 | `SSN is invalid`                                         | **Reject application** |
@@ -1421,7 +1421,7 @@ otherwise one will find in display preview mode:
 ```text
 No diagram type detected matching given configuration for text
 ```
-__Key Details__: 
+__Key Details__:
 
   * __Built-in Extension__: This update merged the popular third-party "Markdown Preview Mermaid Support" extension directly into the core editor as a built-in feature called Mermaid Markdown Features.
   * __Where It Works__: You can render Mermaid diagrams automatically inside the standard Markdown preview panel and within notebook cells without downloading extra plugins.How to Use It: Simply write your diagram syntax inside a fenced code block labeled with mermaid:
@@ -1473,7 +1473,7 @@ Eventually, those files have to come from somewhere.
 
 A very typical arrangement looks like this:
 ```code
-    Developer's source code 
+    Developer's source code
        │
        ▼
     Frontend build process
@@ -1484,10 +1484,10 @@ A very typical arrangement looks like this:
        ▼
     Web server/container
        │
-       ▼ 
+       ▼
     Browser
-       │ 
-       ▼ 
+       │
+       ▼
     Application runs here too
 ```
 
@@ -1615,7 +1615,7 @@ along with several other extensions
 
 Most of documens are well authorted - genuine Visio is embedded in the PDD, automatically extractable. That path needs no reconstruction kit.
 
-We focus on __bad citizens__ — the documents where the valuable visual artifact survives only as an thumbnail pixel graphics image. 
+We focus on __bad citizens__ — the documents where the valuable visual artifact survives only as an thumbnail pixel graphics image.
 
   * __20/20__ — image resolution os sufficient for a human to consttuct equivalent manually with busines semantics. The bitmap format still blocks OCR to reading beyond the graph node labels/ edge comments completely ignoring the shape, edge contents thus losing the business logic info. A better OCR/AI still does not reveal that info - that is limitation of the tool
 
@@ -1752,7 +1752,7 @@ y = 16 ... 68
 ```
 
 
-Debugging 
+Debugging
 ```javascript
     const viewBox = svg.viewBox.baseVal;
     console.log( 'prepareSvgForExport clone viewBox: ');
@@ -1822,13 +1822,13 @@ y: -34.914283752441406
 Exported SVG source fragment:
 ```xml
 <?xml version="1.0" standalone="no"?>
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" 
-id="graph11790520405" 
-width="431.1875305175781" 
-xmlns="http://www.w3.org/2000/svg" height="279.9732360839844" 
-viewBox="123 1875 431.1875305175781 279.9732360839844" 
-role="graphics-document document" 
-aria-roledescription="gitGraph" 
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"
+id="graph11790520405"
+width="431.1875305175781"
+xmlns="http://www.w3.org/2000/svg" height="279.9732360839844"
+viewBox="123 1875 431.1875305175781 279.9732360839844"
+role="graphics-document document"
+aria-roledescription="gitGraph"
 style="transform: none; transform-origin: 0px 0px; max-width: none;"
  preserveAspectRatio="none">
 ```
@@ -1862,14 +1862,14 @@ exported svg:
 ```xml
 
 <?xml version="1.0" standalone="no"?>
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" 
-id="graph11790522217" 
-width="75.0625" 
-xmlns="http://www.w3.org/2000/svg" 
-style="max-width: none; transform: none; transform-origin: 0px 0px;" 
-viewBox="7 999999046325684 75.0625 215.8482208251953" 
-role="graphics-document document" 
-aria-roledescription="flowchart-v2" 
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"
+id="graph11790522217"
+width="75.0625"
+xmlns="http://www.w3.org/2000/svg"
+style="max-width: none; transform: none; transform-origin: 0px 0px;"
+viewBox="7 999999046325684 75.0625 215.8482208251953"
+role="graphics-document document"
+aria-roledescription="flowchart-v2"
 height="215.8482208251953" preserveAspectRatio="none">
 ...
 ```
@@ -1882,7 +1882,7 @@ fixing the floating point bug in viewBox:
 
 ```text
 viewBox="-7.999999046325684 -7.999998092651367 189.06251525878906 84.27678680419922"
-``` 
+```
 
 makes it visible:
 
@@ -1921,7 +1921,7 @@ is also associated with __industrialized instructional design__ or __content com
   * [Mermaid winning the default drawing standard over PlantUML](https://habr.com/ru/news/1015912/)(in Russian):
   * [Github Doc on Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
   * [Mermaid primer](https://habr.com/ru/articles/652867)(in Russian)
-  * [Mermaid User Guide](https://mermaid.ai/open-source/intro/getting-started.html). NOTE: in the diagram examples under __Diagram Syntax__ section, watch for required version of Mermaid to prevent errors like `Error: No diagram type detected for text: treeView-beta` by release older than __v11.14.0__ 
+  * [Mermaid User Guide](https://mermaid.ai/open-source/intro/getting-started.html). NOTE: in the diagram examples under __Diagram Syntax__ section, watch for required version of Mermaid to prevent errors like `Error: No diagram type detected for text: treeView-beta` by release older than __v11.14.0__
   * [overview of creating flowcharts using Mermaid](https://ckeditor.com/blog/basic-overview-of-creating-flowcharts-using-mermaid/)
   * [diagrams in Markdown with Mermaid](https://github.blog/developer-skills/github/include-diagrams-markdown-files-mermaid/) (redundant)
   * [list of Mermaid Tutorials](https://mermaid.ai/open-source/ecosystem/tutorials.html)
@@ -1940,8 +1940,24 @@ is also associated with __industrialized instructional design__ or __content com
   * [FoggyBalrog/MermaidDotNet](https://github.com/FoggyBalrog/MermaidDotNet) - an .NET library to generate Mermaid diagrams code - build into as nuget package on `netstandard2.1` - with an impressive catalog of distict mermaid shapes
   * [Mermaid Svelte Examples - Diagram Gallery](https://mermaid-cjv.pages.dev/examples)
   * [color picker](https://coloris.js.org/)
+  * [gliffy](https://www.gliffy.com/p/try-gliffy) - an AI/Mermaid "drag me up" Confluence extension. Promotes the new wave of interactive diagramming, but still accommodates the old-fashioned keyboard-only approach: Mermaid Markdown, no dragging and dropping required. Jackie Treehorn meets the Dude Lebowski *again*.<br/>__NOTE__: apparently commercial
+  * [Gliffy REST API connector](https://github.com/bkon/gliffy)
 
-  
+> __NOTE__: __The abstraction layer can have a shorter lifespan than the language it was designed to conceal__:
+
+  * A new DSL emerges. __TeX__/__LaTeX__ offers a powerful, declarative way to describe documents.
+  * Resistance develops. Many people don't want to learn the syntax, even if they appreciate the results.
+  * A market appears. __WYSIWYG__ applications promise to generate the __TeX__/__LaTeX__ source without requiring users to write it.
+  * Time passes. Some of those applications disappear, become unsupported, or lose relevance.
+  * The underlying DSL survives. The source language remains useful, portable, inspectable and independent of any particular GUI vendor.
+  * __ChiWriter__: invest in learning a proprietary, skill-intensive environment specialized instrument. The skills make one extraordinarily productive inside that environment, but are difficult to transfer elsewhere
+
+In other words: don't confuse the value of a specialized skill with the necessity of acquiring it.
+
+#### Confluence
+
+As of December 2026, [Confluence Cloud](https://en.wikipedia.org/wiki/Confluence_(software)) does not have native, built-in [Mermaid](https://en.wikipedia.org/wiki/Mermaid_(software)) rendering. You need an app, macro, or an externally generated image
+
 ---
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)

@@ -7,13 +7,11 @@ backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 
 ```code
 
-
-flowchart LR
+flowchart TB
 Source@{shape: doc, label: "Source"}
 Assemblies@{shape: docs, label: "Nuget<br/>Assemblies"}
 Dockerfile1@{shape: doc, label: "Dockerfile"}
-Dockerfie2@{shape: doc, label: "Multi-step<br/>Dockerfile"}
-Dockerfile3@{shape: doc, label: "Multi-step<br/>Dockerfile"}
+Dockerfile2@{shape: doc, label: "Multi-step<br/>Dockerfile"}
 
 Application>"Windows<br/>Application"]
 Container1@{ shape: cloud, label: "Container" }
@@ -31,24 +29,25 @@ subgraph TB SUBGRAPH2["☁ Cloud"]
 Dockerfile1--> Container1
 Dockerfile1 --- Wine
 
-
-Dockerfie2 --"build<br/>step"--- VS_dotnet --> Dockerfile3 --"publish<br/>step"--> Container2
+Dockerfile2 -- " build"--> Dockerfile2 --"publish"--> Container2
+Dockerfile2 ---- VS_dotnet 
 
 end
+
 Source --- VS_Classic1 -- Compile -->Assemblies
 Application --> Dockerfile1
-Assemblies --> Dockerfie2
+Assemblies --> Dockerfile2
 Assemblies --> VS_Classic2
 ```
 
 ```mermaid
 
-flowchart LR
+
+flowchart TB
 Source@{shape: doc, label: "Source"}
 Assemblies@{shape: docs, label: "Nuget<br/>Assemblies"}
 Dockerfile1@{shape: doc, label: "Dockerfile"}
-Dockerfie2@{shape: doc, label: "Multi-step<br/>Dockerfile"}
-Dockerfile3@{shape: doc, label: "Multi-step<br/>Dockerfile"}
+Dockerfile2@{shape: doc, label: "Multi-step<br/>Dockerfile"}
 
 Application>"Windows<br/>Application"]
 Container1@{ shape: cloud, label: "Container" }
@@ -66,15 +65,15 @@ subgraph TB SUBGRAPH2["☁ Cloud"]
 Dockerfile1--> Container1
 Dockerfile1 --- Wine
 
-
-Dockerfie2 --"build<br/>step"--- VS_dotnet --> Dockerfile3 --"publish<br/>step"--> Container2
+Dockerfile2 -- " build"--> Dockerfile2 --"publish"--> Container2
+Dockerfile2 ---- VS_dotnet 
 
 end
+
 Source --- VS_Classic1 -- Compile -->Assemblies
 Application --> Dockerfile1
-Assemblies --> Dockerfie2
+Assemblies --> Dockerfile2
 Assemblies --> VS_Classic2
-
 ```
 #### Access
 
