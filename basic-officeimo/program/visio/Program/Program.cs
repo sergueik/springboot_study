@@ -92,9 +92,15 @@ namespace Program {
 								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
 								// enum only defines 0,1 and 13
 								var edge = new Edge(connector);
+								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioPage.Lengths.cs#L51 
+								// adds a truly poetic quality vocabulary of a drawing opetations
+								// compared to original VB: Set shape = page.Drop(stencil.Masters("Decision"), x, y)
+								// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
+								// https://learn.microsoft.com/en-us/office/vba/api/visio.document.masters
+								//
 								flowchart.Edges.Add(edge);
-								var beginArrow = edge.BeginArrow!=null ? String.Format("BeginArrow: {0}", edge.BeginArrow) : "";
-								var endArrow = edge.EndArrow!=null ? String.Format("EndArrow: {0}", edge.EndArrow) : "";
+								var beginArrow = String.IsNullOrEmpty(edge.BeginArrow) ? "": String.Format("BeginArrow: {0}", edge.BeginArrow);
+								var endArrow = String.IsNullOrEmpty(edge.EndArrow) ? "": String.Format("EndArrow: {0}", edge.EndArrow);
 
 								Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", edge.Id, edge.FromNameU, edge.ToNameU, (edge.Label != null ? String.Format("Label: \"{0}\"", edge.Label.Trim()) : ""), beginArrow, endArrow));
 

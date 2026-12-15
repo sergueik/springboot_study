@@ -89,7 +89,7 @@ namespace Model {
 	public class Edge {
 		// normalize
 		public Edge(VisioConnector connector)
-			: this(connector.Id, connector.From.NameU, connector.To.NameU, String.IsNullOrEmpty(connector.Label)? null: connector.Label.Trim(), connector.BeginArrow.HasValue ? connector.BeginArrow.Value.ToString() : "", connector.EndArrow.HasValue ? connector.EndArrow.Value.ToString() : "") {	}
+			: this(connector.Id, connector.From.NameU, connector.To.NameU, String.IsNullOrEmpty(connector.Label)? null: connector.Label.Trim(), connector.BeginArrow.GetValueOrDefault().ToString(), connector.EndArrow.GetValueOrDefault().ToString()) {	}
 		public Edge(string id, string fromNameU, string toNameU, string label, string beginArrow, string endArrow) {
 			this.Id = id;
 			this.FromNameU = fromNameU;

@@ -1,8 +1,12 @@
 ### Info
 demo of the scenario [Inspect application objects and VBA](https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access#inspect-application-objects-and-vba)
 and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/Vba/OfficeVbaProject.cs
+and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio, https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio.Tests
 backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
+
 #### Access
+
+
 | Step | Status | Notes |
 |---|---|---|
 | SDK discovery and ranking | Done | Identified SDK options supporting both Windows .NET Framework and modern .NET 8.0. Both implementation paths still warrant exploration. |
@@ -2311,7 +2315,6 @@ docker build --build-arg APP=ExcelVBAInspect -f Dockerfile.build-excel -t $IMAGE
 
 ### Visio Processing
 
-
 There is a big number of deep examination [tests](https://github.com/EvotecIT/OfficeIMO/tree/master/Sources/OfficeIMO.Visio.Tests) for `OfficeIMO.Visio`:
 
 
@@ -2516,6 +2519,126 @@ pronom-visio2002.vtx
 shorewall-netfilter.vdx
 vdxtosvg-basicshapes.vdx
 ```
+
+#### Mermaid Shapes
+
+The official reference is [Mermaid Flowchart Syntax](https://mermaid.js.org/syntax/flowchart.html)
+
+
+##### Classic syntax: complete shape catalog
+
+
+Traditional notation, including the less frequently used variants:
+
+|Shape|Expression|Meaning|
+|-----|----------|-------|
+|Rectangle|`Shape["Text"]`|Process|
+|Rounded rectangle|`Shape("Text")`|Rounded process|
+|Stadium|`Shape(["Text"])`|Terminal|
+|Circle|`Shape(("Text"))`|Circle|
+|Double circle|`Shape((("Text")))`|Double circle|
+|Subroutine|`Shape[["Text"]]`|Predefined process|
+|Cylinder|`Shape[("Text")]`|Database|
+|Diamond|`Shape{"Text"}`|Decision|
+|Hexagon|`Shape{{"Text"}}`|Preparation|
+|Parallelogram|`Shape[/"Text"/]`|Input/output|
+|Parallelogram (alternate)|`Shape[\"Text"\]`|Alternate input/output|
+|Trapezoid|`Shape[/"Text"\]`|Trapezoid|
+|Trapezoid (alternate)|`Shape[\"Text"/]`|Inverted trapezoid|
+|Asymmetric|`Shape>"Text"]`|Asymmetric node|
+
+Notice that some popular shapes e.g. `A{[Text]}` is not a valid substitute for the ordinary rectangle or diamond notation.
+
+
+
+##### Expanded syntax: Mermaid 11.3+
+
+This is where things get much more interesting for Visio conversion.
+
+Instead of encoding geometry in punctuation, Mermaid assigns a named shape:
+
+```code
+flowchart TB
+    A@{ shape: rect, label: "Process" }
+    B@{ shape: diam, label: "Decision" }
+    C@{ shape: cyl, label: "Database" }
+    D@{ shape: doc, label: "Document" }
+    E@{ shape: cloud, label: "Cloud" }
+```
+```mermaid
+flowchart TB
+    A@{ shape: rect, label: "Process" }
+    B@{ shape: diam, label: "Decision" }
+    C@{ shape: cyl, label: "Database" }
+    D@{ shape: doc, label: "Document" }
+    E@{ shape: cloud, label: "Cloud" }
+```
+
+
+The current official documentation lists the following shapes and aliases. 
+This is a much better catalog for a general-purpose converter. 
+
+
+
+|Mermaid Shape|Canonical name|Common aliases|
+|-------------|--------------|--------------|
+|Bang|bang|—|
+|Browser|browser|—|
+|Bucket|bucket|—|
+|Card|notch-rect|card, notched-rectangle|
+|Cloud|cloud|—|
+|Collate / hourglass|hourglass|collate|
+|Communication link|bolt|com-link, lightning-bolt|
+|Comment|brace|brace-l, comment|
+|Comment right|brace-r|—|
+|Comment both sides|braces|—|
+|Console|console|—|
+|Parallelogram right|lean-r|in-out, lean-right|
+|Parallelogram left|lean-l|out-in, lean-left|
+|Data store|datastore|data-store|
+|Database|cyl|cylinder, database, db|
+|Decision|diam|decision, diamond, question|
+|Delay|delay|half-rounded-rectangle|
+|Horizontal cylinder|h-cyl|das, horizontal-cylinder|
+|Disk storage|lin-cyl|disk, lined-cylinder|
+|Display|curv-trap|curved-trapezoid, display|
+|Divided process|div-rect|div-proc, divided-process, divided-rectangle|
+|Document|doc|document|
+|Event|rounded|event|
+|Extract|tri|extract, triangle|
+|Folder|folder|directory|
+|Fork / join|fork|join|
+|Internal storage|win-pane|internal-storage, window-pane|
+|Junction|f-circ|filled-circle, junction|
+|Lined document|lin-doc|lined-document|
+|Lined process|lin-rect|lin-proc, lined-process, shaded-process|
+|Loop limit|notch-pent|loop-limit, notched-pentagon|
+|Manual file|flip-tri|flipped-triangle, manual-file|
+|Manual input|sl-rect|manual-input, sloped-rectangle|
+|Manual operation|trap-t|manual, inv-trapezoid, trapezoid-top|
+|Multiple documents|docs|documents, st-doc, stacked-document|
+|Multiple processes|st-rect|processes, procs, stacked-rectangle|
+|Odd|odd|—|
+|Paper tape|flag|paper-tape|
+|Person|person|—|
+|Preparation|hex|hexagon, prepare|
+|Priority action|trap-b|priority, trapezoid, trapezoid-bottom|
+|Process|rect|proc, process, rectangle|
+|Start|circle|circ|
+|Small start|sm-circ|small-circle, start|
+|Stop|dbl-circ|double-circle|
+|Stop (framed circle)|fr-circ|framed-circle, stop|
+|Stored data|bow-rect|bow-tie-rectangle, stored-data|
+|Subprocess|fr-rect|subproc, subprocess, subroutine|
+|Summary|cross-circ|crossed-circle, summary|
+|Tagged document|tag-doc|tagged-document|
+|Tagged process|tag-rect|tag-proc, tagged-process, tagged-rectangle|
+|Terminal|stadium|pill, terminal|
+|Text block|text|—|
+
+
+Notice that this catalog is no longer limited to the familiar flowchart symbols. It includes data-storage, document, manual-operation, and annotation shapes.
+
 * An audiophile might admire a vintage Dual or Thorens turntable, but would hardly consider a 3D-printed replica an equivalent. It might reproduce the look, but not the feel.
 
 * There is a more telling historical example: Microsoft Excel deliberately preserved Lotus 1-2-3 compatibility quirks, including the fictitious February 29, 1900 and the `/` command key. These were not elegant business requirements; they were behavioral details discovered by studying the predecessor.

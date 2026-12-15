@@ -31,7 +31,7 @@ namespace Program {
 				     (flowchart.Nodes.TryGetValue(edge.FromNameU, out from)))
 					stringBuilder.AppendLine(
 						edge.Label == null ? String.Format("{0} --> {1}", MermaidNodeFormatter.GetMermaidId(from), MermaidNodeFormatter.GetMermaidId(to)) : String.Format("{0} -- \"{1}\" --> {2}", MermaidNodeFormatter.GetMermaidId(from), edge.Label, MermaidNodeFormatter.GetMermaidId(to))
-							
+
 					);
 				else
 					Logger.Log("Unknown \"from\" or \"to\" node: " + edge);
@@ -48,6 +48,9 @@ namespace Program {
 			text = text.Replace("\"", "#quot;");
 			text = String.Format("\"{0}\"", text);
 			string format = null;
+			// see Add<Thing> methods in
+			// https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioPage.Lengths.cs#L24
+			// treat OfficeIMO's Add<Thing> methods as clues to the shape vocabulary of its underlying Visio object model
 			switch (node.Kind) {
 				case NodeKind.StartEnd:
 					format = "{0}(({1}))";
@@ -60,7 +63,16 @@ namespace Program {
 					break;
 				case NodeKind.Data:
 					format = "{0}[/{1}/]";
-					break;	
+					break;
+				case NodeKind.Document:
+					// NOTE: the document symbol is one of the additional shapes introduced in 11.3.0 -
+					// does not exist in original collection of mermaid shapes classic syntax
+					format = "{0}@{ shape: doc, label: {1} }";
+					break;
+				case NodeKind.Database:
+					format = "{0}[({1})]";
+					format = "{0}@{ shape: cyl, label: {1} }";
+					break;
 				default:
 					format = "{0}[{1}]";
 					break;
