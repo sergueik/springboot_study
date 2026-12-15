@@ -31,4 +31,5 @@ WORKDIR /app
 
 COPY --from=build /source/${APP}.dll /source/${APP}.runtimeconfig.json /source/OfficeIMO.Excel.dll /source/OfficeIMO.Core.dll /source/System.CommandLine.dll /source/System.IO.Packaging.dll /source/DocumentFormat.OpenXml.Framework.dll /source/DocumentFormat.OpenXml.dll ./
 
-ENTRYPOINT dotnet /app/${APP}.dll
+ENTRYPOINT ["sh", "-c", "dotnet /app/${APP}.dll \"$@\"", "--"]
+CMD ["--help"]

@@ -32,6 +32,6 @@ WORKDIR /app
 
 COPY --from=build /source/${APP}.dll /source/${APP}.runtimeconfig.json /source/OfficeIMO.Visio.dll /source/OfficeIMO.Core.dll /source/System.CommandLine.dll /source/System.IO.Packaging.dll ./
 
-ENTRYPOINT ["dotnet", "/app/VisioMermaidGen.dll"]
 
+ENTRYPOINT ["sh", "-c", "dotnet /app/${APP}.dll \"$@\"", "--"]
 CMD ["--help"]

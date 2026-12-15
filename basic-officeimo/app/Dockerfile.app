@@ -19,3 +19,5 @@ WORKDIR /app
 COPY --from=build /app .
 COPY --from=build /tmp/build.log .
 
+ENTRYPOINT ["sh", "-c", "dotnet /app/${APP}.dll \"$@\"", "--"]
+CMD ["--help"]
