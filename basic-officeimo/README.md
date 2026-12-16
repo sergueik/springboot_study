@@ -2943,7 +2943,143 @@ Id: 6: Name: "Decision" Master Name: "Decision" Text: "Decision"
 The future option not impemented yet: `--dump`.
 
 
-hat is already demonstrated
+that is already demonstrated
+
+
+> NOTE: some Visio diagrams notably swimline, comtain a number of decodative notes which relationship with the flowchart is not reconstructed:
+
+![Capture swimline visio](screenshots/capture-visio-example3.png)
+
+```cmd	
+VisioMermaidGen.exe -inputfile=example3.vsdx -page=Page-1
+```
+```code
+flowchart TB
+S31["CFF Container"]
+S34["Swimlane List"]
+S35["Swimlane"]
+S38["Swimlane.9"]
+S41["Swimlane.15"]
+S44["Phase List"]
+S45["Separator"]
+S48(("Start"))
+S50(("End"))
+S51[["Process"]]
+S52[["Process"]]
+S53[["Process"]]
+S54{"Decision"}
+S55[["Process"]]
+S61["Document"]
+
+S48 --> S53
+S53 --> S54
+S54 -- "No" --> S52
+S52 --> S51
+S54 -- "Yes" --> S61
+S61 --> S55
+S55 --> S50
+S51 --> S50
+
+```
+```mermaid
+flowchart TB
+S31["CFF Container"]
+S34["Swimlane List"]
+S35["Swimlane"]
+S38["Swimlane.9"]
+S41["Swimlane.15"]
+S44["Phase List"]
+S45["Separator"]
+S48(("Start"))
+S50(("End"))
+S51[["Process"]]
+S52[["Process"]]
+S53[["Process"]]
+S54{"Decision"}
+S55[["Process"]]
+S61["Document"]
+
+S48 --> S53
+S53 --> S54
+S54 -- "No" --> S52
+S52 --> S51
+S54 -- "Yes" --> S61
+S61 --> S55
+S55 --> S50
+S51 --> S50
+```
+
+![Capture swimline mermaid rendering](screenshots/capture-mermaid-example3.png)
+
+There exists the [mermaid swimline](https://mermaid.js.org/syntax/swimlanes.html) shape implemented through `subgraph`:
+```code
+flowchart TB
+
+
+ subgraph "Function 1"
+    S48(("Start"))
+    S50(("End"))
+
+  end
+  subgraph "Function 2"
+S51[["Process"]]
+S52[["Process"]]
+S53[["Process"]]
+  end
+  subgraph "Function 3"
+S54{"Decision"}
+S55[["Process"]]
+
+S61@{ shape: doc, label: "Document" }
+  end
+
+
+S48 --> S53
+S53 --> S54
+S54 -- "No" --> S52
+S52 --> S51
+S54 -- "Yes" --> S61
+S61 --> S55
+S55 --> S50
+S51 --> S50
+```
+```mermaid
+flowchart TB
+
+
+ subgraph "Function 1"
+    S48(("Start"))
+    S50(("End"))
+
+  end
+  subgraph "Function 2"
+S51[["Process"]]
+S52[["Process"]]
+S53[["Process"]]
+  end
+  subgraph "Function 3"
+S54{"Decision"}
+S55[["Process"]]
+
+S61@{ shape: doc, label: "Document" }
+  end
+
+
+S48 --> S53
+S53 --> S54
+S54 -- "No" --> S52
+S52 --> S51
+S54 -- "Yes" --> S61
+S61 --> S55
+S55 --> S50
+S51 --> S50
+
+```
+
+but its generation from Visio is not implemented yet.
+
+![Capture swimline mermaid rendering](screenshots/capture-mermaid-example3a.png)
+
 | Visio information | Available in iterator | Mermaid mapping |
 |---|---|---|
 | Start/End | Master Name | ((...)) |

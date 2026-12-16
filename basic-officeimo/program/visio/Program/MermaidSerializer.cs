@@ -44,7 +44,8 @@ namespace Program {
 	public static class MermaidNodeFormatter {
 		public static string Format(Node node) {
 			string id = GetMermaidId(node);
-			string text = node.Text ?? node.NameU;
+			string text = String.IsNullOrEmpty(node.Text)? String.IsNullOrEmpty(node.NameU)? id : node.NameU  : node.Text ;
+			 
 			text = text.Replace("\"", "#quot;");
 			text = String.Format("\"{0}\"", text);
 			string format = null;
