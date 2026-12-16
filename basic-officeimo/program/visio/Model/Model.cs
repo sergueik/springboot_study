@@ -11,33 +11,39 @@ using OfficeIMO.Visio;
 
 
 namespace Model {
-	public enum NodeKind {
-	    Unknown,
-	    Process,
-	    Decision,
-	    StartEnd,
-	    Data,
-	    Document,
-	    Database
+	public enum NodeKind
+	{
+		Unknown,
+		Process,
+		Decision,
+		StartEnd,
+		Data,
+		Document,
+		Database
 	}
 
-	public class Flowchart {
-	    public string PageName { get; set; }
-	    public Dictionary<string, Node> Nodes { get; set; }
-	    public List<Edge> Edges { get; set; }
+	public class Flowchart
+	{
+		public string PageName { get; set; }
+		public Dictionary<string, Node> Nodes { get; set; }
+		public List<Edge> Edges { get; set; }
 	
-	    public Flowchart() {
-	        Nodes = new Dictionary<string, Node>();
-	        Edges = new List<Edge>();
-	    }
-		public void AddNode(Node node) {
-		    Nodes.Add(node.NameU, node);
-		}	    
+		public Flowchart()
+		{
+			Nodes = new Dictionary<string, Node>();
+			Edges = new List<Edge>();
+		}
+		public void AddNode(Node node)
+		{
+			Nodes.Add(node.NameU, node);
+		}
 	}
 
-	public class Node {
+	public class Node
+	{
 		private NodeKind kind;
-		public Node(string id, string masterNameU, string nameU, string text) {
+		public Node(string id, string masterNameU, string nameU, string text)
+		{
 			this.Id = id;
 			this.MasterNameU = masterNameU;
 			this.NameU = nameU;
@@ -46,7 +52,9 @@ namespace Model {
 	
 		// use constructor chaining
 		public Node(VisioShape shape)
-			: this(shape.Id, shape.MasterNameU, shape.NameU, (shape.Text ?? "").Trim()) {  }
+			: this(shape.Id, shape.MasterNameU, shape.NameU, (shape.Text ?? "").Trim())
+		{
+		}
 		public string Id { get; set; }
 
 		// Instance identity
@@ -60,7 +68,7 @@ namespace Model {
 		public NodeKind Kind {
 			get {
 				switch (this.MasterNameU) {
-						// Error CS0163: Control cannot fall through from one case label to another
+				// Error CS0163: Control cannot fall through from one case label to another
 					case "Start/End":
 						kind = NodeKind.StartEnd;
 						break;
@@ -78,7 +86,7 @@ namespace Model {
 
 					default:
 						kind = NodeKind.Unknown;
- 						break;
+						break;
 
 				}
 				return kind;
@@ -86,11 +94,15 @@ namespace Model {
 		}
 	}
 
-	public class Edge {
+	public class Edge
+	{
 		// normalize
 		public Edge(VisioConnector connector)
-			: this(connector.Id, connector.From.NameU, connector.To.NameU, String.IsNullOrEmpty(connector.Label)? null: connector.Label.Trim(), connector.BeginArrow.GetValueOrDefault().ToString(), connector.EndArrow.GetValueOrDefault().ToString()) {	}
-		public Edge(string id, string fromNameU, string toNameU, string label, string beginArrow, string endArrow) {
+			: this(connector.Id, connector.From.NameU, connector.To.NameU, String.IsNullOrEmpty(connector.Label) ? null : connector.Label.Trim(), connector.BeginArrow.GetValueOrDefault().ToString(), connector.EndArrow.GetValueOrDefault().ToString())
+		{
+		}
+		public Edge(string id, string fromNameU, string toNameU, string label, string beginArrow, string endArrow)
+		{
 			this.Id = id;
 			this.FromNameU = fromNameU;
 			this.ToNameU = toNameU;
@@ -107,7 +119,8 @@ namespace Model {
 
 		public string BeginArrow { get; set; }
 		public string EndArrow { get; set; }
-		public override string ToString() { 
+		public override string ToString()
+		{ 
 			var serializer = new JavaScriptSerializer();
 			return serializer.Serialize(this);
 		}

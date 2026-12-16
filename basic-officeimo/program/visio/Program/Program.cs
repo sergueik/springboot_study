@@ -16,6 +16,7 @@ using Model;
 namespace Program {
 
 	public class Program {
+
 		private static bool debug = false;
 		public static bool Debug { set { debug = value; } }
 		private static string inputfile = null;
@@ -55,6 +56,17 @@ namespace Program {
 				selectedPage = parseArgs.GetMacro("page");
 			if (parseArgs.GetMacro("shape") != String.Empty)
 				selectedShape = parseArgs.GetMacro("shape");
+			if (selectedPage != String.Empty && dump) {
+				// .vsdx package uses OPC relationships. Each page XML can have a corresponding relationship file:
+				//		visio/pages/pageN.xml
+				// 		visio/pages/_rels/pageN.xml.rels
+				// this option dumps the page XML
+				// the objective is to understand connector endpoint resolution - the page XML itself should be sufficient to 
+				// inspect the <Connect> record
+				// The relationship file is not normally where shape-to-shape connector endpoints are defined
+				Logger.Log(Page.dumpXML7zip(inputfile,selectedPage));
+				return;
+			}
 
 			VisioDocument document = VisioDocument.Load(inputfile);
 			if (selectedPage == null) {

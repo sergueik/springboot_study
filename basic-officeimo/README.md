@@ -1,4 +1,5 @@
 ### Info
+
 demo of the scenario [Inspect application objects and VBA](https://github.com/EvotecIT/OfficeIMO/tree/master/OfficeIMO.Access#inspect-application-objects-and-vba)
 and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/Vba/OfficeVbaProject.cs
 and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio, https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio.Tests
@@ -75,6 +76,35 @@ Application --> Dockerfile1
 Assemblies --> Dockerfile2
 Assemblies --> VS_Classic2
 ```
+
+### Kindergarden Explanation
+
+old-school Access/VBA application or a Visual Studio solution.
+
+- There is a relatively identifiable collection of components.
+- Each instrument (module, class, form, library) has its own function.
+- You can listen to an instrument independently.
+- You can replace one musician, remove an instrument, or rearrange the composition.
+- The overall result may become better or worse, but the individual components remain conceptually identifiable.
+
+A violin does not stop being a violin when removed from the orchestra. A singer can perform the melody alone. A guitarist can play the same composition without the other musicians
+
+None of train station, ticker, elevator - individually, constitutes subway.
+
+- A station is not particularly meaningful in isolation.
+- Its value comes from its connections to other stations.
+- Removing a station or connection can affect routes far beyond that location.
+- Some components may be completely unfamiliar to an individual passenger, yet essential to the overall network.
+- The network's value is emergent: it comes from connectivity rather than the intrinsic value of individual components.
+
+dimension	Standalone application	Network-oriented platform
+Primary building block	Module / class	Node / connection
+Meaning	Often locally identifiable	Often relational
+Modification	Replace or refactor a component	May affect distant components
+Complexity	Composition	Connectivity
+Failure impact	Often localized	Potentially systemic
+Understanding	Inspect components	Understand the network
+
 #### Access
 
 
