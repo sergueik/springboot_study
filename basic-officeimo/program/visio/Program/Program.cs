@@ -23,6 +23,7 @@ namespace Program {
 		private static string selectedPage = null;
 		private static string selectedShape = null;
 		private static bool dump = false;
+		private static bool legacy = false;
 
 		public  static void Main(string[] args) {
 
@@ -50,6 +51,8 @@ namespace Program {
 
 			if (parseArgs.GetMacro("dump") != String.Empty)
 				dump = true;
+			if (parseArgs.GetMacro("legacy") != String.Empty)
+				legacy = true;
 			if (Debugger.IsAttached) {
 				selectedPage = "Page-1";
 			} else if (parseArgs.GetMacro("page") != String.Empty)
@@ -64,7 +67,10 @@ namespace Program {
 				// the objective is to understand connector endpoint resolution - the page XML itself should be sufficient to 
 				// inspect the <Connect> record
 				// The relationship file is not normally where shape-to-shape connector endpoints are defined
-				Logger.Log(Page.dumpXML7zip(inputfile,selectedPage));
+				// NOTE: Explicit cast required to resolve the conditional expression; preventing the obscure
+				// Error CS0173: Type of conditional expression cannot be determined because there is no implicit conversion between 'method group' and 'method group'
+				Func<string, string, string> dumpFunc = legacy ? (Func<string, string, string>) Page.dumpXML7zip : Page.dumpXML;
+				Logger.Log(dumpFunc(inputfile,selectedPage));
 				return;
 			}
 
