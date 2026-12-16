@@ -18,7 +18,7 @@ namespace Program {
 	public class Program {
 		private static bool debug = false;
 		public static bool Debug { set { debug = value; } }
-		private static string selectedfile = null;
+		private static string inputfile = null;
 		private static string selectedPage = null;
 		private static string selectedShape = null;
 		private static bool dump = false;
@@ -39,11 +39,11 @@ namespace Program {
 			}
 
 			if (debug)
-				selectedfile = "sample.vsdx";
-			else if (parseArgs.GetMacro("selectedfile") != String.Empty) {
-				selectedfile = parseArgs.GetMacro("selectedfile");
+				inputfile = "sample.vsdx";
+			else if (parseArgs.GetMacro("inputfile") != String.Empty) {
+				inputfile = parseArgs.GetMacro("inputfile");
 			} else {
-				Logger.Log("Missing argument: selectedfile");
+				Logger.Log("Missing argument: inputfile");
 				Environment.Exit(1);
 			}
 
@@ -56,7 +56,7 @@ namespace Program {
 			if (parseArgs.GetMacro("shape") != String.Empty)
 				selectedShape = parseArgs.GetMacro("shape");
 
-			VisioDocument document = VisioDocument.Load(selectedfile);
+			VisioDocument document = VisioDocument.Load(inputfile);
 			if (selectedPage == null) {
 				Logger.Log(String.Format("Pages: {0} ({1} pages)", String.Join(",", document.Pages.Select(p => String.Format("\"{0}\"", p.NameU)).ToList()), document.Pages.Count));
 				return;
@@ -79,7 +79,7 @@ namespace Program {
 							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.mastershape
 							// https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioShape.cs#L127
 							// MasterNameU => Master?.NameU ?? NameU
-							Logger.Log(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
+							Logger.Log(String.Format("Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
 						}
 					} else {
 						Logger.Log(String.Format("No shape: \"{0}\"", selectedShape));
