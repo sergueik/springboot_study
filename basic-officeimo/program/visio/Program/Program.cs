@@ -13,9 +13,11 @@ using OfficeIMO.Core;
 using Utils;
 using Model;
 
-namespace Program {
+namespace Program
+{
 
-	public class Program {
+	public class Program
+	{
 
 		private static bool debug = false;
 		private static int errors = 0;
@@ -26,7 +28,8 @@ namespace Program {
 		private static bool dump = false;
 		private static bool legacy = false;
 
-		public  static void Main(string[] args) {
+		public  static void Main(string[] args)
+		{
 
 			if (Debugger.IsAttached) {
 				debug = true;
@@ -70,8 +73,8 @@ namespace Program {
 				// The relationship file is not normally where shape-to-shape connector endpoints are defined
 				// NOTE: Explicit cast required to resolve the conditional expression; preventing the obscure
 				// Error CS0173: Type of conditional expression cannot be determined because there is no implicit conversion between 'method group' and 'method group'
-				Func<string, string, string> dumpFunc = legacy ? (Func<string, string, string>) Page.dumpXML7zip : Page.dumpXML;
-				Logger.Log(dumpFunc(inputfile,selectedPage));
+				Func<string, string, string> dumpFunc = legacy ? (Func<string, string, string>)Page.dumpXML7zip : Page.dumpXML;
+				Logger.Log(dumpFunc(inputfile, selectedPage));
 				return;
 			}
 
@@ -80,12 +83,12 @@ namespace Program {
 				Logger.Log(String.Format("Pages: {0} ({1} pages)", String.Join(",", document.Pages.Select(p => String.Format("\"{0}\"", p.NameU)).ToList()), document.Pages.Count));
 				return;
 			}
-			var flowcharts = new List<Flowchart>{};
+			var flowcharts = new List<Flowchart>{ };
 			// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.nameu
-			IEnumerable<VisioPage> pages = selectedPage!= null ? document.Pages.Where((obj) => obj.NameU.Contains(selectedPage)).ToList() : document.Pages;
+			IEnumerable<VisioPage> pages = selectedPage != null ? document.Pages.Where((obj) => obj.NameU.Contains(selectedPage)).ToList() : document.Pages;
 			if (pages.Any()) {
 				foreach (VisioPage page in pages) {
-					IEnumerable<VisioShape> shapes = selectedShape!= null ?  page.Shapes.Where((obj) => obj.NameU.Contains(selectedShape)).ToList() : page.Shapes;
+					IEnumerable<VisioShape> shapes = selectedShape != null ? page.Shapes.Where((obj) => obj.NameU.Contains(selectedShape)).ToList() : page.Shapes;
 					var flowchart = new Flowchart();
 					if (selectedShape == null)
 						Logger.Log(String.Format("Page: \"{0}\"\nShapes: {1}\nConnectors: {2}", page.NameU, page.Shapes.Count, page.Connectors.Count));
@@ -96,46 +99,67 @@ namespace Program {
 							try {
 								if (String.IsNullOrEmpty(node.NameU))
 									flowchart.AddNode(node, node.Text);
-							    else
+								else
 									flowchart.AddNode(node);
-							} catch (ArgumentNullException e){
+							} catch (ArgumentNullException e) {
 								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
 								errors++;
-							} catch (ArgumentException e){
+							} catch (ArgumentException e) {
 								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
-								// errors++;
 							}
-							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
-							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.mastershape
-							// https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioShape.cs#L127
-							// MasterNameU => Master?.NameU ?? NameU
-// Does VisioPage.Connectors enumerate only shapes recognized as Visio 1-D connectors, while UML Message and Return Message masters are represented as ordinary 2-D shapes?
-							Logger.Log(String.Format("Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"  Type: \"{4}\" ConnectionPoints: {5}", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim(), shape.Type,     shape.ConnectionPoints.Count));
+
+							// Node: custom DTO
+							Logger.Log(String.Format(
+								"Node: Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"",
+								node.Id, node.NameU, node.MasterNameU,
+								(node.Text ?? "").Trim()));
+
+							// Shape: OfficeIMO API
+							Logger.Log(String.Format(
+								"Shape: Id: \"{0}\" Type: \"{1}\" ConnectionPoints: {2} Children: {3} Parent: {4}",
+								shape.Id,
+								shape.Type,
+								shape.ConnectionPoints.Count,
+								shape.Children.Count,
+								shape.Parent != null ? shape.Parent.Id : "null"));
+
+							// Inspect immediate children of groups
+							foreach (VisioShape child in shape.Children) {
+								Logger.Log(String.Format(
+									"  Child: Id: \"{0}\" NameU: \"{1}\" Master: \"{2}\" Type: \"{3}\" Text: \"{4}\" ConnectionPoints: {5} Children: {6}",
+									child.Id,
+									child.NameU,
+									child.MasterNameU,
+									child.Type,
+									(child.Text ?? "").Trim(),
+									child.ConnectionPoints.Count,
+									child.Children.Count));
+							}
 						}
 					} else {
 						Logger.Log(String.Format("No shape: \"{0}\"", selectedShape));
 					}
 					if (selectedShape == null)
-						if (page.Connectors.Count > 0) {
-							Logger.Log("Connectors:");
-							foreach (VisioConnector connector in page.Connectors) {
+					if (page.Connectors.Count > 0) {
+						Logger.Log("Connectors:");
+						foreach (VisioConnector connector in page.Connectors) {
 
-								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
-								// enum only defines 0,1 and 13
-								var edge = new Edge(connector);
-								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioPage.Lengths.cs#L51 
-								// adds a truly poetic quality vocabulary of a drawing opetations
-								// compared to original VB: Set shape = page.Drop(stencil.Masters("Decision"), x, y)
-								// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
-								// https://learn.microsoft.com/en-us/office/vba/api/visio.document.masters
-								//
-								flowchart.Edges.Add(edge);
-								var beginArrow = String.IsNullOrEmpty(edge.BeginArrow) ? "": String.Format("BeginArrow: {0}", edge.BeginArrow);
-								var endArrow = String.IsNullOrEmpty(edge.EndArrow) ? "": String.Format("EndArrow: {0}", edge.EndArrow);
+							// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
+							// enum only defines 0,1 and 13
+							var edge = new Edge(connector);
+							// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioPage.Lengths.cs#L51 
+							// adds a truly poetic quality vocabulary of a drawing opetations
+							// compared to original VB: Set shape = page.Drop(stencil.Masters("Decision"), x, y)
+							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
+							// https://learn.microsoft.com/en-us/office/vba/api/visio.document.masters
+							//
+							flowchart.Edges.Add(edge);
+							var beginArrow = String.IsNullOrEmpty(edge.BeginArrow) ? "" : String.Format("BeginArrow: {0}", edge.BeginArrow);
+							var endArrow = String.IsNullOrEmpty(edge.EndArrow) ? "" : String.Format("EndArrow: {0}", edge.EndArrow);
 
-								Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", edge.Id, edge.FromNameU, edge.ToNameU, (edge.Label != null ? String.Format("Label: \"{0}\"", edge.Label.Trim()) : ""), beginArrow, endArrow));
+							Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", edge.Id, edge.FromNameU, edge.ToNameU, (edge.Label != null ? String.Format("Label: \"{0}\"", edge.Label.Trim()) : ""), beginArrow, endArrow));
 
-							}
+						}
 					}
 					flowcharts.Add(flowchart);
 				}
@@ -148,7 +172,8 @@ namespace Program {
 			}
 		}
 
-		private static void usage() {
+		private static void usage()
+		{
 			Logger.Log(String.Format(@"Usage: {0} [-page=<page>] [-shape=<shape>] -selectedfile=<filename>", Assembly.GetExecutingAssembly().GetName().Name));
 		}
 	}

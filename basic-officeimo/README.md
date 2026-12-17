@@ -3717,6 +3717,96 @@ Instead:
 - Messages are ordinary shapes.
 - Message endpoints have connection relationships in the Visio page XML.
 - page.Connectors does not expose those relationships as VisioConnector objects.
+
+
+One needs to explore further:
+
+```c#
+					foreach (VisioShape shape in shapes) {
+							var node = new Node(shape);
+							try {
+								if (String.IsNullOrEmpty(node.NameU))
+									flowchart.AddNode(node, node.Text);
+								else
+									flowchart.AddNode(node);
+							} catch (ArgumentNullException e) {
+								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
+								errors++;
+							} catch (ArgumentException e) {
+								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
+							}
+
+							// Node: custom DTO
+							Logger.Log(String.Format(
+								"Node: Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"",
+								node.Id, node.NameU, node.MasterNameU,
+								(node.Text ?? "").Trim()));
+
+							// Shape: OfficeIMO API
+							Logger.Log(String.Format(
+								"Shape: Id: \"{0}\" Type: \"{1}\" ConnectionPoints: {2} Children: {3} Parent: {4}",
+								shape.Id,
+								shape.Type,
+								shape.ConnectionPoints.Count,
+								shape.Children.Count,
+								shape.Parent != null ? shape.Parent.Id : "null"));
+
+							// Inspect immediate children of groups
+							foreach (VisioShape child in shape.Children) {
+								Logger.Log(String.Format(
+									"  Child: Id: \"{0}\" NameU: \"{1}\" Master: \"{2}\" Type: \"{3}\" Text: \"{4}\" ConnectionPoints: {5} Children: {6}",
+									child.Id,
+									child.NameU,
+									child.MasterNameU,
+									child.Type,
+									(child.Text ?? "").Trim(),
+									child.ConnectionPoints.Count,
+									child.Children.Count));
+							}
+						}
+
+```
+```cmd
+VisioMermaidGen.exe -inputfile=sequence2.vsdx  -page="Page-1"
+```
+```text
+Page: "Page-1"
+Shapes: 4
+Connectors: 0
+Shapes:
+Node: Id: "1" Name: "Object lifeline" Master Name: "Object lifeline" Text: "Game"
+Shape: Id: "1" Type: "Group" ConnectionPoints: 0 Children: 4 Parent: null
+  Child: Id: "2" NameU: "Object lifeline" Master: "Object lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+  Child: Id: "3" NameU: "Object lifeline" Master: "Object lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+  Child: Id: "4" NameU: "Object lifeline" Master: "Object lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+  Child: Id: "5" NameU: "Object lifeline" Master: "Object lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+Node: Id: "6" Name: "Actor lifeline" Master Name: "Actor lifeline" Text: ""
+Shape: Id: "6" Type: "Group" ConnectionPoints: 0 Children: 4 Parent: null
+  Child: Id: "7" NameU: "Actor lifeline" Master: "Actor lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+  Child: Id: "8" NameU: "Actor lifeline" Master: "Actor lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+  Child: Id: "9" NameU: "Actor lifeline" Master: "Actor lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+  Child: Id: "10" NameU: "Actor lifeline" Master: "Actor lifeline" Type: "Shape" Text: "" ConnectionPoints: 0 Children: 0
+Node: Id: "11" Name: "Message" Master Name: "Message" Text: ""
+Shape: Id: "11" Type: "Shape" ConnectionPoints: 0 Children: 0 Parent: null
+Node: Id: "12" Name: "Return Message" Master Name: "Return Message" Text: ""
+Shape: Id: "12" Type: "Shape" ConnectionPoints: 0 Children: 0 Parent: null
+flowchart TB
+S1["Game"]
+S6["Actor lifeline"]
+S11["Message"]
+S12["Return Message"]
+```
+
+### Sequence diagram extraction: current findings
+
+The initial OfficeIMO extraction of two public Visio UML sequence-diagram samples exposes an important limitation.
+
+The lifelines are represented as grouped shapes, each containing four child shapes. Message and return-message elements are exposed as ordinary top-level shapes. However, `VisioPage.Connectors` is empty in both samples, so the current flowchart-oriented extraction produces nodes but no relationships.
+
+This does not establish that the relationship information is absent from the document. The XML dump contains page-level `Connect` records linking message-shape endpoints to lifeline connection points. The next step is to determine whether OfficeIMO exposes these relationships through another API or whether the relevant metadata is not currently surfaced.
+
+For now, this is a diagnostic checkpoint, not a failed conversion or a claim that sequence-diagram reconstruction is impossible. The extraction boundary has been identified; reconstruction remains future work.
+
 ### See Also:
   * https://github.com/TopLocalAI/vsdx-sample-files/tree/main/samples - basic samples, no sequences
   * https://github.com/DJCrossman/helicopter/raw/refs/heads/master/UML%20Sequence%20Diagram.vsdx
