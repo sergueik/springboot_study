@@ -3509,8 +3509,32 @@ Text	Process	Visible caption
 #### Sequence Challenge
 
 
+
+the payment sequence diagram is popular in banking repositories for a fairly obvious reason: it is the closest thing to a miniature, universally recognizable banking integration architecture.
+
+A typical payment flow gives you several architectural participants:
+- Customer / Channel
+- API Gateway
+- Authentication / Authorization
+- Payment Service
+- Fraud Detection
+- Core Banking / Ledger
+- External Payment Network
+- Notification Service
+And several interesting interactions:
+1. Initiate payment.
+2. Authenticate and authorize.
+3. Check available funds.
+4. Perform fraud screening.
+5. Submit payment.
+6. Receive acceptance or rejection.
+7. Update transaction status.
+8. Notify the customer.
+
 Sample Visio Sequence Diagram: Download a ready-to-edit .vsdx sequence diagram file `ALL SEQUENCE DIAGRAM 1.0.vsdx` 
 directly from the [NguyenVietToan/introduction-to-software-technology](https://github.com/NguyenVietToan/introduction-to-software-technology/blob/master/ALL%20SEQUENCE%20DIAGRAM%201.0.vsdx repository.
+![capture visio sequence 1](screenshots/capture-visio-sequence1.png)
+
 
 ```cmd
 VisioMermaidGen.exe -inputfile=sequence.vsdx  -page="Page-1"
@@ -3520,18 +3544,18 @@ Page: "Page-1"
 Shapes: 12
 Connectors: 0
 Shapes:
-Id: "1" Name: "" Master Name: "" Text: ""
-Id: "2" Name: "Object lifeline" Master Name: "Object lifeline" Text: "LOGIN FORM"
-Id: "7" Name: "Activation" Master Name: "Activation" Text: ""
-Id: "8" Name: "Return Message.44" Master Name: "Return Message.44" Text: "RESPONE()"
-Id: "9" Name: "Actor lifeline" Master Name: "Actor lifeline" Text: "EMPLOYEE"
-Id: "14" Name: "Actor lifeline.251" Master Name: "Actor lifeline" Text: "DATABASE"
-Id: "19" Name: "Message.256" Master Name: "Message.41" Text: "LOGIN()"
-Id: "20" Name: "Message.258" Master Name: "Message.41" Text: "CHECK_ACCOUNT()"
-Id: "21" Name: "Self Message.261" Master Name: "Self Message.43" Text: "CHECK()"
-Id: "22" Name: "Activation.262" Master Name: "Activation" Text: ""
-Id: "23" Name: "Activation.1041" Master Name: "Activation" Text: ""
-Id: "24" Name: "Return Message.1042" Master Name: "Return Message.44" Text: "NOTIFICATION()"
+Id: "1" Name: "" Master Name: "" Text: ""  Type: "Guide" ConnectionPoints: 0
+Id: "2" Name: "Object lifeline" Master Name: "Object lifeline" Text: "LOGIN FORM"  Type: "Group" ConnectionPoints: 40
+Id: "7" Name: "Activation" Master Name: "Activation" Text: ""  Type: "Shape" ConnectionPoints: 43
+Id: "8" Name: "Return Message.44" Master Name: "Return Message.44" Text: "RESPONE()"  Type: "Shape" ConnectionPoints: 0
+Id: "9" Name: "Actor lifeline" Master Name: "Actor lifeline" Text: "EMPLOYEE"  Type: "Group" ConnectionPoints: 39
+Id: "14" Name: "Actor lifeline.251" Master Name: "Actor lifeline" Text: "DATABASE"  Type: "Group" ConnectionPoints: 39
+Id: "19" Name: "Message.256" Master Name: "Message.41" Text: "LOGIN()"  Type: "Shape" ConnectionPoints: 0
+Id: "20" Name: "Message.258" Master Name: "Message.41" Text: "CHECK_ACCOUNT()"  Type: "Shape" ConnectionPoints: 0
+Id: "21" Name: "Self Message.261" Master Name: "Self Message.43" Text: "CHECK()"  Type: "Shape" ConnectionPoints: 0
+Id: "22" Name: "Activation.262" Master Name: "Activation" Text: ""  Type: "Shape" ConnectionPoints: 40
+Id: "23" Name: "Activation.1041" Master Name: "Activation" Text: ""  Type: "Shape" ConnectionPoints: 40
+Id: "24" Name: "Return Message.1042" Master Name: "Return Message.44" Text: "NOTIFICATION()"  Type: "Shape" ConnectionPoints: 0
 flowchart TB
 S1["S1"]
 S2["LOGIN FORM"]
@@ -3545,7 +3569,6 @@ S21["CHECK()"]
 S22["Activation.262"]
 S23["Activation.1041"]
 S24["NOTIFICATION()"]
-
 ```
 
 ```cmd
@@ -3559,8 +3582,144 @@ $x.PageContents.Connects.Connect|select-object -first 1|select-object -expandpro
 ```xml
 <Connect FromSheet="7" FromCell="BeginX" FromPart="9" ToSheet="2" ToCell="Connections.X9" ToPart="108" xmlns="http://schemas.microsoft.com/office/visio/2012/main" />
 ```
+The other example, from
+[basic helicopter game](https://github.com/DJCrossman/helicopter/raw/refs/heads/master/UML%20Sequence%20Diagram.vsdx) - illustrated same issue:
 
+![capture visio sequence 2](screenshots/capture-visio-sequence2.png)
+
+
+```cmd
+VisioMermaidGen.exe -inputfile=sequence2.vsdx -page="Page-1"
+```
+```text
+Page: "Page-1"
+Shapes: 4
+Connectors: 0
+Shapes:
+Id: "1" Name: "Object lifeline" Master Name: "Object lifeline" Text: "Game"  Type: "Group" ConnectionPoints: 0
+Id: "6" Name: "Actor lifeline" Master Name: "Actor lifeline" Text: ""  Type: "Group" ConnectionPoints: 0
+Id: "11" Name: "Message" Master Name: "Message" Text: ""  Type: "Shape" ConnectionPoints: 0
+Id: "12" Name: "Return Message" Master Name: "Return Message" Text: ""  Type: "Shape" ConnectionPoints: 0
+flowchart TB
+S1["Game"]
+S6["Actor lifeline"]
+S11["Message"]
+S12["Return Message"]
+```
+```cmd
+VisioMermaidGen.exe -inputfile=sequence2.vsdx  -page="Page-1" -dump 2>&1 1>nul| tee sequence2.xml
+```
+```powershell
+$x = [xml](get-content -raw sequence2.xml)
+$x.PageContents.Connects.Connect|select-object -first 1|select-object -expandproperty outerxml
+```
+
+```xml
+<Connect FromSheet="12" FromCell="EndX" FromPart="12" ToSheet="6" ToCell="Connections.X5" ToPart="104" xmlns="http://schemas.microsoft.com/office/visio/2012/main" />
+```
+```powershell
+Add-Type -Path '.\OfficeIMO.Visio.dll'  
+[OfficeIMO.Visio.VisioShape].GetProperties()|Select-Object Name, PropertyType
+```
+```text
+Name                                   PropertyType
+----                                   ------------
+Id                                     System.String
+Name                                   System.String
+NameU                                  System.String
+Type                                   System.String
+Master                                 OfficeIMO.Visio.VisioMaster
+MasterShapeId                          System.String
+MasterShape                            OfficeIMO.Visio.VisioShape
+MasterNameU                            System.String
+LineWeight                             System.Double
+Angle                                  System.Double
+Text                                   System.String
+TextStyle                              OfficeIMO.Visio.VisioTextStyle
+LineColor                              OfficeIMO.OfficeColor
+FillColor                              OfficeIMO.OfficeColor
+LinePattern                            System.Int32
+FillPattern                            System.Int32
+Parent                                 OfficeIMO.Visio.VisioShape
+Children                               System.Collections.Generic.IList`1[Of...
+ConnectionPoints                       System.Collections.Generic.IList`1[Of...
+LayerNames                             System.Collections.Generic.ISet`1[Sys...
+Hyperlinks                             System.Collections.Generic.IList`1[Of...
+UserCells                              System.Collections.Generic.IList`1[Of...
+ShapeData                              System.Collections.Generic.IList`1[Of...
+Protection                             OfficeIMO.Visio.VisioShapeProtection
+PlacementStyle                         System.Nullable`1[OfficeIMO.Visio.Vis...
+PlacementFlip                          System.Nullable`1[OfficeIMO.Visio.Vis...
+PlowCode                               System.Nullable`1[OfficeIMO.Visio.Vis...
+AllowPlacementOnTop                    System.Nullable`1[System.Boolean]
+AllowHorizontalConnectorRoutingThrough System.Nullable`1[System.Boolean]
+AllowVerticalConnectorRoutingThrough   System.Nullable`1[System.Boolean]
+CanSplitShapes                         System.Nullable`1[System.Boolean]
+CanBeSplit                             System.Nullable`1[System.Boolean]
+ContainerMemberIds                     System.Collections.Generic.IList`1[Sy...
+ContainerOwnerIds                      System.Collections.Generic.IList`1[Sy...
+IsContainer                            System.Boolean
+IsCallout                              System.Boolean
+IsBackgroundSurface                    System.Boolean
+IsDiagramAdornment                     System.Boolean
+CalloutTargetId                        System.String
+Data                                   System.Collections.Generic.Dictionary...
+Width                                  OfficeIMO.OfficeLength
+Height                                 OfficeIMO.OfficeLength
+PinX                                   OfficeIMO.OfficeLength
+PinY                                   OfficeIMO.OfficeLength
+LocPinX                                OfficeIMO.OfficeLength
+LocPinY                                OfficeIMO.OfficeLength
+
+```
+```powershell
+[OfficeIMO.Visio.VisioConnector].GetProperties() | Select-Object Name, PropertyTyp
+```
+```text
+Name                    PropertyType
+----                    ------------
+Id                      System.String
+From                    OfficeIMO.Visio.VisioShape
+To                      OfficeIMO.Visio.VisioShape
+FromConnectionPoint     OfficeIMO.Visio.VisioConnectionPoint
+ToConnectionPoint       OfficeIMO.Visio.VisioConnectionPoint
+Kind                    OfficeIMO.Visio.ConnectorKind
+BeginArrow              System.Nullable`1[OfficeIMO.Visio.EndArrow]
+EndArrow                System.Nullable`1[OfficeIMO.Visio.EndArrow]
+Label                   System.String
+LabelPlacement          OfficeIMO.Visio.VisioConnectorLabelPlacement
+TextStyle               OfficeIMO.Visio.VisioTextStyle
+Waypoints               System.Collections.Generic.IList`1[OfficeIMO.Visio.V...
+LayerNames              System.Collections.Generic.ISet`1[System.String]
+Hyperlinks              System.Collections.Generic.IList`1[OfficeIMO.Visio.V...
+ShapeData               System.Collections.Generic.IList`1[OfficeIMO.Visio.V...
+Data                    System.Collections.Generic.Dictionary`2[System.Strin...
+Protection              OfficeIMO.Visio.VisioProtection
+RouteStyle              System.Nullable`1[OfficeIMO.Visio.VisioPageRouteStyle]
+RouteAppearance         System.Nullable`1[OfficeIMO.Visio.VisioLineRouteExte...
+LineJumpStyle           System.Nullable`1[OfficeIMO.Visio.VisioLineJumpStyle]
+LineJumpCode            System.Nullable`1[OfficeIMO.Visio.VisioConnectorLine...
+HorizontalJumpDirection System.Nullable`1[OfficeIMO.Visio.VisioHorizontalLin...
+VerticalJumpDirection   System.Nullable`1[OfficeIMO.Visio.VisioVerticalLineJ...
+RerouteBehavior         System.Nullable`1[OfficeIMO.Visio.VisioConnectorRero...
+LineColor               OfficeIMO.OfficeColor
+LineWeight              System.Double
+LinePattern             System.Int32
+StartPoint              OfficeIMO.Drawing.OfficePoint
+EndPoint                OfficeIMO.Drawing.OfficePoint
+
+```
+
+The sequence diagram is not represented as a conventional collection of Visio connectors.
+
+Instead:
+- Lifelines are groups.
+- Messages are ordinary shapes.
+- Message endpoints have connection relationships in the Visio page XML.
+- page.Connectors does not expose those relationships as VisioConnector objects.
 ### See Also:
+  * https://github.com/TopLocalAI/vsdx-sample-files/tree/main/samples - basic samples, no sequences
+  * https://github.com/DJCrossman/helicopter/raw/refs/heads/master/UML%20Sequence%20Diagram.vsdx
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/
   * https://github.com/VerifyTests/Verify.OfficeIMO
   * [Microsoft Access Examples](https://github.com/Access-projects/Access-examples) - examples of VBA, queries, macros, forms, reports and ribbon XML in an Microsoft Access database file

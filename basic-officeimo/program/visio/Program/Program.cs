@@ -109,7 +109,8 @@ namespace Program {
 							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.mastershape
 							// https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioShape.cs#L127
 							// MasterNameU => Master?.NameU ?? NameU
-							Logger.Log(String.Format("Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
+// Does VisioPage.Connectors enumerate only shapes recognized as Visio 1-D connectors, while UML Message and Return Message masters are represented as ordinary 2-D shapes?
+							Logger.Log(String.Format("Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"  Type: \"{4}\" ConnectionPoints: {5}", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim(), shape.Type,     shape.ConnectionPoints.Count));
 						}
 					} else {
 						Logger.Log(String.Format("No shape: \"{0}\"", selectedShape));
