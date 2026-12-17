@@ -18,6 +18,7 @@ namespace Program {
 	public class Program {
 
 		private static bool debug = false;
+		private static int errors = 0;
 		public static bool Debug { set { debug = value; } }
 		private static string inputfile = null;
 		private static string selectedPage = null;
@@ -92,7 +93,18 @@ namespace Program {
 						Logger.Log("Shapes:");
 						foreach (VisioShape shape in shapes) {
 							var node = new Node(shape);
-							flowchart.AddNode(node);
+							try {
+								if (String.IsNullOrEmpty(node.NameU))
+									flowchart.AddNode(node, node.Text);
+							    else
+									flowchart.AddNode(node);
+							} catch (ArgumentNullException e){
+								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
+								errors++;
+							} catch (ArgumentException e){
+								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
+								// errors++;
+							}
 							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
 							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.mastershape
 							// https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioShape.cs#L127
@@ -126,7 +138,10 @@ namespace Program {
 					}
 					flowcharts.Add(flowchart);
 				}
-				Logger.Log(MermaidSerializer.Serialize(flowcharts.First()));
+				if (errors == 0)
+					Logger.Log(MermaidSerializer.Serialize(flowcharts.First()));
+				else
+					Logger.Log(String.Format("Cannot generate: {0} errors", errors));
 			} else {
 				Logger.Log(String.Format("No page: \"{0}\"", selectedPage));
 			}

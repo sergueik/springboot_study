@@ -89,6 +89,9 @@ old-school Access/VBA application or a Visual Studio solution.
 
 A violin does not stop being a violin when removed from the orchestra. A singer can perform the melody alone. A guitarist can play the same composition without the other musicians
 
+Vision is like Tokyo Subway.
+
+Visiting one Tokyo Metro station, or riding one line, does not give adequate experience of the Tokyo Metro transportation system.
 None of train station, ticker, elevator - individually, constitutes subway.
 
 - A station is not particularly meaningful in isolation.
@@ -3106,19 +3109,390 @@ S51 --> S50
 
 ```
 
+```sh
+export IMAGE=test-visio
+docker run --rm --name $IMAGE -it -w /data -v $(pwd):/data $IMAGE example3.vsdx --dump --page "Page-1" 2>&1| tee result.xml
+```
+
+`result.xml` (truncated): 
+
+```xml
+<PageContents xmlns="http://schemas.microsoft.com/office/visio/2012/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xml:space="preserve">
+  <Shapes>
+    <Shape ID="38" NameU="Swimlane.9" IsCustomNameU="1" Name="Swimlane.9" IsCustomName="1" Type="Group" Master="6" UniqueID="{E465CF47-005A-4C07-A5D6-3CC12E44794B}">
+      <Cell N="PinX" V="5.846456692912119" />
+      <Cell N="PinY" V="6.71990093980188" />
+      <Cell N="Width" V="10.90551181102363" />
+      <Cell N="Height" V="1.235077470154939" />
+      <Cell N="LocPinX" V="5.452755905511815" F="Inh" />
+      <Cell N="LocPinY" V="0.6175387350774695" F="Inh" />
+      <Cell N="FillForegnd" V="#418ab3" F="Inh" />
+      <Cell N="FillBkgnd" V="#4d4d4d" F="Inh" />
+      <Cell N="Relationships" V="0" F="SUM(DEPENDSON(5,Sheet.34!SheetRef()),DEPENDSON(1,Sheet.65!SheetRef(),Sheet.51!SheetRef(),Sheet.50!SheetRef(),Sheet.48!SheetRef()))" />
+      <Section N="User">
+        <Row N="msvSDContainerMargin">
+          <Cell N="Value" V="0.2952755905511811" U="MM" F="Sheet.31!User.visMargins" />
+        </Row>
+        ...
+      </Section>
+      <Shapes>
+        <Shape ID="39" Type="Shape" MasterShape="6" UniqueID="{B1CF05DA-5136-4740-BEB8-B0C54D1C71F7}">
+          <Cell N="PinX" V="5.452755905511815" F="Inh" />
+          <Cell N="PinY" V="0.6175387350774695" F="Inh" />
+          <Cell N="Width" V="10.90551181102363" F="Inh" />
+          <Cell N="Height" V="1.235077470154939" F="Inh" />
+          <Cell N="LocPinX" V="5.452755905511815" F="Inh" />
+          <Cell N="LocPinY" V="0.6175387350774695" F="Inh" />
+          <Cell N="FillForegnd" V="#418ab3" F="Inh" />
+          <Cell N="FillBkgnd" V="#4d4d4d" F="Inh" />
+          <Cell N="LineColor" V="#254f65" F="Inh" />
+          <Section N="User">
+            <Row N="visAltText">
+              <Cell N="Value" V="" U="STR" />
+              <Cell N="Prompt" V="" F="No Formula" />
+            </Row>
+          </Section>
+          <Section N="Geometry" IX="0">
+            <Row T="LineTo" IX="2">
+              <Cell N="X" V="10.90551181102363" F="Inh" />
+            </Row>
+            <Row T="LineTo" IX="3">
+              <Cell N="X" V="10.90551181102363" F="Inh" />
+              <Cell N="Y" V="1.235077470154939" F="Inh" />
+            </Row>
+            <Row T="LineTo" IX="4">
+              <Cell N="Y" V="1.235077470154939" F="Inh" />
+            </Row>
+          </Section>
+        </Shape>
+      ...
+  </Shapes>
+  <Connects>
+    <Connect FromSheet="65" FromCell="EndX" FromPart="12" ToSheet="50" ToCell="PinX" ToPart="3" />
+    <Connect FromSheet="65" FromCell="BeginX" FromPart="9" ToSheet="51" ToCell="PinX" ToPart="3" />
+    <Connect FromSheet="64" FromCell="EndX" FromPart="12" ToSheet="50" ToCell="PinX" ToPart="3" />
+    <Connect FromSheet="64" FromCell="BeginX" FromPart="9" ToSheet="55" ToCell="PinX" ToPart="3" />
+    <Connect FromSheet="63" FromCell="EndX" FromPart="12" ToSheet="55" ToCell="PinX" ToPart="3" />
+    ...
+  </Connects>
+</PageContents>
+
+```
 but its generation from Visio is not implemented yet.
+
+Visio swimlane investigation — example3.vsdx / Page-1
+=====================================================
+
+OBJECTIVE
+---------
+Determine how to translate Visio cross-functional flowchart structure
+into Mermaid subgraphs.
+
+Keep two different concerns separate:
+
+1. Execution topology:
+   Process nodes, decisions, connectors, connector labels.
+
+2. Organizational topology:
+   Swimlanes, lane names, lane ordering, possibly phases.
+
+The Mermaid subgraphs should represent lane membership.
+The Mermaid arrows should represent execution flow.
+
+IMPORTANT XML FINDINGS
+---------------------
+
+A. Lane membership is already encoded semantically.
+
+Process shapes contain a Property section with a Function row.
+Its Value identifies the lane:
+
+    Function 1
+    Function 2
+    Function 3
+
+The corresponding formula refers to:
+
+    CONTAINERSHEETREF(1,"Swimlane")!User.VISHEADINGTEXT
+
+This is much better evidence than attempting to determine lane
+membership from the X/Y coordinates of each process shape.
+
+B. Actual node-to-lane assignments from the dump:
+
+    Shape ID    Shape       Property.Function
+    --------    ----------  -----------------
+    48          Start       Function 1
+    50          End         Function 1
+    51          Process     Function 1
+    52          Process     Function 3
+    53          Process     Function 2
+    54          Decision    Function 3
+    55          Process     Function 2
+    61          Document    Function 3
+
+NOTE:
+The original hand-made Mermaid draft assigned shapes 51, 52 and 53
+differently. That draft was illustrative. Verify the intended result
+against the actual Visio page before treating it as authoritative.
+
+C. Swimlane shapes
+
+The dump contains lane-related shapes, including:
+
+    Swimlane
+    Swimlane.9
+    Swimlane.15
+
+Their User.visHeadingText values should provide the displayed lane
+names. User.visNavOrder is worth investigating for lane ordering.
+
+There are also structural/container shapes:
+
+    CFF Container
+    Swimlane List
+    Phase List
+    Separator
+
+Do not automatically serialize these as ordinary flowchart nodes.
+They are Visio's diagram scaffolding, not necessarily business-process
+steps.
+
+D. Connector topology
+
+The Connects section provides explicit connector endpoints.
+The extracted connections are:
+
+    Connector ID    From    To    Label
+    -------------   ----    --    -----
+    56              48      53
+    57              53      54
+    59              54      52    No
+    60              52      51
+    62              54      61    Yes
+    63              61      55
+    64              55      50
+    65              51      50
+
+Use Connects as an explicit source for endpoint relationships.
+Connector text supplies labels such as Yes and No.
+
+IMPLEMENTATION APPROACH
+-----------------------
+
+1. Discover swimlane definitions:
+   - Identify actual Swimlane shapes.
+   - Read User.visHeadingText.
+   - Investigate User.visNavOrder.
+   - Preserve the Visio lane identity.
+
+2. Classify process nodes:
+   - Read Property.Function.
+   - Associate each process node with its lane.
+   - Keep the original shape ID as the stable node identifier.
+
+3. Extract connectors:
+   - Use the Connects section for From/To relationships.
+   - Preserve connector labels.
+   - Avoid creating edges for structural/container shapes.
+
+4. Serialize:
+   - Emit flowchart TB.
+   - Emit one Mermaid subgraph per swimlane.
+   - Put each process node in its assigned subgraph.
+   - Emit edges using the existing node identifiers.
+
+MODEL DESIGN
+------------
+
+Keep the existing Flowchart.Nodes and Flowchart.Edges.
+
+Potential additions:
+
+    Flowchart
+        Swimlanes
+
+    Swimlane
+        Id
+        Name
+        NavOrder
+
+    Node
+        SwimlaneId
+
+Avoid making the Mermaid serializer responsible for interpreting
+Visio XML. The extraction layer should produce a model that already
+knows which lane owns each node.
+
+IMPORTANT LIMITATION
+-------------------
+
+Mermaid subgraphs can express lane membership, but they do not
+necessarily reproduce Visio's exact two-dimensional swimlane layout.
+Visio phases/separators may require a separate representation.
+
+Do not introduce geometric containment as the first solution:
+the Property.Function relationship already supplies semantic
+membership information.
+
+NEXT INVESTIGATION
+------------------
+
+Inspect the XML for:
+- User.visHeadingText on each Swimlane.
+- User.visNavOrder and its relationship to visual lane ordering.
+- Whether Phase List / Separator contains meaningful phase metadata.
+- Whether Property.Function values consistently match the
+  User.visHeadingText values of the actual lane shapes.
+
+Keep the original XML dump as the evidence for these decisions.
 
 ![Capture swimline mermaid rendering](screenshots/capture-mermaid-example3a.png)
 
+
+# OfficeIMO Visio API: Swimlane Reconstruction as an Abstraction Exercise
+
+## Objective
+
+Demonstrate the practical value of OfficeIMO's Visio object model by reconstructing a cross-functional flowchart (swimlane diagram) and assessing how much of the original structure can be recovered.
+
+The exercise is more meaningful than simply demonstrating that the API provides convenient access to pages, shapes, and connectors. It demonstrates both successful reconstruction and the ability to measure what remains unfinished.
+
+## 1. OfficeIMO as a lightweight domain-specific abstraction
+
+OfficeIMO provides a navigable object model for common Visio relationships:
+
+| Visio relationship | Object-model abstraction |
+|---|---|
+| Page → Shapes | `Page.Shapes` |
+| Page → Connectors | `Page.Connectors` |
+| Connector → Begin shape | `Connector.Begin` |
+| Connector → End shape | `Connector.End` |
+
+This is not a fully fluent DSL in the sense of Gatling or the Java/Scala ecosystem. Nevertheless, it is much closer to a domain-specific language than direct XML navigation.
+
+The consumer expresses *what relationship to inspect*, rather than *how to traverse the serialized representation to discover it*.
+
+## 2. The XML alternative
+
+Reconstructing the same relationships through raw XML requires explicit work:
+
+1. Locate the page by name.
+2. Find the shapes belonging to that page.
+3. Locate connector records.
+4. Resolve connector references to their source and destination shapes.
+5. Extract labels and other relevant properties.
+6. Perform additional lookups to establish relationships.
+
+Even a seemingly simple question—
+
+"Does shape `bar` belong to page `foo`, and what are its connected shapes?"
+
+—requires representation-specific traversal and reference resolution.
+
+The XML exercise therefore illustrates the cost of working directly against the serialized document structure.
+
+## 3. Swimlane reconstruction: a more substantial demonstration
+
+The cross-functional flowchart exercise provides a realistic use case.
+
+The reconstruction has two independent dimensions:
+
+- **Process topology:** Nodes, decisions, connectors, and execution flow.
+- **Organizational topology:** Swimlanes, lane names, lane ordering, and potentially phases.
+
+OfficeIMO makes it practical to discover the basic document structure and progressively reconstruct these relationships.
+
+The XML dump remains useful for investigating additional Visio-specific metadata, such as:
+
+- `Property.Function`
+- `User.visHeadingText`
+- `User.visNavOrder`
+
+These properties can help establish which process nodes belong to which swimlanes and how the lanes should be ordered.
+
+## 4. Positive reconstruction and negative reconstruction
+
+An important benefit of an object model is that it supports both successful reconstruction and meaningful diagnostics about incomplete reconstruction.
+
+For example:
+
+### Visio page reconstruction diagnostics
+
+**Page:** `Page-1`
+
+**Collected and resolved:**
+
+- [x] Page identified
+- [x] Shapes enumerated
+- [x] Connectors enumerated
+- [x] Connector begin/end relationships resolved
+- [x] Swimlane definitions identified
+- [x] Process nodes associated with swimlanes
+
+**Remaining work:**
+
+- [ ] Verify swimlane ordering
+- [ ] Interpret phase/separator metadata
+- [ ] Reconstruct exact visual layout
+- [ ] Serialize the complete Mermaid representation
+
+**Current result:**
+
+- Process topology reconstructed.
+- Organizational topology partially reconstructed.
+- Visual fidelity not yet established.
+
+This is effectively a reconstruction progress report.
+
+It distinguishes between elements successfully discovered, relationships successfully resolved, metadata interpreted, and output still requiring work.
+
+## 5. The cider analogy
+
+The distinction can be expressed through a simple analogy:
+
+> We collected the apples, peeled them, and removed the seeds. Producing cider is still unfinished work.
+
+This is a useful way to describe partial progress: the completed stages are explicit, and the remaining work is identifiable.
+
+With OfficeIMO, the consumer can report meaningful intermediate results because the object model already exposes recognizable domain concepts.
+
+With raw XML, the consumer must first implement much of the traversal and reference-resolution infrastructure. Until that machinery exists, it can be difficult even to state clearly how far the reconstruction has progressed.
+
+## 6. The central lesson for OfficeIMO
+
+An object model provides more than shorter access to document elements. It also provides a natural vocabulary for describing reconstruction completeness.
+
+The benefits are:
+
+1. **Simpler navigation:** Common relationships are directly accessible.
+2. **Less representation-specific code:** Consumers do not need to reproduce XML traversal and reference resolution.
+3. **Progress visibility:** Reconstruction can be divided into identifiable stages.
+4. **Meaningful diagnostics:** Successfully recovered information can be distinguished from unresolved or unsupported information.
+5. **Selective XML inspection:** Raw XML remains available as an escape hatch when the object model does not yet expose a particular piece of metadata.
+
+## Conclusion
+
+The swimlane reconstruction exercise is a stronger demonstration of OfficeIMO's value than a synthetic example involving only page and shape enumeration.
+
+The successful Mermaid reconstruction demonstrates what the abstraction enables.
+
+The reconstruction diagnostics demonstrate what the abstraction makes measurable.
+
+The XML dump provides a complementary mechanism for investigating metadata that the current public API may not expose conveniently.
+
+**The object model is therefore not merely a convenience wrapper around XML. It is an abstraction that makes document structure, relationships, and reconstruction progress understandable to its consumers.**
+
+
 | Visio information | Available in iterator | Mermaid mapping |
 |---|---|---|
-| Start/End | Master Name | ((...)) |
-| Decision | Master Name | {...} |
-| Data | Master Name | [/.../] |
-| Process | Master Name | [...] |
+| Start/End | Master Name | `((...))` |
+| Decision | Master Name | `{...}` |
+| Data | Master Name | `[/.../]` |
+| Process | Master Name | `[...]` |
 | Shape text | Text | Node caption |
-| Connector endpoints | From / To | --> |
-| Connector label | Label | -->|...| |
+| Connector endpoints | From / To | `-->` |
+| Connector label | Label | `-->|...|` |
 
 One particularly useful detail: your Process.5 and Process.7 names are instance identities, not shape types. You can preserve their uniqueness internally while using readable captions in Mermaid.
 3. The important qualification
@@ -3131,6 +3505,60 @@ Id	8	Instance identifier
 NameU	Process.5	Instance name
 MasterNameU	Process	Shape kind
 Text	Process	Visible caption
+
+#### Sequence Challenge
+
+
+Sample Visio Sequence Diagram: Download a ready-to-edit .vsdx sequence diagram file `ALL SEQUENCE DIAGRAM 1.0.vsdx` 
+directly from the [NguyenVietToan/introduction-to-software-technology](https://github.com/NguyenVietToan/introduction-to-software-technology/blob/master/ALL%20SEQUENCE%20DIAGRAM%201.0.vsdx repository.
+
+```cmd
+VisioMermaidGen.exe -inputfile=sequence.vsdx  -page="Page-1"
+```
+```text
+Page: "Page-1"
+Shapes: 12
+Connectors: 0
+Shapes:
+Id: "1" Name: "" Master Name: "" Text: ""
+Id: "2" Name: "Object lifeline" Master Name: "Object lifeline" Text: "LOGIN FORM"
+Id: "7" Name: "Activation" Master Name: "Activation" Text: ""
+Id: "8" Name: "Return Message.44" Master Name: "Return Message.44" Text: "RESPONE()"
+Id: "9" Name: "Actor lifeline" Master Name: "Actor lifeline" Text: "EMPLOYEE"
+Id: "14" Name: "Actor lifeline.251" Master Name: "Actor lifeline" Text: "DATABASE"
+Id: "19" Name: "Message.256" Master Name: "Message.41" Text: "LOGIN()"
+Id: "20" Name: "Message.258" Master Name: "Message.41" Text: "CHECK_ACCOUNT()"
+Id: "21" Name: "Self Message.261" Master Name: "Self Message.43" Text: "CHECK()"
+Id: "22" Name: "Activation.262" Master Name: "Activation" Text: ""
+Id: "23" Name: "Activation.1041" Master Name: "Activation" Text: ""
+Id: "24" Name: "Return Message.1042" Master Name: "Return Message.44" Text: "NOTIFICATION()"
+flowchart TB
+S1["S1"]
+S2["LOGIN FORM"]
+S7["Activation"]
+S8["RESPONE()"]
+S9["EMPLOYEE"]
+S14["DATABASE"]
+S19["LOGIN()"]
+S20["CHECK_ACCOUNT()"]
+S21["CHECK()"]
+S22["Activation.262"]
+S23["Activation.1041"]
+S24["NOTIFICATION()"]
+
+```
+
+```cmd
+VisioMermaidGen.exe -inputfile=sequence.vsdx  -page="Page-1" -dump 2>&1 1>nul| tee a.xml
+```
+
+```powershell
+$x = [xml](get-content -raw a.xml) 
+$x.PageContents.Connects.Connect|select-object -first 1|select-object -expandproperty outerxml
+```
+```xml
+<Connect FromSheet="7" FromCell="BeginX" FromPart="9" ToSheet="2" ToCell="Connections.X9" ToPart="108" xmlns="http://schemas.microsoft.com/office/visio/2012/main" />
+```
 
 ### See Also:
   * https://evotec.xyz/blog/officeimo-free-cross-platform-microsoft-word-net-library/

@@ -90,7 +90,6 @@ namespace VisioMermaidGen {
       return 0;
 		}
 		public static void Main(string[] args) {
-			// https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo?view=netframework-4.8
 			Argument <FileInfo[]>filesArgument = new("files") {
 				Arity = ArgumentArity.OneOrMore,
 				Description = "files to examine"
@@ -103,22 +102,34 @@ namespace VisioMermaidGen {
         Arity = ArgumentArity.ZeroOrOne,
         Description = "Shape to convert. A fragment of name is sufficient"
       };
-
+      Option<bool> dumpOption = new("--dump", "-d") {
+        Description = "Dump the XML of the selected page of the first file in the file list. Needs page name option"
+      };
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.rootcommand?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
 			RootCommand rootCommand = new ("Examine Visio file. Extract Shapes and Connectors");
 			rootCommand.Arguments.Add(filesArgument);
       rootCommand.Options.Add(shapeOption);
       rootCommand.Options.Add(pageOption);
+      rootCommand.Options.Add(dumpOption);
 
 			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.parseresult?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
 			rootCommand.SetAction((ParseResult parseResult) => {
-        String selectedPage = parseResult.GetValue(pageOption);
-        String selectedShape = parseResult.GetValue(shapeOption);
-        FileInfo[] files = parseResult.GetValue(filesArgument);
-        InspectFiles(parseResult.GetValue(filesArgument)!, selectedPage, selectedShape);
+        string selectedPage = parseResult.GetValue(pageOption);
+        string selectedShape = parseResult.GetValue(shapeOption);
+        FileInfo[] files = parseResult.GetValue(filesArgument)!;
+        bool dump = parseResult.GetValue(dumpOption);
+        if (dump) {
+          if (String.IsNullOrEmpty(selectedPage)) {
+            Console.Error.WriteLine("--dump requires --page");
+            return;
+            }
+          FileInfo file = files[0];
+          Console.WriteLine(Page.dumpXML(file.FullName, selectedPage));
+        } else
+          InspectFiles(files, selectedPage, selectedShape);
       });
-      Console.Error.WriteLine(String.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
+      Console.Error.WriteLine(string.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
       return;
     }
 	}

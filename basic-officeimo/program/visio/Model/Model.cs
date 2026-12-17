@@ -9,10 +9,8 @@ using System.Text;
 
 using OfficeIMO.Visio;
 
-
 namespace Model {
-	public enum NodeKind
-	{
+	public enum NodeKind {
 		Unknown,
 		Process,
 		Decision,
@@ -22,28 +20,26 @@ namespace Model {
 		Database
 	}
 
-	public class Flowchart
-	{
+	public class Flowchart {
 		public string PageName { get; set; }
 		public Dictionary<string, Node> Nodes { get; set; }
 		public List<Edge> Edges { get; set; }
 	
-		public Flowchart()
-		{
+		public Flowchart() {
 			Nodes = new Dictionary<string, Node>();
 			Edges = new List<Edge>();
 		}
-		public void AddNode(Node node)
-		{
+		public void AddNode(Node node) {
 			Nodes.Add(node.NameU, node);
+		}
+		public void AddNode(Node node, string key) {
+			Nodes.Add(key, node);
 		}
 	}
 
-	public class Node
-	{
+	public class Node {
 		private NodeKind kind;
-		public Node(string id, string masterNameU, string nameU, string text)
-		{
+		public Node(string id, string masterNameU, string nameU, string text) {
 			this.Id = id;
 			this.MasterNameU = masterNameU;
 			this.NameU = nameU;
@@ -52,9 +48,7 @@ namespace Model {
 	
 		// use constructor chaining
 		public Node(VisioShape shape)
-			: this(shape.Id, shape.MasterNameU, shape.NameU, (shape.Text ?? "").Trim())
-		{
-		}
+			: this(shape.Id, shape.MasterNameU, shape.NameU, (shape.Text ?? "").Trim()) { }
 		public string Id { get; set; }
 
 		// Instance identity
@@ -75,19 +69,15 @@ namespace Model {
 					case "Decision":
 						kind = NodeKind.Decision;
 						break;
-
 					case "Data":
 						kind = NodeKind.Data;
 						break;
-
 					case "Process":           
 						kind = NodeKind.Process;
 						break;
-
 					default:
 						kind = NodeKind.Unknown;
 						break;
-
 				}
 				return kind;
 			}
