@@ -2845,6 +2845,34 @@ P6-->End
 
 ```sh
 export IMAGE=test-visio
+docker run --rm --name $IMAGE -it -w /data -v $(pwd):/data $IMAGE
+```
+
+```text
+Description:
+  Examine Visio file. Extract Shapes and Connectors
+
+Usage:
+  VisioMermaidGen <files>... [options]
+
+Arguments:
+  <files>  files to examine
+
+Options:
+  --shape <shape>  Shape to convert. A fragment of name is sufficient
+  --page <page>    Page to convert. A fragment of name is sufficient
+  -d, --dump       Dump the XML of the selected page of the first file in the
+                   file list. Needs page name option
+  --deep           Print additional debugging information about the shapes on
+                   the page to help construct connectors when none explicitly
+                   discovered
+  -?, -h, --help   Show help and usage information
+  --version        Show version information
+
+Status: Success
+```
+```sh
+export IMAGE=test-visio
 docker build --build-arg APP=VisioMermaidGen -f Dockerfile.build-visio -t $IMAGE .
 ```
 ```sh
@@ -3767,7 +3795,7 @@ One needs to explore further:
 
 ```
 ```cmd
-VisioMermaidGen.exe -inputfile=sequence2.vsdx  -page="Page-1"
+VisioMermaidGen.exe -inputfile=sequence2.vsdx -page="Page-1" -deep
 ```
 ```text
 Page: "Page-1"
@@ -3796,6 +3824,137 @@ S6["Actor lifeline"]
 S11["Message"]
 S12["Return Message"]
 ```
+
+audience does not necessarily need another dry chronology of Excel, Visio, Access, dBASE and FoxPro. They need:
+- 90% recognizable historical facts.
+- 10% theatrical exaggeration, suspense, irony and carefully placed ambiguity.
+- A little puzzle that makes the audience reconsider what they thought they knew
+
+|Historical example|What actually created the advantage|
+|------------------|-----------------------------------|
+|Excel|A strong application that helped pull users into Windows|
+|Visio|A product deliberately designed to exploit Windows adoption|
+|Access|A usable application amplified by Microsoft's platform and distribution|
+|OfficeIMO Visio|Semantic interpretation that turns file contents into meaningful diagram structures|
+
+
+DRUM ROLL.
+
+"It is not the dress that made the woman; it is the woman that made the dress."
+
+And now, ladies and gentlemen, let us look at the software industry.
+
+Microsoft Excel first appeared on the Macintosh, before Windows had established itself as the dominant desktop environment. Microsoft was willing to put its spreadsheet on somebody else's platform.
+
+Then Windows arrived as a commercial opportunity. Excel became one of the reasons to acquire Windows. And when Windows was still too unfamiliar to many customers, Microsoft supplied the Windows runtime with Excel.
+
+"Just for you?"
+
+"For you."
+
+"Only for me?"
+
+"Only for you."
+
+"You promise?"
+
+"I promise."
+
+
+
+And the customer received Excel, Windows, and a reason to become part of the Microsoft ecosystem.
+
+CUT TO VISIO.
+
+Visio's founders saw the corporate adoption of Windows coming. They did not merely happen to produce a Windows application. They deliberately chose diagramming as a product category that would benefit from the emerging graphical desktop.
+
+Visio grew into a substantial independent software business before Microsoft acquired it.
+
+Here the evidence is unusually explicit: the founder himself described the strategy of riding the Windows adoption wave.
+
+Now consider Access.
+
+dBASE had helped establish the desktop database market. Borland acquired Ashton-Tate and dBASE. Paradox was a formidable competitor. FoxPro was technically respected.
+
+But the battlefield changed.
+
+Windows was no longer just another environment to support. It was becoming the environment in which business software was expected to live.
+
+Microsoft acquired Fox Software, introduced Access, and used its enormous platform advantage to establish a commanding position in the Windows desktop database market.
+
+FoxPro survived for years, eventually becoming Visual FoxPro. dBASE and Paradox continued to exist in various forms. But the center of gravity had moved.
+
+
+the one who pleases you the best way - is you ,  yourself.
+The best way to make people like you is to like yourself.
+
+#### Acknowledging the vendor: the interpreter deserves credit
+
+Before discussing the remaining gaps, a word of appreciation is warranted.
+
+**Kudos to the OfficeIMO vendor: it works remarkably well with ordinary Visio flowchart diagrams.**
+
+This is not a trivial achievement. Reading the underlying document structure and reconstructing meaningful shapes and relationships is considerably more valuable than merely extracting XML fragments.
+
+However, two diagram categories expose interesting boundaries of the current abstraction.
+
+##### 1. Sequence diagrams: when a connector is not a connector
+
+Sequence diagrams introduce a different challenge.
+
+What Visio visually presents as interactions between participants, lifelines, activation regions and messages does not necessarily correspond to the conventional connector objects exposed by the OfficeIMO abstraction.
+
+Some of the apparent connections are represented through specialized or synthetic Visio structures.
+
+Consequently, a diagram that looks perfectly connected to the human observer may produce an OfficeIMO object model in which those relationships are not represented as ordinary connectors.
+
+This is not necessarily a defect in OfficeIMO. It may be a boundary between its current abstraction and the underlying Visio representation.
+
+The next exercise is therefore not simply to extract more connectors, but to understand how Visio represents sequence-diagram semantics and how much of that representation OfficeIMO already exposes.
+
+##### 2. Swimlanes: the background is part of the diagram's meaning
+
+Swimlane diagrams introduce another complication.
+
+The background contains structural regions, subdivisions and sometimes nested containers. Their visual arrangement establishes the organizational dimensions of the process.
+
+The difficulty is that the background's chessboard-like structure and the foreground flow are not necessarily represented as one straightforward hierarchy.
+
+One may need to traverse sideways through the document structure to associate the foreground activities with the appropriate lanes and subdivisions.
+
+In other words, the diagram's meaning is distributed across more than its visible foreground shapes and conventional connectors.
+
+##### The distinction
+
+These experiments suggest three increasingly demanding reconstruction exercises:
+
+1. **Flowchart:** reconstruct nodes and edges.
+2. **Sequence diagram:** reconstruct participants, lifelines and message semantics, including synthetic relationships.
+3. **Swimlane diagram:** reconstruct the process together with its spatial and organizational classification.
+
+The important observation is that success at the first level should not be dismissed because the second and third levels require additional work.
+
+Nor should success at the first level be mistaken for proof that all Visio diagram families have been semantically reconstructed.
+
+The objective is not to criticize an abstraction for not yet covering every corner of Visio. It is to establish precisely where the abstraction works, where it needs extension, and where the underlying Visio model requires additional interpretation.
+
+
+protecting a working baseline while experimenting with more complicated reconstruction algorithms.
+
+
+one deliberately small number of properties in the custom `Node` object:
+
+![capture node members](screenshots/capture-node-member.png)
+
+compared to original `Shape`:
+
+![capture shape members](screenshots/capture-shape-member.png)
+
+There are actually three different engineering concerns here:
+1. Flowchart: relatively straightforward extraction. Shapes become nodes, connectors become edges. The existing flattened DTO is sufficient for much of the work.
+2. Swimlane: requires semantic reconstruction. A Visio page's visual organization, containers, lanes and membership must be interpreted rather than merely enumerated.
+3. Sequence diagram: requires a different reconstruction strategy altogether. Lifelines, activation bars, messages and ordering have to be inferred from Visio-specific structures.
+
 
 ### Sequence diagram extraction: current findings
 

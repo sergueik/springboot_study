@@ -14,7 +14,7 @@ namespace VisioMermaidGen {
 	public class Program {
 
 		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
-
+    private static bool deep = false; 
 		public static int InspectFiles(FileInfo[] files, string selectedPage, string selectedShape) {
 			var exitCode = 0;
 			foreach(FileInfo file in files) {
@@ -61,6 +61,15 @@ namespace VisioMermaidGen {
               // https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioShape.cs#L127
               // MasterNameU => Master?.NameU ?? NameU
               Console.Error.WriteLine(String.Format("Id: {0}: Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
+              if (deep) {
+								// Shape: OfficeIMO API
+								Console.WriteLine(String.Format( "Shape: Id: \"{0}\" Type: \"{1}\" ConnectionPoints: {2} Children: {3} Parent: {4}", shape.Id, shape.Type, shape.ConnectionPoints.Count, shape.Children.Count, shape.Parent != null ? shape.Parent.Id : "null"));
+	
+								// Inspect immediate children of groups
+								foreach (VisioShape child in shape.Children)
+									Console.WriteLine(String.Format( "  Child: Id: \"{0}\" NameU: \"{1}\" Master: \"{2}\" Type: \"{3}\" Text: \"{4}\" ConnectionPoints: {5} Children: {6}", child.Id, child.NameU, child.MasterNameU, child.Type, (child.Text ?? "").Trim(), child.ConnectionPoints.Count, child.Children.Count));
+							}
+                
             }
 					} else {
 						Console.Error.WriteLine(String.Format("No shape: \"{0}\"", selectedShape));
@@ -105,12 +114,17 @@ namespace VisioMermaidGen {
       Option<bool> dumpOption = new("--dump", "-d") {
         Description = "Dump the XML of the selected page of the first file in the file list. Needs page name option"
       };
+      Option<bool> deepOption = new("--deep") {
+        Description = "Print additional debugging information about the shapes on the page to help construct connectors when none explicitly discovered"
+      };
+
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.rootcommand?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
 			RootCommand rootCommand = new ("Examine Visio file. Extract Shapes and Connectors");
 			rootCommand.Arguments.Add(filesArgument);
       rootCommand.Options.Add(shapeOption);
       rootCommand.Options.Add(pageOption);
       rootCommand.Options.Add(dumpOption);
+      rootCommand.Options.Add(deepOption);
 
 			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.parseresult?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
@@ -119,6 +133,7 @@ namespace VisioMermaidGen {
         string selectedShape = parseResult.GetValue(shapeOption);
         FileInfo[] files = parseResult.GetValue(filesArgument)!;
         bool dump = parseResult.GetValue(dumpOption);
+        deep = parseResult.GetValue(deepOption);
         if (dump) {
           if (String.IsNullOrEmpty(selectedPage)) {
             Console.Error.WriteLine("--dump requires --page");

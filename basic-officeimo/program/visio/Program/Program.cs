@@ -13,11 +13,9 @@ using OfficeIMO.Core;
 using Utils;
 using Model;
 
-namespace Program
-{
+namespace Program {
 
-	public class Program
-	{
+	public class Program {
 
 		private static bool debug = false;
 		private static int errors = 0;
@@ -26,10 +24,10 @@ namespace Program
 		private static string selectedPage = null;
 		private static string selectedShape = null;
 		private static bool dump = false;
+		private static bool deep = false;
 		private static bool legacy = false;
 
-		public  static void Main(string[] args)
-		{
+		public static void Main(string[] args) {
 
 			if (Debugger.IsAttached) {
 				debug = true;
@@ -55,6 +53,8 @@ namespace Program
 
 			if (parseArgs.GetMacro("dump") != String.Empty)
 				dump = true;
+			if (parseArgs.GetMacro("deep") != String.Empty)
+				deep = true;
 			if (parseArgs.GetMacro("legacy") != String.Empty)
 				legacy = true;
 			if (Debugger.IsAttached) {
@@ -106,60 +106,45 @@ namespace Program
 								errors++;
 							} catch (ArgumentException e) {
 								Logger.Log(String.Format("Ignoring exception : {0}", e.Message));
+								// errors++;
+								// may ignore and still attempt to draw mermaid
 							}
 
 							// Node: custom DTO
-							Logger.Log(String.Format(
-								"Node: Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"",
-								node.Id, node.NameU, node.MasterNameU,
-								(node.Text ?? "").Trim()));
-
-							// Shape: OfficeIMO API
-							Logger.Log(String.Format(
-								"Shape: Id: \"{0}\" Type: \"{1}\" ConnectionPoints: {2} Children: {3} Parent: {4}",
-								shape.Id,
-								shape.Type,
-								shape.ConnectionPoints.Count,
-								shape.Children.Count,
-								shape.Parent != null ? shape.Parent.Id : "null"));
-
-							// Inspect immediate children of groups
-							foreach (VisioShape child in shape.Children) {
-								Logger.Log(String.Format(
-									"  Child: Id: \"{0}\" NameU: \"{1}\" Master: \"{2}\" Type: \"{3}\" Text: \"{4}\" ConnectionPoints: {5} Children: {6}",
-									child.Id,
-									child.NameU,
-									child.MasterNameU,
-									child.Type,
-									(child.Text ?? "").Trim(),
-									child.ConnectionPoints.Count,
-									child.Children.Count));
+							Logger.Log(String.Format( "Node: Id: \"{0}\" Name: \"{1}\" Master Name: \"{2}\" Text: \"{3}\"", node.Id, node.NameU, node.MasterNameU, (node.Text ?? "").Trim()));
+							if (deep) {
+								// Shape: OfficeIMO API
+								Logger.Log(String.Format( "Shape: Id: \"{0}\" Type: \"{1}\" ConnectionPoints: {2} Children: {3} Parent: {4}", shape.Id, shape.Type, shape.ConnectionPoints.Count, shape.Children.Count, shape.Parent != null ? shape.Parent.Id : "null"));
+	
+								// Inspect immediate children of groups
+								foreach (VisioShape child in shape.Children)
+									Logger.Log(String.Format( "  Child: Id: \"{0}\" NameU: \"{1}\" Master: \"{2}\" Type: \"{3}\" Text: \"{4}\" ConnectionPoints: {5} Children: {6}", child.Id, child.NameU, child.MasterNameU, child.Type, (child.Text ?? "").Trim(), child.ConnectionPoints.Count, child.Children.Count));
 							}
 						}
 					} else {
 						Logger.Log(String.Format("No shape: \"{0}\"", selectedShape));
 					}
 					if (selectedShape == null)
-					if (page.Connectors.Count > 0) {
-						Logger.Log("Connectors:");
-						foreach (VisioConnector connector in page.Connectors) {
-
-							// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
-							// enum only defines 0,1 and 13
-							var edge = new Edge(connector);
-							// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioPage.Lengths.cs#L51 
-							// adds a truly poetic quality vocabulary of a drawing opetations
-							// compared to original VB: Set shape = page.Drop(stencil.Masters("Decision"), x, y)
-							// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
-							// https://learn.microsoft.com/en-us/office/vba/api/visio.document.masters
-							//
-							flowchart.Edges.Add(edge);
-							var beginArrow = String.IsNullOrEmpty(edge.BeginArrow) ? "" : String.Format("BeginArrow: {0}", edge.BeginArrow);
-							var endArrow = String.IsNullOrEmpty(edge.EndArrow) ? "" : String.Format("EndArrow: {0}", edge.EndArrow);
-
-							Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", edge.Id, edge.FromNameU, edge.ToNameU, (edge.Label != null ? String.Format("Label: \"{0}\"", edge.Label.Trim()) : ""), beginArrow, endArrow));
-
-						}
+						if (page.Connectors.Count > 0) {
+							Logger.Log("Connectors:");
+							foreach (VisioConnector connector in page.Connectors) {
+	
+								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/EndArrow.cs
+								// enum only defines 0,1 and 13
+								var edge = new Edge(connector);
+								// NOTE: https://github.com/EvotecIT/OfficeIMO/blob/master/Sources/OfficeIMO.Visio/VisioPage.Lengths.cs#L51 
+								// adds a truly poetic quality vocabulary of a drawing opetations
+								// compared to original VB: Set shape = page.Drop(stencil.Masters("Decision"), x, y)
+								// https://learn.microsoft.com/en-us/office/vba/api/visio.shape.master
+								// https://learn.microsoft.com/en-us/office/vba/api/visio.document.masters
+								//
+								flowchart.Edges.Add(edge);
+								var beginArrow = String.IsNullOrEmpty(edge.BeginArrow) ? "" : String.Format("BeginArrow: {0}", edge.BeginArrow);
+								var endArrow = String.IsNullOrEmpty(edge.EndArrow) ? "" : String.Format("EndArrow: {0}", edge.EndArrow);
+	
+								Logger.Log(String.Format("Id: {0} From: \"{1}\" To: \"{2}\" {3} {4} {5}", edge.Id, edge.FromNameU, edge.ToNameU, (edge.Label != null ? String.Format("Label: \"{0}\"", edge.Label.Trim()) : ""), beginArrow, endArrow));
+	
+							}
 					}
 					flowcharts.Add(flowchart);
 				}
@@ -172,8 +157,7 @@ namespace Program
 			}
 		}
 
-		private static void usage()
-		{
+		private static void usage() {
 			Logger.Log(String.Format(@"Usage: {0} [-page=<page>] [-shape=<shape>] -selectedfile=<filename>", Assembly.GetExecutingAssembly().GetName().Name));
 		}
 	}
