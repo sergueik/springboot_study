@@ -1,5 +1,7 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
+using System.Collections.Generic;
 
 
 namespace Utils {
@@ -21,5 +23,15 @@ namespace Utils {
 			}
 		}
 
+		public static void writeProcessLogs(List<string> logs){
+			Logger.Log( String.Join(Environment.NewLine, logs));
+		}
+
+		public static void writeResults( Dictionary<string, List<string>> results, string[] targets) {
+			foreach (KeyValuePair<string , List<string>> result in results) {
+				if (targets.Contains(result.Key)) 
+					Logger.Log(result.Value.Count > 0 ? String.Format("{0} {1}:\n{2}", result.Value.Count, result.Key, String.Join(Environment.NewLine, result.Value)) :String.Format( "no {0}" , result.Key ));
+			}
+		}
 	}
 }

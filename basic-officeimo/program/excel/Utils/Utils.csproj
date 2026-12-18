@@ -26,6 +26,13 @@
   <PropertyGroup Condition=" '$(Platform)' == 'x86' " />
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Linq" />
+    <Reference Include="System.Collections.Concurrent"/>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Logger.cs" />

@@ -25,6 +25,8 @@ namespace Program {
 		public static bool Debug { set { debug = value; } }
 		private static string inputfile = null;
 		private static ExtractionTarget[] targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
+		private static Dictionary<string, List<string>> results = new Dictionary<string, List<string>> {};
+		private static List<string> logs = new List<string>();
 
 		public  static void Main(string[] args) {
 
@@ -64,34 +66,35 @@ namespace Program {
 				Logger.Log("Missing argument: inputfile");
 				Environment.Exit(1);
 			}
-
+			foreach (ExtractionTarget target in targets ) {
+				results.Add(target.ToString(), new List<string>());
+			}
 			ExcelDocument source = ExcelDocument.Load(inputfile, new ExcelLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
 
 			if (targets.Contains(ExtractionTarget.Modules)) {
+				var result = results["Modules"];
 				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Access/Model/AccessOpaqueValue.cs
 				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Excel/ExcelDocument.VbaSource.cs
 				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/Vba/OfficeVbaProject.cs
-				
-				
 				OfficeVbaProjectInfo info = source.InspectVbaProject();
-				Logger.Log(String.Format("Opened {0}: {1}", info.PartUri, String.Join(",", info.ModuleNames)));
+				logs.Add(String.Format("Opened {0}: {1}", info.PartUri, String.Join(",", info.ModuleNames)));
+
 				OfficeVbaProject project = source.ReadVbaProject();
 				List<OfficeVbaModule> modules = project.Modules.Where(module => module.Kind == OfficeVbaModuleKind.Document).ToArray().ToList();
 				if (modules.Count > 0) {
 					foreach (OfficeVbaModule module in modules)
-						Logger.Log(module.Source ?? "source not available");
-				} else {
-					Logger.Log("No Modules");
+						result.Add(module.Source ?? "source not available");
 				}
 			}
 			if (targets.Contains(ExtractionTarget.Macros)) {
+				var result = results["Macros"];
 				byte[] macros = source.ExtractMacros();
 				if (macros != null) {
-					Logger.Log(String.Format("Macros:  {0}", Encoding.ASCII.GetString(macros)));
-				} else {
-					Logger.Log("No Macros");
+					result.Add(String.Format("Macros: {0}", Encoding.ASCII.GetString(macros)));
 				}
 			}
+			Logger.writeProcessLogs(logs);
+			Logger.writeResults(results, targets.Select(element => element.ToString()).ToList().ToArray());
 		}
 
 		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name) {
