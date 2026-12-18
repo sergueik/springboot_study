@@ -1958,6 +1958,50 @@ In other words: don't confuse the value of a specialized skill with the necessit
 
 As of December 2026, [Confluence Cloud](https://en.wikipedia.org/wiki/Confluence_(software)) does not have native, built-in [Mermaid](https://en.wikipedia.org/wiki/Mermaid_(software)) rendering. You need an app, macro, or an externally generated image
 
+#### Confluence
+
+
+As of December 2026:
+- Confluence Cloud has no built-in Mermaid renderer. 
+  Atlassian+1
+- However, there are Marketplace applications that insert Mermaid macros and render diagrams inline.
+- Some render Mermaid.js directly in the browser and preserve the source inside the page.
+- Others store both source and rendered SVG in Confluence
+
+in particular: manual SVG-generation-and-upload workflow is not the only sole option:
+
+  * [Visual Mermaid for Confluence](https://marketplace.atlassian.com/apps/1154212410/mermaid-diagram-editor-for-confluence) - offers 
+     + *Edit Mermaid flowcharts by clicking or any diagram in code, always in sync*
+  * [Markdown & Mermaid for Confluence](https://marketplace.atlassian.com/apps/1243250123/markdown-mermaid-for-confluence?hosting=cloud&tab=overview) - offers
+     + *Markdown and Mermaid diagrams rendered on your pages, with one-run migration for existing macros*
+
+in theory, Java can serve JavaScript, HTML and CSS with very little effort. but the only trivial part is Serving a page containing JavaScript.
+Integrating that JavaScript into the application's native content model, editor, security model and lifecycle is where  Confluence's architectural constraints become demanding.
+
+
+The "Confluence App" install is quite a racecar rank trip:
+
+Steps for Installation
+
+* Select Try it free to add the app.
+* Select the site where you want to install the app.
+* Choose which Atlassian apps you want to connect it to.
+* Once the app is added, you will see a success message. Following this, you can configure any additional settings and start using the app.
+
+
+Steps for Installation
+
+* Log into your instance of Confluence as an admin.
+* Select the Apps dropdown menu from top navigation bar, and choose Find new apps.
+* Once the screen loads, you can type Markdown & Mermaid for Confluence in the search bar to find the appropriate app.
+* Select the app tile and the app details page of the specific app loads.
+* You can select Try it Free to install the app.
+* Once the app is installed, you will be notified via a success message. Following which, you can start using the app
+
+
+My interpretation: Atlassian has built an ecosystem in which a relatively simple frontend capability becomes a separately packaged, permissioned and potentially remotely hosted commercial applicatio
+
+difficulty is evidence of product priorities, but not automatically evidence of deliberate obstruction
 ---
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)
