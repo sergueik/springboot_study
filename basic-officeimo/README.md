@@ -6,6 +6,21 @@ and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio, https://g
 backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 
 
+#### Notebook
+
+### Warning: Microsoft Office / Access availability
+
+On a generic Windows laptop, Microsoft Office may appear to be installed and its applications may even be associated with `.mdb` / `.accdb` files. However, an attempt to open an Access database (intentional or accidental, for example through Windows file association) may trigger an Office License Agreement dialog.
+
+The application may require explicit acceptance of the license agreement before interactive use can proceed.
+
+![Capture License Agreement Accept or Close](screenshots/capture-license-agreement.png)
+
+**Do not assume that the presence of Office binaries, registry entries, or file associations implies a fully provisioned and operational Microsoft Access installation.**
+
+For automated extraction, prefer the programmatic Access/DAO or file-inspection path rather than relying on launching the Access desktop application.
+
+
 ```code
 
 flowchart TB
@@ -667,6 +682,67 @@ Forms/8/TypeInfo: 217 bytes
 Forms/8/BlobDelta: 0 bytes
 ...
 ```
+
+![capture access 2000 MDB Query designer](screenshots/capture-access-mdb-ide.png)
+
+• Northwind Traders (Northwind.MDB). You can download the classic Microsoft Access 97/2000 .mdb version directly from the GitHub SQLProvider repository. It includes populated tables, relational queries, forms, reports, startup macros, and VBA code modules. NOTE: `Northwind.MDB`  is too big to store a local copy
+
+• Microsoft Access Examples Repository. The Access-projects GitHub repository provides downloadable sample files specifically built to demonstrate VBA modules, DDL/select queries, AutoKeys macros, custom ribbons, and forms. NOTE:  the playground file `Access_Example_VBA.accdb` 
+is AccessDB, and also over 3 MB big - presumably contains a lot of data.
+
+
+
+```cmd
+.\AccessVBAInspect.exe -inputfile=sample2.mdb -extract=Modules,Tables,Queries
+```
+```text
+Opened 1248 bytes: 25 streams
+5 Modules:
+Attribute VB_Name = "Northwind Help Function"
+Option Compare Database
+Option Explicit
+
+Private Declare Function WinHelp Lib "user32.dll" Alias "WinHelpA" (ByVal hWnd As Long, ByVal _
+lpHelpFile As String, ByVal wCommand As Long, ByVal dwData As Long) As Long
+ Function ShowHelpAPI() As Boolean
+
+    ' This procedure is used by the Show Me button on the NorthwindCustomMenuBar.
+    ' It uses the WinHelp API function so that the Show Me Help button will provide
+    ' help regardless of the current state of the object. Make sure that Nwind80.hlp
+    ' is in the same directory as Northwind.mdb.
+
+    Dim hWnd As Long, strHelpFile As String, lngContext As Long
+    Dim lngRetVal As Long, obj As Object
+...
+Office: *\G{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}#2.0#0#C:\Program Files\Common Files\Microsoft Shared\OFFICE15\MSO.DLL#Microsoft Office 15.0 Object Library
+DAO: *\G{00025E01-0000-0000-C000-000000000046}#5.0#0#C:\Program Files\Common Files\Microsoft Shared\DAO\dao360.dll#Microsoft DAO 3.5 Object Library
+stdole: *\G{00020430-0000-0000-C000-000000000046}#2.0#0#C:\Windows\System32\stdole2.tlb#OLE Automation
+VBIDE: *\G{0002E157-0000-0000-C000-000000000046}#5.3#0#C:\Program Files\Common Files\Microsoft Shared\VBA\VBA6\VBE6EXT.OLB#Microsoft Visual Basic for Applications Extensibility 5.3
+no Tables
+8 Queries:
+Query: Alphabetical List of Products
+SQL unavailable
+Query: Catalog
+SQL unavailable
+Query: Customers and Suppliers by City
+SELECT City, CompanyName, ContactName, "Customers" AS [Relationship]
+FROM Customers
+UNION
+SELECT City, CompanyName, ContactName, "Suppliers"
+FROM Suppliers
+ORDER BY City, CompanyName;
+Query: Orders Qry
+SQL unavailable
+Query: Products by Category
+SQL unavailable
+Query: Sales Totals by Amount
+SQL unavailable
+Query: Summary of Sales by Quarter
+SQL unavailable
+Query: Summary of Sales by Year
+SQL unavailable
+```
+
 ### Build Console Appication
 
 ```sh

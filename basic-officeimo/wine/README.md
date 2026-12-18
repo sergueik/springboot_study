@@ -256,6 +256,8 @@ Sub NameSheetsFromAList()
 docker images $IMAGE
 ```
 ```text
+REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
+chambm/wine-dotnet   wine7-net4.8-x64    15349f2730a0        4 years ago         4.99GB
 ```
 ### Cleanup
 
