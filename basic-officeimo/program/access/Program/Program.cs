@@ -27,6 +27,8 @@ namespace Program {
 		public static bool Debug { set { debug = value; } }
 		private static string inputfile = null;
 		private static ExtractionTarget[] targets = (ExtractionTarget[]) Enum.GetValues(typeof(ExtractionTarget));
+		private static Dictionary<ExtractionTarget, List<string>> results = new Dictionary<ExtractionTarget, List<string>> {};
+		private static List<string> logs = new List<string>();
 
 		public  static void Main(string[] args) {
 
@@ -67,61 +69,80 @@ namespace Program {
 				Logger.Log("Missing argument: inputfile");
 				Environment.Exit(1);
 			}
+			// LINQ does not have a built-in ForEach method for IEnumerable<T>
+			// List<T>.ForEach() method. While not part of LINQ, List<T> includes a native List<T>.ForEach(Action<T>) method
 
+			foreach (ExtractionTarget target in (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget))) {
+			    results.Add(target, new List<string>());
+			}
 			AccessDocument source = AccessDocument.Load(inputfile, new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
 			// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Access/Model/AccessOpaqueValue.cs
-			Logger.Log(String.Format("Opened {0} bytes: {1} streams", source.NativeProperties.Length, source.ApplicationStreams.Count));
+			// Logger.Log(String.Format("Opened {0} bytes: {1} streams", source.NativeProperties.Length, source.ApplicationStreams.Count));
+			logs.Add(String.Format("Opened {0} bytes: {1} streams", source.NativeProperties.Length, source.ApplicationStreams.Count));
+
 			// Console.Error.WriteLine(String.Format("Opened {0} {1}", source.NativeProperties.NativeType, source.ApplicationStreams.Count));
 			if (targets.Contains(ExtractionTarget.Modules)) {
 				if (source.VbaProject != null && source.VbaProject.Modules.Count > 0) {
-					Logger.Log(String.Format("{0} Modules:", source.VbaProject.Modules.Count));
+					// Logger.Log(String.Format("{0} Modules:", source.VbaProject.Modules.Count));
 					foreach (AccessVbaModuleInfo module in source.VbaProject.Modules)
-						Logger.Log(module.Source ?? module.SourceLimitation);
+						results[ExtractionTarget.Modules].Add(module.Source ?? module.SourceLimitation);
+						// Logger.Log(module.Source ?? module.SourceLimitation);
 					foreach (AccessVbaReferenceInfo reference in source.VbaProject.References)
-						Logger.Log(String.Format("{0}: {1}", reference.Name, reference.LibraryId));
-				} else {
-					Logger.Log("No Modules");
+						// Logger.Log(String.Format("{0}: {1}", reference.Name, reference.LibraryId));
+						results[ExtractionTarget.Modules].Add(String.Format("{0}: {1}", reference.Name, reference.LibraryId));
+				// } else {
+				//	Logger.Log("No Modules");
 				}
 			}
 			if (targets.Contains(ExtractionTarget.Forms)) {
 				if (source.Forms.Count != 0) {
-					Logger.Log(String.Format("{0} Forms:", source.Forms.Count));
+					// Logger.Log(String.Format("{0} Forms:", source.Forms.Count));
 					foreach (AccessApplicationObject obj in source.Forms) {
-						Logger.Log(String.Format("{0}: {1}", obj.Name, (obj.Definition != null) ? obj.Definition.RecordSource : ""));
+						results[ExtractionTarget.Forms].Add(String.Format("{0}: {1}", obj.Name, (obj.Definition != null) ? obj.Definition.RecordSource : ""));
+
+						// Logger.Log(String.Format("{0}: {1}", obj.Name, (obj.Definition != null) ? obj.Definition.RecordSource : ""));
 						foreach (AccessStorageStream stream in obj.Streams)
-							Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
+							// Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
+							results[ExtractionTarget.Forms].Add(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
+
 					}
-				} else {
-					Logger.Log("No Forms");
+//				} else {
+//					Logger.Log("No Forms");
 				}
 			}
 			if (targets.Contains(ExtractionTarget.Reports)) {
 				if (source.Reports.Count != 0) {
-					Logger.Log(String.Format("{0} Reports:", source.Reports.Count));
+					// Logger.Log(String.Format("{0} Reports:", source.Reports.Count));
 					foreach (AccessApplicationObject obj in source.Reports) {
-
-						Logger.Log(String.Format("Report {0}:", obj.Name));
+						results[ExtractionTarget.Reports].Add(String.Format("Report {0}:", obj.Name));
+	
+						// Logger.Log(String.Format("Report {0}:", obj.Name));
 						foreach (PropertyInfo property in obj.GetType().GetProperties()) {
-							Logger.Log(String.Format("{0}: {1}",
-								property.Name,
-								property.PropertyType.Name));
+							results[ExtractionTarget.Reports].Add(String.Format("{0}: {1}", property.Name, property.PropertyType.Name));
+
+							// Logger.Log(String.Format("{0}: {1}", property.Name, property.PropertyType.Name));
 						}
 						foreach (AccessStorageStream stream in obj.Streams)
-							Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
+							results[ExtractionTarget.Reports].Add(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
+							// Logger.Log(String.Format("{0}: {1} bytes", stream.Path, stream.Payload.GetBytes().Length));
 					}
-				} else {
-					Logger.Log("No Reports");
+				// } else {
+				//	Logger.Log("No Reports");
 				}
 			}
 			if (targets.Contains(ExtractionTarget.Queries)) {
 				if (source.Queries.Count != 0) {
-					Logger.Log(String.Format("{0} Queries:", source.Queries.Count));
+					results[ExtractionTarget.Reports].Add(String.Format("{0} Queries:", source.Queries.Count));
+					// Logger.Log(String.Format("{0} Queries:", source.Queries.Count));
 					foreach (AccessQueryDefinition queryDefinition in source.Queries)
-						Logger.Log(String.Format("Query: {0}\n{1}", queryDefinition.Name, (queryDefinition.HasSql ? queryDefinition.Sql : "SQL unavailable")));
-				} else {
-					Logger.Log("No Queries");
+						results[ExtractionTarget.Reports].Add(String.Format("Query: {0}\n{1}", queryDefinition.Name, (queryDefinition.HasSql ? queryDefinition.Sql : "SQL unavailable")));
+						// Logger.Log(String.Format("Query: {0}\n{1}", queryDefinition.Name, (queryDefinition.HasSql ? queryDefinition.Sql : "SQL unavailable")));
+				// } else {
+				//	Logger.Log("No Queries");
 				}
 			}
+			writeProcessLogs(logs);
+			writeResults(results, targets);
 		}
 
 		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name) {
@@ -154,5 +175,19 @@ namespace Program {
 			values.AddRange((IEnumerable<ExtractionTarget>) Enum.GetValues(typeof(ExtractionTarget)));
 			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
 		}
+
+		public static void writeProcessLogs(List<string> logs){
+			Logger.Log( String.Join(Environment.NewLine, logs));
+
+		}
+		public static void writeResults( Dictionary<ExtractionTarget, List<string>> results, ExtractionTarget[] targets) {
+		
+			foreach (KeyValuePair<ExtractionTarget, List<string>> result in results) {
+						
+				if (targets.Contains(result.Key)) 
+					Logger.Log(result.Value.Count > 0 ? String.Format("{0} {1}:\n{2}", result.Value.Count, result.Key, String.Join(Environment.NewLine, result.Value)) :String.Format( "no {0}" , result.Key ));
+			}
+		}
+
 	}
 }
