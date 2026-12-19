@@ -21,6 +21,10 @@ namespace AccessVBAInspect {
 
 	public class Program {
 
+    private static ExtractionTarget[] targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
+    private static Dictionary<string, List<string>> results = new Dictionary<string, List<string>> {};
+    private static List<string> logs = new List<string>();
+
 		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
 		public static int InspectFiles(FileInfo[] files, ExtractionTarget[] targets) {
 			Console.Error.WriteLine(String.Format(@"{0} Exctacting: {1}", name, String.Join(",", targets.Select(element => element.ToString()).ToList().ToArray())));
@@ -29,7 +33,7 @@ namespace AccessVBAInspect {
 				try {
 					using (AccessDocument source = AccessDocument.Load(file.FullName, new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly })) {
 						if (source is null){
-							Console.Error.WriteLine(String.Format("Source file {0} not read", file.FullName));
+							logs.Add(String.Format("Source file {0} not read", file.FullName));
 							exitCode = 1;
 							continue;
 						}
@@ -43,35 +47,29 @@ namespace AccessVBAInspect {
 		}
 
 		public static int InspectDocument(AccessDocument source, ExtractionTarget[] targets) {
+			foreach (ExtractionTarget target in targets ) {
+				results.Add(target.ToString(), new List<string>());
+			}
+
       if ( targets.Contains(ExtractionTarget.Modules)) {
-        if (source.VbaProject != null && source.VbaProject.Modules.Count > 0) {
-         Console.Error.WriteLine("Modules:" );
+        if (source.VbaProject != null && source.VbaProject.Modules.Count > 0) 
           foreach (AccessVbaModuleInfo module in source.VbaProject.Modules)
-            Console.WriteLine(module.Source ?? module.SourceLimitation);
-        } else {
-          Console.Error.WriteLine("No Modules");
-        }
+            results["Modules"].Add(module.Source ?? module.SourceLimitation);
       }
       if ( targets.Contains(ExtractionTarget.Forms)) {
+        
         if (source.Forms.Count != 0) {        
-          Console.Error.WriteLine("Forms:" );
           foreach (AccessApplicationObject form in source.Forms) {
-            Console.WriteLine($"{form.Name}: {form.Definition?.RecordSource}");
+            results["Forms"].Add($"{form.Name}: {form.Definition?.RecordSource}");
             foreach (AccessStorageStream stream in form.Streams)
-              Console.Error.WriteLine($"{stream.Path}: {stream.Payload.GetBytes().Length} bytes");
+              results["Forms"].Add($"{stream.Path}: {stream.Payload.GetBytes().Length} bytes");
           }
-        } else {
-          Console.Error.WriteLine("No Forms");
         }
       }
       if ( targets.Contains(ExtractionTarget.Queries)) {
-        if (source.Queries.Count != 0 ) {
-          Console.Error.WriteLine("Queries:" );
+        if (source.Queries.Count != 0 ) 
           foreach (AccessQueryDefinition queryDefinition in source.Queries)
-            Console.WriteLine(String.Format("Query: {0}\n{1}", queryDefinition.Name, ((queryDefinition.HasSql)? queryDefinition.Sql : "SQL unavailable")));
-        } else {
-          Console.Error.WriteLine("No Queries");
-        }
+            results["Queries"].Add(String.Format("Query: {0}\n{1}", queryDefinition.Name, ((queryDefinition.HasSql)? queryDefinition.Sql : "SQL unavailable")));
       }
       return 0;
 		}
@@ -96,7 +94,9 @@ namespace AccessVBAInspect {
 			// https://learn.microsoft.com/en-us/dotnet/api/system.commandline.command.setaction?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
       // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.parseresult?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
 			rootCommand.SetAction((ParseResult parseResult) => InspectFiles(parseResult.GetValue(filesArgument)!, parseResult.GetValue(extractOption) ?? new[] { ExtractionTarget.Modules }));
-      Console.Error.WriteLine(String.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
+      logs.Add(String.Format("Status: {0}", ((rootCommand.Parse(args).Invoke()) == 0 ? "Success":"Error")));
+			Logger.writeResults(results, targets.Select(element => element.ToString()).ToList().ToArray());
+			Logger.writeProcessLogs(logs);
       return;
     }
 	}

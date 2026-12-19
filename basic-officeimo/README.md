@@ -1000,6 +1000,9 @@ running the application
 export IMAGE=test-excel
 docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE /app/ExcelVBAInspect macro-enabled_workbook1.xlsm --extract Modules
 ```
+```
+docker run --rm --name $IMAGE -it -w /data -v $(pwd):/data $IMAGE /app/ExcelVBAInspect macro-enabled_workbook1.xlsm --extract Modules
+```
 ```text
 ExcelVBAInspect Extracting: Modules
 Opened /xl/vbaProject.bin: Sheet1,Sheet1 (Sheetname1),ThisWorkbook

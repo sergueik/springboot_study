@@ -72,7 +72,6 @@ namespace Program {
 			ExcelDocument source = ExcelDocument.Load(inputfile, new ExcelLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
 
 			if (targets.Contains(ExtractionTarget.Modules)) {
-				var result = results["Modules"];
 				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Access/Model/AccessOpaqueValue.cs
 				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Excel/ExcelDocument.VbaSource.cs
 				// https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/Vba/OfficeVbaProject.cs
@@ -81,17 +80,14 @@ namespace Program {
 
 				OfficeVbaProject project = source.ReadVbaProject();
 				List<OfficeVbaModule> modules = project.Modules.Where(module => module.Kind == OfficeVbaModuleKind.Document).ToArray().ToList();
-				if (modules.Count > 0) {
+				if (modules.Count > 0)
 					foreach (OfficeVbaModule module in modules)
-						result.Add(module.Source ?? "source not available");
-				}
+						results["Modules"].Add(module.Source ?? "source not available");
 			}
 			if (targets.Contains(ExtractionTarget.Macros)) {
-				var result = results["Macros"];
 				byte[] macros = source.ExtractMacros();
-				if (macros != null) {
-					result.Add(String.Format("Macros: {0}", Encoding.ASCII.GetString(macros)));
-				}
+				if (macros != null)
+					results["Macros"].Add(String.Format("Macros: {0}", Encoding.ASCII.GetString(macros)));
 			}
 			Logger.writeProcessLogs(logs);
 			Logger.writeResults(results, targets.Select(element => element.ToString()).ToList().ToArray());
