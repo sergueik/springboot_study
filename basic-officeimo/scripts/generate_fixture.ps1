@@ -5,23 +5,26 @@ function release {
     [System.Management.Automation.PSReference]$ref,
     [switch]$force
   )
-
   $object = $ref.Value
+
   if ($null -eq $object) {
     return
   }
+
   # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.iscomobject?view=netframework-4.8
-  if (-not [System.Runtime.Interopservices.Marshal]::IsComObject($object)){
+  if (-not [System.Runtime.InteropServices.Marshal]::IsComObject($object)){
     return
   }
-  if (-not ([bool]$PSBoundParameters['force'].IsPresent)) {
-    # decrement the RCW reference count
-    # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.releasecomobject?view=netframework-4.8
-    [System.Runtime.Interopservices.Marshal]::ReleaseComObject($object) | out-null
-  } else {
+
+  if ($force) {
     # release all references to RCW setting reference count to zero
     # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.finalreleasecomobject?view=netframework-4.8
-    [System.Runtime.Interopservices.Marshal]::FinalReleaseComObject($object) | out-null
+    [System.Runtime.InteropServices.Marshal]::FinalReleaseComObject($object) | Out-Null
+  }
+  else {
+    # decrement the RCW reference count
+    # https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshal.releasecomobject?view=netframework-4.8
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($object) | Out-Null
   }
   $object = $null
   Remove-Variable object
@@ -62,13 +65,13 @@ try {
   # https://github.com/OfficeDev/VBA-content/blob/master/VBA/Access-VBA/articles/docmd-runcommand-method-access.md
   $db = $access.CurrentDb()
   # NOTE: potential excepion:
-  #   
-  # create database using Access DoCmd SQL instead of DAO  
+  #
+  # create database using Access DoCmd SQL instead of DAO
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-execute-method-dao
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/recordsetoptionenum-enumeration-dao
   # Exception Calling 'CurrentDb':
   # Eror loading type library / DLL .
-  # Exception from HRESULT: 0x80029C4A (TYPE_E_CANTLOADLIBRARY) 
+  # Exception from HRESULT: 0x80029C4A (TYPE_E_CANTLOADLIBRARY)
   $db.Execute( 'CREATE TABLE FixtureTable ( ID COUNTER CONSTRAINT PK_FixtureTable PRIMARY KEY, FixtureName TEXT(80), FixtureValue LONG )', 128 ) # fail on error
 
   $db.Execute( "INSERT INTO FixtureTable (FixtureName, FixtureValue) VALUES ('Example', 42)",  128 )
@@ -77,7 +80,7 @@ try {
   # https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/database-createquerydef-method-dao
   $query = $db.CreateQueryDef( 'qdfNew', 'SELECT Id, FixtureName, FixtureValue FROM FixtureTable;' )
   # the DAO-clean alternative command is:
-  $doCmd.runSQL(('CREATE VIEW {0} AS SELECT Id, FixtureName, FixtureValue FROM FixtureTable' -f  'qdfNew2'))  
+  $doCmd.runSQL(('CREATE VIEW {0} AS SELECT Id, FixtureName, FixtureValue FROM FixtureTable' -f  'qdfNew2'))
   # Create a form
   # https://learn.microsoft.com/en-us/office/vba/api/access.application.createform
   $form = $access.CreateForm()
