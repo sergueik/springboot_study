@@ -1,6 +1,6 @@
 param (
   [String]$targetpath = '/tmp',
-  [string]$sourcepath = (join-path -path (resolve-path -path '.').path -childpath 'w\WSLSessionManager\bin\Debug'),
+  [string]$sourcepath = (join-path -path (resolve-path -path '.').path -childpath 'wm\Program\bin\Debug'),
   [string[]]$filemask =  @('*.dll','*.exe'),
   [String]$distribution = 'Alpine',
   [switch]$rename
@@ -64,55 +64,53 @@ State            : 1
 $distributions = $registrydata |select-object -expandproperty DistributionName
 if ( -not $distributions.Contains($distribution) ) {
   write-error ('The distribution {0} is not exist on this host ( distributions: {1}' -f $distribution, ($distributions -join ','))
+  exit -2
 }
-$destinationpath = ('\\wsl$\{0}\{1}' -f $distribution , (($targetpath -replace '/', '\' ) -replace '^\\', ''))
-test-path -path  $destinationpath -errorAction silentlycontinue
-get-childitem -path $destinationpath -errorAction silentlycontinue
+$destinationpath = ('\\wsl$\{0}\{1}' -f $distribution, (($targetpath -replace '/', '\' ) -replace '^\\', ''))
+if (-not (test-path -path  $destinationpath -errorAction silentlycontinue )) {
+  write-error ('The path {0} does not exist in distribution {1} on this host' -f $targetpath, $distribution )
+  exit -3
+}
 
-# the following does not work on some builds and should not be relied
-# test-path -path ('\\wsl.localhost\{0}\{1}' -f $distribution , $targetpath ) -errorAction silentlycontinue
-# get-childitem -path ('\\wsl.localhost\{0}\{1}' -f $distribution , $targetpath ) -errorAction silentlycontinue
+# NOTE: the '\\wsl.localhost' prefix does not work on some builds and should not be relied
 
 $files = get-childitem -path (join-path -path $sourcepath -childpath '\*' ) -file -include $filemask
-# write-host ('copying {0} files' -f $files.count )
-# TODO : Get-ChildItem : Cannot convert 'System.Object[]' to the type 'System.String' required by parameter 'Filter'.
-# Specified method is not supported.
-# https://learn.microsoft.com/en-us/windows/win32/shell/consts-enums-flags
-# https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setoperationflags
-# FOF_SILENT 0x0004
-# FOF_RENAMEONCOLLISION 0x0008
-# FOF_NOCONFIRMATION 0x0010
-# FOF_NOCONFIRMMKDIR
-# FOF_NOCOPYSECURITYATTRIBS 0x0800
-# FOF_NOERRORUI 0x0400
+# TODO : Get-ChildItem : Cannot convert 'System.Object[]' to the type 'System.String' required by parameter 'Filter'. Specified method is not supported
+
+
 # NOTE: cannot 
 # $files2 = @()
 $files2 = [System.Collections.Generic.List[Object]]::new()
 if ($files -is [array]) { 
-  $files2.AddRange(( =$files | select-object -property FullName,Name))
+  $files2.AddRange(( $files | select-object -property FullName,Name))
 } else { 
   $files2.Add(($files | select-object -property FullName,Name))
 }
 try {
 
+
   $shell = new-object -comobject 'Shell.Application'
   $destination_namespace = $shell.Namespace($destinationpath)
+
+  # https://learn.microsoft.com/en-us/windows/win32/shell/consts-enums-flags
+  # https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ifileoperation-setoperationflags
+  # FOF_SILENT 0x0004
+  # FOF_RENAMEONCOLLISION 0x0008
+  # FOF_NOCONFIRMATION 0x0010
+  # FOF_NOCONFIRMMKDIR
+  # FOF_NOCOPYSECURITYATTRIBS 0x0800
+  # FOF_NOERRORUI 0x0400
   $flags = 0x0004 -bor 0x0010 -bor 0x0200 -bor 0x0400 -bor 0x0800
   if ($rename) {
     $flags = $flags -bor 0x0008
   }
   write-host ('copying {0} files' -f $files2.count )
-  @(0..($files2.Count - 1) )| foreach-object {
-	$filename = $files2[$_].Name
-	$fullname = $files2[$_].FullName
-    write-host ('Preparing to copy file: "{0}"' -f $fullname )
-  }
   @(0..($files2.Count -1) )| foreach-object {
-	$filename = $files2[$_].Name
-	$fullname = $files2[$_].FullName
-    write-host ('copying file: "{0}"' -f $fullname )
+    $cnt = $_
+    $filename = $files2[$cnt].Name
+    $fullname = $files2[$cnt].FullName
+    write-host ('copying file: "{0}"' -f $filename )
     $destination_namespace.CopyHere($fullname, $flags )
-    write-host '.'
   }
 } finally {
   # NOTE: order matters: perform release the folder namespace before the Shell application
@@ -138,13 +136,14 @@ try {
   do {
     $retry = $false;
     @(0..($files2.Count -1) )| foreach-object {
-	  $filename = $files2[$_].Name
-    	$fullname = $files2[$_].FullName
+      $cnt = $_
+      $filename = $files2[$cnt].Name
+    	$fullname = $files2[$cnt].FullName
       write-host ('Check the {0}' -f $filename )
       if ( -not $destination_namespace.ParseName($filename)) {$retry = $true } };
       if ($retry) {
         start-sleep -millisecond $retry_milliseconds
-    }
+      }
   } while ($retry -and [DateTime]::UtcNow -lt $time_to_complete)
   
 } finally {
@@ -161,22 +160,29 @@ try {
 }
 # confirm
 @(0..($files2.Count -1) )| foreach-object {
-  $filename = $files2[$_].Name
-  $fullname = $files2[$_].FullName
+  $cnt = $_
+  $filename = $files2[$cnt].Name
+  $fullname = $files2[$cnt].FullName
   if ($rename) {
-    $filename = $filename -replace '.([^.]+)$', '*.\$1'
+    # alternatively '\.([^.]+)$', '*.$1'
+    $filename = $filename -replace '.([^.]+)$', '*.$1'
     write-host ("`& {0} -d {1} --exec find {2} -name ""{3}"" -print 2>&1" -f $wsl.source, $distribution, $targetpath, $filename)
     $result = & $wsl.source -d $distribution --exec find $targetpath -name "${filename}" -print 2>&1
   } else {
     write-host ("`& {0} -d {1} --cd {2} --exec ls -1 ""{3}"" 2>&1" -f $wsl.source, $distribution, $targetpath, $filename)
     $result = & $wsl.source -d $distribution --cd $targetpath --exec ls -1 "${filename}" 2>&1
   }
-  # write-output ($result -join [Environment]::newline)
   if ($LASTEXITCODE -eq 0) {
     Write-host ('Confirmed: {0}' -f $filename)
     write-host ( ($result -join [Environment]::NewLine))
   } else {
     Write-Warning ('Not confirmed: {0} ({1})' -f $filename, ($result -join [Environment]::NewLine))
+  }
+  # for debugging
+  if ($rename) {
+	get-childitem -path (join-path -path $destinationpath -childpath '*') -include $filename -errorAction silentlycontinue
+  } else {
+	get-childitem -path (join-path -path $destinationpath -childpath $filename) -errorAction silentlycontinue
   }
 }
 
