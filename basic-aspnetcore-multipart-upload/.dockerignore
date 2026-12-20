@@ -1,0 +1,17 @@
+# Visual Studio workspace
+.vs/
+
+# Build artifacts
+**/bin/
+**/obj/
+
+# Git metadata
+.git/
+
+# User-specific files
+*.user
+*.suo
+
+# Temporary files
+*.tmp
+*.log

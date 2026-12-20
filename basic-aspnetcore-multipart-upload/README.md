@@ -1,9 +1,134 @@
 ### Info
 
 Replica of the [example](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/file-uploads/samples/9.x/FileManagerSample)
-
+put on  final .NET 8 release (8.0.34 on Alpine 3.24 frozen)
 ### Usage
+```
+docker pull mcr.microsoft.com/dotnet/sdk:8.0-alpine
+docker pull mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64
+```
+```sh
+docker build --build-arg APP=App -t app -f Dockerfile.app .
+```
+```text
+Sending build context to Docker daemon  10.53MB
+Step 1/20 : FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
+ ---> 5e56dd94b4c2
+Step 2/20 : WORKDIR /source
+ ---> Using cache
+ ---> c2f65016abdc
+Step 3/20 : ARG APP=App
+ ---> Using cache
+ ---> c6768cd7ea74
+Step 4/20 : COPY example/${APP}/${APP}.csproj ./${APP}/${APP}.csproj
+ ---> Using cache
+ ---> 24ec71c54ffa
+Step 5/20 : RUN dotnet restore ./${APP}/${APP}.csproj --runtime linux-musl-x64
+ ---> Using cache
+ ---> 3bdc6745bb35
+Step 6/20 : COPY example ./
+ ---> Using cache
+ ---> ee588d521a39
+Step 7/20 : WORKDIR /source/${APP}
+ ---> Using cache
+ ---> 8138a38d5b3f
+Step 8/20 : RUN dotnet build -v:minimal -clp:ShowCommandLine > /tmp/build.log 2>&1
+ ---> Running in 097cc9570787
+Removing intermediate container 097cc9570787
+ ---> 6a5842e31142
+Step 9/20 : RUN dotnet build -c Release -o /app
+ ---> Running in 04734da530ec
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  App -> /app/App.dll
 
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.68
+Removing intermediate container 04734da530ec
+ ---> 826915b7fb26
+Step 10/20 : RUN dotnet publish --no-self-contained --runtime linux-musl-x64   --configuration Release --output /app/linux-musl-x64   --no-restore
+ ---> Running in 9a425a71ce76
+  App -> /source/App/bin/Release/net8.0/linux-musl-x64/App.dll
+  App -> /app/linux-musl-x64/
+Removing intermediate container 9a425a71ce76
+ ---> af6d2a7bf0e7
+Step 11/20 : RUN echo > /app/${APP}.runtimeconfig.json '{ "runtimeOptions": { "tfm": "net8.0", "frameworks": [{ "name": "Microsoft.NETCore.App", "version": "8.0.0" }, { "name": "Microsoft.AspNetCore.App", "version": "8.0.0" } ]} }'
+ ---> Running in 3d5a29379ca1
+Removing intermediate container 3d5a29379ca1
+ ---> af7700298730
+Step 12/20 : RUN ls -1 /app
+ ---> Running in fa7a714bc6e1
+App
+App.deps.json
+App.dll
+App.pdb
+App.runtimeconfig.json
+Microsoft.Extensions.DependencyModel.dll
+Microsoft.OpenApi.dll
+Serilog.AspNetCore.dll
+Serilog.Enrichers.Environment.dll
+Serilog.Exceptions.dll
+Serilog.Extensions.Hosting.dll
+Serilog.Extensions.Logging.dll
+Serilog.Formatting.Compact.dll
+Serilog.Settings.Configuration.dll
+Serilog.Sinks.Async.dll
+Serilog.Sinks.Console.dll
+Serilog.Sinks.Debug.dll
+Serilog.Sinks.File.dll
+Serilog.Sinks.PeriodicBatching.dll
+Serilog.Sinks.Seq.dll
+Serilog.dll
+Swashbuckle.AspNetCore.Swagger.dll
+Swashbuckle.AspNetCore.SwaggerGen.dll
+Swashbuckle.AspNetCore.SwaggerUI.dll
+linux-musl-x64
+Removing intermediate container fa7a714bc6e1
+ ---> c146cd8ec444
+Step 13/20 : FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64 AS publish
+ ---> daa8bf33d0f7
+Step 14/20 : ARG APP=App
+ ---> Using cache
+ ---> fa31fa107b24
+Step 15/20 : ENV APP=$APP
+ ---> Using cache
+ ---> 7cfdd6bc2757
+Step 16/20 : WORKDIR /app
+ ---> Using cache
+ ---> 3f7472ebd492
+Step 17/20 : COPY --from=build /app .
+ ---> Using cache
+ ---> 1d831b4b0a70
+Step 18/20 : COPY --from=build /tmp/build.log .
+ ---> 5c1e9e32b9ce
+Step 19/20 : ENTRYPOINT ["sh", "-c", "/app/${APP} \"$@\"", "--"]
+ ---> Running in b9f0fa2ed52f
+Removing intermediate container b9f0fa2ed52f
+ ---> 7c80a581eed9
+Step 20/20 : CMD ["--help"]
+ ---> Running in 8095e8f4437c
+Removing intermediate container 8095e8f4437c
+ ---> 170648887dbb
+Successfully built 170648887dbb
+Successfully tagged app:latest
+```
+
+```sh
+docker run --rm --name app -it -p 8080:8080 app
+```
+```text
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+```
 ```sh
 curl -I http://$(docker-machine ip default):8080
 ```
@@ -259,6 +384,19 @@ Swashbuckle.AspNetCore.SwaggerGen.dll
 Swashbuckle.AspNetCore.SwaggerUI.dll
 build.log
 ```
+
+if trying to create an image while Visual Studio is running:
+
+```
+time="2026-12-20T13:00:07-05:00" level=error msg="Can't add file \\\\?\\C:\\developer\\sergueik\\springboot_study\\basic-aspnetcore-multipart-upload\\example\\.vs\\basic-aspnetcore-multipart-upload\\FileContentIndex\\c4ddb2ee-5716-4435-9053-273668a4479e.vsidx to tar: open \\\\?\\C:\\developer\\sergueik\\springboot_study\\basic-aspnetcore-multipart-upload\\example\\.vs\\basic-aspnetcore-multipart-upload\\FileContentIndex\\c4ddb2ee-5716-4435-9053-273668a4479e.vsidx: The process cannot access the file because it is being used by another process."
+time="2026-12-20T13:00:07-05:00" level=error msg="Can't add file \\\\?\\C:\\developer\\sergueik\\springboot_study\\basic-aspnetcore-multipart-upload\\example\\.vs\\basic-aspnetcore-multipart-upload\\v18 to tar: archive/tar: missed writing 26441 bytes"
+... truncated: more of the kind possible
+time="2026-12-20T13:00:18-05:00" level=error msg="Can't close tar writer: archive/tar: missed writing 26441 bytes"
+Sending build context to Docker daemon  25.09kB
+Error response from daemon: Error processing tar file(exit status 1): unexpected EOF
+
+```
+
 
 ### See Also
  * [AspNetCore multipart upload file helper](https://github.com/chikien276/MultipartHelper)

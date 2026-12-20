@@ -4,68 +4,53 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
 
-namespace FileManagerSample.Controllers
-{
+namespace FileManagerSample.Controllers {
     [ApiController]
     [Route("controller")]
-    public class FileController : ControllerBase
-    {
-        public const int BufferSize = 16 * 1024 * 1024; // 16 MB buffer size
+    public class FileController : ControllerBase {
+        public const int BufferSize = 16 * 1024 * 1024;
         public const string UploadFilePath = "file-upload.dat";
 
-        private readonly ILogger<FileController> _logger;
-        private readonly FileManagerService _fileManager;
+        private readonly ILogger<FileController> logger;
+        private readonly FileManagerService fileManager;
 
-        public FileController(
-            ILogger<FileController> logger,
-            FileManagerService fileManager)
-        {
-            _logger = logger;
-            _fileManager = fileManager;
+        public FileController(  ILogger<FileController> logger, FileManagerService fileManager) {
+            this.logger = logger;
+            this.fileManager = fileManager;
         }
 
         [HttpPost]
         [Route("multipart")]
-        public async Task<IActionResult> UploadMultipartReader()
-        {
+        public async Task<IActionResult> UploadMultipartReader() {
             if (!Request.ContentType?.StartsWith("multipart/form-data") ?? true)
-            {
-                return BadRequest("The request does not contain valid multipart form data.");
-            }
+                return BadRequest("expect multipart form data content type");
 
             var boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(Request.ContentType).Boundary).Value;
             if (string.IsNullOrWhiteSpace(boundary))
-            {
-                return BadRequest("Missing boundary in multipart form data.");
-            }
+                return BadRequest("Missing multipart form data boundary");
 
             var cancellationToken = HttpContext.RequestAborted;
-            var filePath = await _fileManager.SaveViaMultipartReaderAsync(boundary, Request.Body, cancellationToken);
+            var filePath = await this.fileManager.SaveViaMultipartReaderAsync(boundary, Request.Body, cancellationToken);
             return Ok("Saved file at " + filePath);
         }
 
+        // unused
         [HttpPost]
         [Route("pipe")]
-        public async Task<IActionResult> UploadPipeReader()
-        {
+        public async Task<IActionResult> UploadPipeReader() {
             if (!Request.HasFormContentType)
-            {
-                return BadRequest("The request does not contain a valid form.");
-            }
-
+                 return BadRequest("invalid request content type");
+ 
             var cancellationToken = HttpContext.RequestAborted;
-            var filePath = await _fileManager.SaveViaPipeReaderAsync(Request.BodyReader, cancellationToken);
+            var filePath = await this.fileManager.SaveViaPipeReaderAsync(Request.BodyReader, cancellationToken);
             return Ok("Saved file at " + filePath);
         }
 
         [HttpPost]
         [Route("form")]
-        public async Task<IActionResult> ReadForms()
-        {
+        public async Task<IActionResult> ReadForms() {
             if (!Request.HasFormContentType)
-            {
-                return BadRequest("The request does not contain a valid form.");
-            }
+                return BadRequest("invalid request content type");
 
             var cancellationToken = HttpContext.RequestAborted;
             var formFeature = Request.HttpContext.Features.GetRequiredFeature<IFormFeature>();

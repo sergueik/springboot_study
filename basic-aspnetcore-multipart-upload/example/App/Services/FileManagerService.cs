@@ -4,23 +4,19 @@ using System.IO.Pipelines;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Net.Http.Headers;
 using System.Diagnostics;
+using Serilog.Context;
 
-namespace FileManagerSample.Services
-{
-    public class FileManagerService
-    {
-        private const int BufferSize = 16 * 1024 * 1024; // 16 MB buffer size
+namespace FileManagerSample.Services {
+    public class FileManagerService {
+        private const int BufferSize = 16 * 1024 * 1024;
         private const string UploadFilePath = "file-upload.dat";
+        private readonly ILogger<FileManagerService> logger;
 
-        private readonly ILogger<FileManagerService> _logger;
-
-        public FileManagerService(ILogger<FileManagerService> logger)
-        {
-            _logger = logger;
+        public FileManagerService(ILogger<FileManagerService> logger){
+            this.logger = logger;
         }
 
-        public async Task<string> SaveViaMultipartReaderAsync(string boundary, Stream contentStream, CancellationToken cancellationToken)
-        {
+        public async Task<string> SaveViaMultipartReaderAsync(string boundary, Stream contentStream, CancellationToken cancellationToken) {
             string targetFilePath = Path.Combine(Directory.GetCurrentDirectory(), UploadFilePath);
             CheckAndRemoveLocalFile(targetFilePath);
 
@@ -37,43 +33,36 @@ namespace FileManagerSample.Services
             long totalBytesRead = 0;
 
             // Process each section in the multipart body
-            while ((section = await reader.ReadNextSectionAsync(cancellationToken)) != null)
-            {
+            while ((section = await reader.ReadNextSectionAsync(cancellationToken)) != null) {
                 // Check if the section is a file
                 var contentDisposition = section.GetContentDispositionHeader();
-                if (contentDisposition != null && contentDisposition.IsFileDisposition())
-                {
-                    _logger.LogInformation($"Processing file: {contentDisposition.FileName.Value}");
+                if (contentDisposition != null && contentDisposition.IsFileDisposition()) {
+                    this.logger.LogInformation(String.Format("Processing file: {0}", contentDisposition.FileName.Value));
 
                     // Write the file content to the target file
                     await section.Body.CopyToAsync(outputFileStream, cancellationToken);
                     totalBytesRead += section.Body.Length;
-                }
-                else if (contentDisposition != null && contentDisposition.IsFormDisposition())
-                {
+                } else if (contentDisposition != null && contentDisposition.IsFormDisposition()) {
                     // Handle metadata (form fields)
                     string key = contentDisposition.Name.Value!;
                     using var streamReader = new StreamReader(section.Body);
                     string value = await streamReader.ReadToEndAsync(cancellationToken);
-                    _logger.LogInformation($"Received metadata: {key} = {value}");
+                    this.logger.LogInformation(String.Format("Received metadata: {0} = 1}",key,value));
                 }
             }
 
-            _logger.LogInformation($"File upload completed (via multipart). Total bytes read: {totalBytesRead} bytes.");
+            using (LogContext.PushProperty("CustomProperty", "multipart"))
+              this.logger.LogInformation( "Upload completed: {Bytes} bytes.", totalBytesRead);
             return targetFilePath;
         }
 
-        private void CheckAndRemoveLocalFile(string filePath)
-        {
-            if (File.Exists(filePath))
-            {
+        private void CheckAndRemoveLocalFile(string filePath) {
+            if (File.Exists(filePath)) {
                 File.Delete(filePath);
-                _logger.LogDebug($"Removed existing output file: {filePath}");
+                this.logger.LogDebug(String.Format("Removed existing output file: {0}", filePath));
             }
         }
-
-        public async Task<string?> SaveViaPipeReaderAsync(PipeReader contentReader, CancellationToken cancellationToken)
-        {
+        public async Task<string?> SaveViaPipeReaderAsync(PipeReader contentReader, CancellationToken cancellationToken) {
             string targetFilePath = Path.Combine(Directory.GetCurrentDirectory(), UploadFilePath);
             CheckAndRemoveLocalFile(targetFilePath);
             long totalBytesRead = 0;
@@ -86,25 +75,21 @@ namespace FileManagerSample.Services
                 bufferSize: BufferSize,
                 useAsync: true);
 
-            while (true)
-            {
+            while (true) {
                 var readResult = await contentReader.ReadAsync();
                 var buffer = readResult.Buffer;
 
-                foreach (var memory in buffer)
-                {
+                foreach (var memory in buffer) {
                     await outputFileStream.WriteAsync(memory);
                     totalBytesRead += memory.Length;
                 }
                 contentReader.AdvanceTo(buffer.End);
 
                 if (readResult.IsCompleted)
-                {
                     break;
-                }
             }
-
-            _logger.LogInformation($"File upload completed (via pipeReader). Total bytes read: {totalBytesRead} bytes.");
+            using (LogContext.PushProperty("CustomProperty", "pipeReader"))
+              this.logger.LogInformation( "Upload completed: {Bytes} bytes.", totalBytesRead);
             return targetFilePath;
         }
     }
