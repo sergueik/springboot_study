@@ -232,7 +232,10 @@ curl -skLo ~/Downloads/serilog.formatting.compact.1.1.0.nupkg  https://globalcdn
 curl -skLo ~/Downloads/serilog.extensions.logging.11.0.1.nupkg https://globalcdn.nuget.org/packages/serilog.extensions.logging.11.0.1.nupkg?packageVersion=11.0.1
 curl -skLo ~/Downloads/serilog.extensions.hosting.5.0.1.nupkg  https://globalcdn.nuget.org/packages/serilog.extensions.hosting.5.0.1.nupkg?packageVersion=5.0.1
 curl -skLo ~/Downloads/serilog.2.10.0.nupkg  https://globalcdn.nuget.org/packages/serilog.2.10.0.nupkg?packageVersion=2.10.0
+curl -skLo ~/Downloads/microsoft.extensions.dependencymodel.3.0.0.nupkg https://globalcdn.nuget.org/packages/microsoft.extensions.dependencymodel.3.0.0.nupkg?packageVersion=3.0.0
 ```
+
+
 ```sh
 unzip -ql ~/Downloads/serilog.aspnetcore.6.1.0.nupkg
 unzip -ql ~/Downloads/serilog.sinks.console.4.1.0.nupkg
@@ -243,18 +246,29 @@ unzip -ql ~/Downloads/serilog.formatting.compact.1.1.0.nupkg
 unzip -ql ~/Downloads/serilog.extensions.logging.11.0.1.nupkg
 unzip -ql ~/Downloads/serilog.extensions.hosting.5.0.1.nupkg
 unzip -ql ~/Downloads/serilog.2.10.0.nupkg
+unzip -ql ~/Downloads/microsoft.extensions.dependencymodel.3.0.0.nupkg 
 ```
 
 ```sh
-unzip -qj ~/Downloads/serilog.aspnetcore.6.1.0.nupkg lib/net5.0/Serilog.AspNetCore.dll
-unzip -qj ~/Downloads/serilog.sinks.console.4.1.0.nupkg lib/net5.0/Serilog.Sinks.Console.dll
-unzip -qj ~/Downloads/serilog.sinks.file.5.0.0.nupkg lib/net5.0/Serilog.Sinks.File.dll
+unzip -qj ~/Downloads/serilog.aspnetcore.6.1.0.nupkg lib/netstandard2.0/Serilog.AspNetCore.dll
+unzip -qj ~/Downloads/serilog.sinks.console.4.1.0.nupkg lib/netstandard2.0/Serilog.Sinks.Console.dll
+unzip -qj ~/Downloads/serilog.sinks.file.5.0.0.nupkg lib/netstandard2.0/Serilog.Sinks.File.dll
 unzip -qj ~/Downloads/serilog.sinks.debug.2.0.0.nupkg lib/netstandard2.1/Serilog.Sinks.Debug.dll
 unzip -qj ~/Downloads/serilog.settings.configuration.3.4.0.nupkg lib/netstandard2.0/Serilog.Settings.Configuration.dll
 unzip -qj ~/Downloads/serilog.formatting.compact.1.1.0.nupkg lib/netstandard2.0/Serilog.Formatting.Compact.dll
 unzip -qj ~/Downloads/serilog.extensions.logging.11.0.1.nupkg lib/netstandard2.1/Serilog.Extensions.Logging.dll
 unzip -qj ~/Downloads/serilog.extensions.hosting.5.0.1.nupkg lib/netstandard2.1/Serilog.Extensions.Hosting.dll
 unzip -qj ~/Downloads/serilog.2.10.0.nupkg lib/netstandard2.1/Serilog.dll
+unzip -qj ~/Downloads/microsoft.extensions.dependencymodel.3.0.0.nupkg lib/netstandard2.0/Microsoft.Extensions.DependencyModel.dll
+```
+
+### Troubleshooting
+
+```
+Unhandled exception. System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Extensions.Logging.Abstractions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'. The system cannot find the file specified.
+
+File name: 'Microsoft.Extensions.Logging.Abstractions, Version=11.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'
+   at Serilog.SerilogHostBuilderExtensions.<>c__DisplayClass3_1.<UseSerilog>b__3(IServiceProvider services)
 ```
 ### See Also
 

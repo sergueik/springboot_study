@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 using System.IO.Pipelines;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Net.Http.Headers;
-using Serilog.Context;
+// using Serilog.Context;
 using System.Linq;
 
 namespace FileManagerSample.Services {
@@ -54,7 +54,7 @@ namespace FileManagerSample.Services {
                 }
             }
 
-            using (LogContext.PushProperty("CustomProperty", "multipart"))
+            // using (LogContext.PushProperty("CustomProperty", "multipart"))
               this.logger.LogInformation( "Upload completed: {Bytes} bytes.", totalBytesRead);
             return targetFilePath;
         }
@@ -91,7 +91,7 @@ namespace FileManagerSample.Services {
                 if (readResult.IsCompleted)
                     break;
             }
-            using (LogContext.PushProperty("CustomProperty", "pipeReader"))
+            // using (LogContext.PushProperty("CustomProperty", "pipeReader"))
               this.logger.LogInformation( "Upload completed: {Bytes} bytes.", totalBytesRead);
             return targetFilePath;
         }

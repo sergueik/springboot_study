@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Net.Http.Headers;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using Serilog;
+// using Serilog;
 
 namespace App {
 
@@ -29,6 +29,7 @@ namespace App {
           //      options.MultipartBodyLengthLimit = 10L * 1024 * 1024 ; // 10 MB
           //  });
             builder.Services.AddControllers();
+	    /*
             builder.Host.UseSerilog((ctx, loggerConfiguration) =>  {
                 loggerConfiguration
                     .ReadFrom.Configuration(ctx.Configuration)
@@ -43,6 +44,7 @@ namespace App {
                 loggerConfiguration.Enrich.WithProperty("DebuggerAttached", Debugger.IsAttached);
 #endif
             });
+	    */
             builder.Services.AddLogging();
 
             var app = builder.Build();
