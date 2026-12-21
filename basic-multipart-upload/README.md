@@ -15,14 +15,14 @@ combined with __Multi-part File Upload via AngularJS__ through `$http.post` and 
 
 ### Usage
 
-![Initial](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload.png)
+![Initial](screenshots/capture-upload.png)
 
 <br/>	
 
-![Selecting Files](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload2.png)
+![Selecting Files](screenshots/capture-upload2.png)
 
 <br/>
-![After Upload](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload3.png)
+![After Upload](screenshots/capture-upload3.png)
 
 ### More Usage
 
@@ -99,15 +99,15 @@ NOTE: the `downloadFile` method is still using `javax.servlet.http.HttpServletRe
 
 * About to Upload Additional Files Linux
 
-![Uploading Additional Files Linux](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload4.png)
+![Uploading Additional Files Linux](screenshots/capture-upload4.png)
 
 * Selecting Files Linux
 
-![Selecting Files Linux](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload5.png)
+![Selecting Files Linux](screenshots/capture-upload5.png)
 
 * Starting Upload Files
 
-![Starting Upload Files](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload6.png)
+![Starting Upload Files](screenshots/capture-upload6.png)
 
 The application will log details to console:
 
@@ -124,12 +124,12 @@ The application will log details to console:
 
 * Showing Newly Uploaded Files
 
-![Showing Newly Uploaded Files](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload7.png)
+![Showing Newly Uploaded Files](screenshots/capture-upload7.png)
 
 
 * Developer Console
 
-![Debug Information During Files Upload](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload-developer-console.png)
+![Debug Information During Files Upload](screenshots/capture-upload-developer-console.png)
 
 ### Upload Multiple Files
 
@@ -145,7 +145,7 @@ for i in $(seq 1 1 10) ; do echo "data $i" >  "test${i}.txt"; done
 ```
 * use legacy page with repeated "files" input for multple files
 
-![Mutlple Files](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-legacy-upload-files.png)
+![Mutlple Files](screenshots/capture-legacy-upload-files.png)
 
 After page is  submitted the result is displayed:
 ```json
@@ -179,11 +179,11 @@ After page is  submitted the result is displayed:
 
 * use Angular page to pass multiple file arguments (still work in progress):
 
-![Mutlple Files](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-upload-files.png)
+![Multiple Files](screenshots/capture-upload-files.png)
 
 the page will show the backend response
 
-![Mutlple Files](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/capture-drag-and-drop-upload-files.png)
+![Multiple Files](screenshots/capture-drag-and-drop-upload-files.png)
 
 the console log will show
 
@@ -302,11 +302,11 @@ for SpringBoot `3.1.5`
 
 * with template based upload page (instead of a static one) one can inject inputs that can be set by the backend and provide addirional "test inputs" enabled by page when run in test:
 
-![Initial](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/apture-debug-true.png)
+![Initial](screenshots/apture-debug-true.png)
 
 vs.
 
-![Initial](https://github.com/sergueik/springboot_study/blob/master/basic-multipart-upload/screenshots/apture-debug-false.png)
+![Initial](screenshots/apture-debug-false.png)
 
 
 ### NOTE

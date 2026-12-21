@@ -54,6 +54,7 @@ namespace FileManagerSample.Controllers {
                 return BadRequest("invalid request content type");
             this.logger.LogInformation("Received form data: foo = {Foo}, file = {FileName}", foo, file.FileName);
             var cancellationToken = HttpContext.RequestAborted;
+	    // NOTE: warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
             // redundant
             // var formFeature = Request.HttpContext.Features.GetRequiredFeature<IFormFeature>();
             // await formFeature.ReadFormAsync(cancellationToken);
