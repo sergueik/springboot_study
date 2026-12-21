@@ -1,10 +1,13 @@
-
+global using System.IO;
+global using System.Threading.Tasks;
+using System;
+using System.Threading;
 using Microsoft.Extensions.Logging;
 using System.IO.Pipelines;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Net.Http.Headers;
-using System.Diagnostics;
 using Serilog.Context;
+using System.Linq;
 
 namespace FileManagerSample.Services {
     public class FileManagerService {

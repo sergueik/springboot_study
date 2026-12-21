@@ -1,10 +1,12 @@
-using System.Diagnostics;
+using System;
+using System.Threading;
+using System.Linq;
 using FileManagerSample.Services;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.Net.Http.Headers;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Net.Http.Headers;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
@@ -22,10 +24,10 @@ namespace App {
                 options.Limits.KeepAliveTimeout = TimeSpan.FromMinutes(10);
                 options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(10);
             });
-
-            builder.Services.Configure<FormOptions>(options => {
-                options.MultipartBodyLengthLimit = 10L * 1024 * 1024 ; // 10 MB
-            });
+// TODO: error CS1660: Cannot convert lambda expression to type 'IConfiguration' because it is not a delegate type
+          //  builder.Services.Configure<FormOptions>(options => {
+          //      options.MultipartBodyLengthLimit = 10L * 1024 * 1024 ; // 10 MB
+          //  });
             builder.Services.AddControllers();
             builder.Host.UseSerilog((ctx, loggerConfiguration) =>  {
                 loggerConfiguration
@@ -34,7 +36,7 @@ namespace App {
                     .Enrich.WithProperty("ApplicationName", typeof(Program).Assembly.GetName().Name)
                     .Enrich.WithProperty("Environment", ctx.HostingEnvironment)
                 .Enrich.WithProperty("CustomProperty", "My Custom Property")
-                    .WriteTo.Console(outputTemplate: @"[{Timestamp:HH:mm:ss} {Level:u3}][ ApplicatioName: ""{ApplicationName}"" CustomProperty: ""{CustomProperty}""] {Message:lj} {NewLine}{Exception}")
+                    .WriteTo.Console(outputTemplate: @"[{Timestamp:HH:mm:ss} {Level:u3}][ ApplicatioName: ""{ApplicationName}"" CustomProperty: ""{CustomProperty}""] {SourceContext} {Message:lj} {NewLine}{Exception}")
                     .MinimumLevel.Debug();
 
 #if DEBUG

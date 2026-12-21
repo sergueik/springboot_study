@@ -107,7 +107,7 @@ docker run --rm --name app -it -p 8080:8080 app
 
 ```sh
 dd if=/dev/urandom of=test.bin bs=1K count=10
-curl  -X POST http://$(docker-machine ip default):8080/controller/form?foo=bar -F "file=@test.bin"
+curl -X POST http://$(docker-machine ip default):8080/controller/form?foo=bar -F "file=@test.bin"
 ```
 response:
 ```text
@@ -116,26 +116,31 @@ Saved file at test.bin. The query argument: bar
 container log:
 
 ```text
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Attempting to validate the bound parameter 'foo' of type 'System.String' ...
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Done attempting to validate the bound parameter 'foo' of type 'System.String'.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' ...
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Done attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
-...
-[03:24:38 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Received form data: foo = bar, file = test.bin
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] No information found on request to perform content negotiation.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Attempting to select the first formatter in the output formatters list which can write the result.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter' and content type 'text/plain' to write the response.
-[03:24:38 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Executing OkObjectResult, writing value of type 'System.String'.
-[03:24:38 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Executed action FileManagerSample.Controllers.FileController.ReadForms (App) in 166.0453ms
-[03:24:38 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Executed endpoint 'FileManagerSample.Controllers.FileController.ReadForms (App)'
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Connection id "0HNQV27OL0P7A" completed keep alive response.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Connection id "0HNQV27OL0P7A" received FIN.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Connection id "0HNQV27OL0P7A" sending FIN because: "The Socket transport's send loop completed gracefully."
-[03:24:38 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Request finished HTTP/1.1 POST http://192.168.99.103:8080/controller/form?foo=bar - 200 null text/plain; charset=utf-8 394.8853ms
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Connection id "0HNQV27OL0P7A" disconnecting.
-[03:24:38 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Connection id "0HNQV27OL0P7A" stopped.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to bind parameter 'foo' of type 'System.String'.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Attempting to validate the bound parameter 'foo' of type 'System.String' ...
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to validate the bound parameter 'foo' of type 'System.String'.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' ...
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinder Attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' using the name '' in request data ...
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinder Done attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Attempting to validate the bound parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' ...
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to validate the bound parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
+[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] FileManagerSample.Controllers.FileController Received form data: foo = bar, file = test.bin
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector No information found on request to perform content negotiation.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector Attempting to select the first formatter in the output formatters list which can write the result.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter' and content type 'text/plain' to write the response.
+[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor Executing OkObjectResult, writing value of type 'System.String'.
+[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker Executed action FileManagerSample.Controllers.FileController.ReadForms (App) in 203.4989ms
+[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Routing.EndpointMiddleware Executed endpoint 'FileManagerSample.Controllers.FileController.ReadForms (App)'
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Connections Connection id "0HNQV3HLHMFNK" completed keep alive response.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets Connection id "0HNQV3HLHMFNK" received FIN.
+[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Hosting.Diagnostics Request finished HTTP/1.1 POST http://192.168.99.103:8080/controller/form?foo=bar - 200 null text/plain; charset=utf-8 440.1277ms
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Connections Connection id "0HNQV3HLHMFNK" disconnecting.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Connections Connection id "0HNQV3HLHMFNK" stopped.
+[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets Connection id "0HNQV3HLHMFNK" sending FIN because: "The Socket transport's send loop completed gracefully."
+
 ```
 
 for browser driven testing use [multipart Java example](https://github.com/sergueik/springboot_study/tree/master/basic-multipart-upload)
@@ -209,6 +214,47 @@ along with the
 
     <button type="submit">Upload</button>
 </form>
+```
+
+
+#### Compact Build
+
+/reference:/root/.nuget/packages/serilog/2.10.0/lib/netstandard2.1/Serilog.dll 
+
+
+```
+curl -skLo ~/Downloads/serilog.aspnetcore.6.1.0.nupkg https://globalcdn.nuget.org/packages/serilog.aspnetcore.6.1.0.nupkg?packageVersion=6.1.0
+curl -skLo ~/Downloads/serilog.sinks.console.4.1.0.nupkg https://globalcdn.nuget.org/packages/serilog.sinks.console.4.1.0.nupkg?packageVersion=4.1.0
+curl -skLo ~/Downloads/serilog.sinks.file.5.0.0.nupkg https://globalcdn.nuget.org/packages/serilog.sinks.file.5.0.0.nupkg?packageVersion=5.0.0
+curl -skLo ~/Downloads/serilog.sinks.debug.2.0.0.nupkg https://globalcdn.nuget.org/packages/serilog.sinks.debug.2.0.0.nupkg?packageVersion=2.0.0
+curl -skLo ~/Downloads/serilog.settings.configuration.3.4.0.nupkg https://globalcdn.nuget.org/packages/serilog.settings.configuration.3.4.0.nupkg?packageVersion=3.4.0
+curl -skLo ~/Downloads/serilog.formatting.compact.1.1.0.nupkg  https://globalcdn.nuget.org/packages/serilog.formatting.compact.1.1.0.nupkg?packageVersion=1.1.0
+curl -skLo ~/Downloads/serilog.extensions.logging.11.0.1.nupkg https://globalcdn.nuget.org/packages/serilog.extensions.logging.11.0.1.nupkg?packageVersion=11.0.1
+curl -skLo ~/Downloads/serilog.extensions.hosting.5.0.1.nupkg  https://globalcdn.nuget.org/packages/serilog.extensions.hosting.5.0.1.nupkg?packageVersion=5.0.1
+curl -skLo ~/Downloads/serilog.2.10.0.nupkg  https://globalcdn.nuget.org/packages/serilog.2.10.0.nupkg?packageVersion=2.10.0
+```
+```sh
+unzip -ql ~/Downloads/serilog.aspnetcore.6.1.0.nupkg
+unzip -ql ~/Downloads/serilog.sinks.console.4.1.0.nupkg
+unzip -ql ~/Downloads/serilog.sinks.file.5.0.0.nupkg
+unzip -ql ~/Downloads/serilog.sinks.debug.2.0.0.nupkg
+unzip -ql ~/Downloads/serilog.settings.configuration.3.4.0.nupkg
+unzip -ql ~/Downloads/serilog.formatting.compact.1.1.0.nupkg
+unzip -ql ~/Downloads/serilog.extensions.logging.11.0.1.nupkg
+unzip -ql ~/Downloads/serilog.extensions.hosting.5.0.1.nupkg
+unzip -ql ~/Downloads/serilog.2.10.0.nupkg
+```
+
+```sh
+unzip -qj ~/Downloads/serilog.aspnetcore.6.1.0.nupkg lib/net5.0/Serilog.AspNetCore.dll
+unzip -qj ~/Downloads/serilog.sinks.console.4.1.0.nupkg lib/net5.0/Serilog.Sinks.Console.dll
+unzip -qj ~/Downloads/serilog.sinks.file.5.0.0.nupkg lib/net5.0/Serilog.Sinks.File.dll
+unzip -qj ~/Downloads/serilog.sinks.debug.2.0.0.nupkg lib/netstandard2.1/Serilog.Sinks.Debug.dll
+unzip -qj ~/Downloads/serilog.settings.configuration.3.4.0.nupkg lib/netstandard2.0/Serilog.Settings.Configuration.dll
+unzip -qj ~/Downloads/serilog.formatting.compact.1.1.0.nupkg lib/netstandard2.0/Serilog.Formatting.Compact.dll
+unzip -qj ~/Downloads/serilog.extensions.logging.11.0.1.nupkg lib/netstandard2.1/Serilog.Extensions.Logging.dll
+unzip -qj ~/Downloads/serilog.extensions.hosting.5.0.1.nupkg lib/netstandard2.1/Serilog.Extensions.Hosting.dll
+unzip -qj ~/Downloads/serilog.2.10.0.nupkg lib/netstandard2.1/Serilog.dll
 ```
 ### See Also
 

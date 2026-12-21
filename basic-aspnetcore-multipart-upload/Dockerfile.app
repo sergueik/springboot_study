@@ -12,7 +12,7 @@ RUN dotnet publish --no-self-contained --runtime linux-musl-x64 \
   --no-restore
 RUN echo > /app/${APP}.runtimeconfig.json '{ "runtimeOptions": { "tfm": "net8.0", "frameworks": [{ "name": "Microsoft.NETCore.App", "version": "8.0.0" }, { "name": "Microsoft.AspNetCore.App", "version": "8.0.0" } ]} }'
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64 AS publish
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64 AS runtime
 ARG APP=App
 ENV APP=$APP
 WORKDIR /app
