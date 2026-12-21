@@ -8,7 +8,6 @@ RUN cd /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0 && cp
  mscorlib.dll  \
  System.Collections.dll  \
  System.Console.dll  \
- System.Data.dll  \
  System.dll  \
  System.IO.dll  \
  System.IO.Compression.dll \
