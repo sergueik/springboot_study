@@ -192,7 +192,7 @@ info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
 info: Microsoft.AspNetCore.Server.Kestrel[32]
       Connection id "0HNQUMEAB010S", Request id "0HNQUMEAB010S:00000001": the application completed without reading the entire request body.
 ```
-```
+```sh
 curl -H "Content-Type: multipart/form-data" -X POST http://$(docker-machine ip default):8080/minimal/multipart -T README.md
 ```
 response:
@@ -309,14 +309,13 @@ info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
 ```
 
 ```sh
-curl  -X POST http://$(docker-machine ip default):8080/minimal/multipart -F "
-file=@test.bin
+curl  -X POST http://$(docker-machine ip default):8080/minimal/multipart -F "file=@test.bin
 ```
 response:
 ```
 "Saved file at /app/file-upload.dat"
 ```
-console log:
+container log:
 ```
 info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
       Request starting HTTP/1.1 POST http://192.168.99.101:8080/minimal/multipart - multipart/form-data;+boundary=------------------------45b20130d4c0c47b 10440
@@ -334,6 +333,21 @@ info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
       Executed endpoint 'HTTP: POST minimal/multipart'
 info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
       Request finished HTTP/1.1 POST http://192.168.99.101:8080/minimal/multipart - 200 - application/json;+charset=utf-8 80.7758ms
+```
+parameter binding through ASP.NET Core's endpoint/model-binding infrastructure:
+
+```sh
+curl  -X POST http://$(docker-machine ip default):8080/controller/form?foo=bar -F "file=@test.bin"
+```
+response:
+```text
+Saved file at test.bin
+
+```
+container log:
+
+```
+[02:09:42 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Received form data: foo = bar, file = test.bin
 ```
 ### Troubleshooting
 ```sh
@@ -386,8 +400,10 @@ build.log
 ```
 
 if trying to create an image while Visual Studio is running:
-
+```sh
+docker build --build-arg APP=App -t app -f Dockerfile.app .
 ```
+```log
 time="2026-12-20T13:00:07-05:00" level=error msg="Can't add file \\\\?\\C:\\developer\\sergueik\\springboot_study\\basic-aspnetcore-multipart-upload\\example\\.vs\\basic-aspnetcore-multipart-upload\\FileContentIndex\\c4ddb2ee-5716-4435-9053-273668a4479e.vsidx to tar: open \\\\?\\C:\\developer\\sergueik\\springboot_study\\basic-aspnetcore-multipart-upload\\example\\.vs\\basic-aspnetcore-multipart-upload\\FileContentIndex\\c4ddb2ee-5716-4435-9053-273668a4479e.vsidx: The process cannot access the file because it is being used by another process."
 time="2026-12-20T13:00:07-05:00" level=error msg="Can't add file \\\\?\\C:\\developer\\sergueik\\springboot_study\\basic-aspnetcore-multipart-upload\\example\\.vs\\basic-aspnetcore-multipart-upload\\v18 to tar: archive/tar: missed writing 26441 bytes"
 ... truncated: more of the kind possible

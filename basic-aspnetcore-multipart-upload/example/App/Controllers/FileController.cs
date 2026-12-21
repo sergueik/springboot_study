@@ -1,5 +1,6 @@
 using FileManagerSample.Services;
 using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
@@ -48,16 +49,20 @@ namespace FileManagerSample.Controllers {
 
         [HttpPost]
         [Route("form")]
-        public async Task<IActionResult> ReadForms() {
+        public async Task<IActionResult> ReadForms([FromQuery] string foo,  [FromForm] IFormFile file) {
             if (!Request.HasFormContentType)
                 return BadRequest("invalid request content type");
-
+            this.logger.LogInformation("Received form data: foo = {Foo}, file = {FileName}", foo, file.FileName);
             var cancellationToken = HttpContext.RequestAborted;
-            var formFeature = Request.HttpContext.Features.GetRequiredFeature<IFormFeature>();
-            await formFeature.ReadFormAsync(cancellationToken);
+            // redundant
+            // var formFeature = Request.HttpContext.Features.GetRequiredFeature<IFormFeature>();
+            // await formFeature.ReadFormAsync(cancellationToken);
 
-            var filePath = Request.Form.Files.First().FileName;
-            return Ok("Saved file at " + filePath);
+            // var filePath = Request.Form.Files.First().FileName;
+            if (file == null || file.Length == 0)
+                return BadRequest("missing or empty file");
+            var filePath = file.FileName;
+            return Ok(String.Format("Saved file at {0}. The query argument: {1}" , filePath, foo));
         }
     }
 }
