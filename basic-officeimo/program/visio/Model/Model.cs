@@ -84,8 +84,7 @@ namespace Model {
 		}
 	}
 
-	public class Edge
-	{
+	public class Edge {
 		// normalize
 		public Edge(VisioConnector connector)
 			: this(connector.Id, connector.From.NameU, connector.To.NameU, String.IsNullOrEmpty(connector.Label) ? null : connector.Label.Trim(), connector.BeginArrow.GetValueOrDefault().ToString(), connector.EndArrow.GetValueOrDefault().ToString())
@@ -109,8 +108,7 @@ namespace Model {
 
 		public string BeginArrow { get; set; }
 		public string EndArrow { get; set; }
-		public override string ToString()
-		{ 
+		public override string ToString() { 
 			var serializer = new JavaScriptSerializer();
 			return serializer.Serialize(this);
 		}

@@ -23,6 +23,8 @@ namespace Program {
 	public class Program {
 		private static bool debug = false;
 		public static bool Debug { set { debug = value; } }
+		private static bool json = false;
+		private static bool writeLogs = false;
 		private static string inputfile = null;
 		private static ExtractionTarget[] targets = (ExtractionTarget[])Enum.GetValues(typeof(ExtractionTarget));
 		private static Dictionary<string, List<string>> results = new Dictionary<string, List<string>> {};
@@ -57,6 +59,10 @@ namespace Program {
 				usage();
 				Environment.Exit(1);
 			}
+			if (parseArgs.GetMacro("json") != String.Empty)
+				json = true;
+			if (parseArgs.GetMacro("logs") != String.Empty)
+				writeLogs = true;
 
 			if (debug)
 				inputfile = "macro-enabled_workbook1.xlsm";
@@ -66,9 +72,8 @@ namespace Program {
 				Logger.Log("Missing argument: inputfile");
 				Environment.Exit(1);
 			}
-			foreach (ExtractionTarget target in targets ) {
+			foreach (ExtractionTarget target in targets )
 				results.Add(target.ToString(), new List<string>());
-			}
 			ExcelDocument source = ExcelDocument.Load(inputfile, new ExcelLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
 
 			if (targets.Contains(ExtractionTarget.Modules)) {
@@ -89,27 +94,29 @@ namespace Program {
 				if (macros != null)
 					results["Macros"].Add(String.Format("Macros: {0}", Encoding.ASCII.GetString(macros)));
 			}
-			Logger.writeProcessLogs(logs);
-			Logger.writeResults(results, targets.Select(element => element.ToString()).ToList().ToArray());
+			if (json) 
+				Logger.Log(Logger.writeJson(results, targets.Select(element => element.ToString()).ToList().ToArray(), logs, writeLogs));
+
+			else {
+				if (writeLogs)
+					Logger.writeProcessLogs(logs);
+				Logger.writeResults(results, targets.Select(element => element.ToString()).ToList().ToArray());
+			}
 		}
 
 		public static ExtractionTarget[] ParseExtractionTargets(ParseArgs args, string name) {
 			string value = args.GetMacro(name);
 
 			if (String.IsNullOrEmpty(value))
-				return new[] { ExtractionTarget.Macros };
+				return new[] { ExtractionTarget.Modules };
 
 			var result = new List<ExtractionTarget>();
 
 			foreach (string item in value.Split(',')) {
 				ExtractionTarget target;
 
-				if (!Enum.TryParse<ExtractionTarget>(
-					    item.Trim(), true, out target)
-				    || !Enum.IsDefined(typeof(ExtractionTarget), target)) {
-					throw new ArgumentException(
-						"Invalid extraction target: " + item);
-				}
+				if (!Enum.TryParse<ExtractionTarget>( item.Trim(), true, out target) || !Enum.IsDefined(typeof(ExtractionTarget), target))
+					throw new ArgumentException( "Invalid extraction target: " + item);
 
 				if (!result.Contains(target))
 					result.Add(target);
@@ -119,9 +126,7 @@ namespace Program {
 		}
 
 		private static void usage(){
-			var values = new List<ExtractionTarget> { };
-			values.AddRange((IEnumerable<ExtractionTarget>) Enum.GetValues(typeof(ExtractionTarget)));
-			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", values.Select(element => element.ToString()).ToList().ToArray())));
+			Logger.Log(String.Format( @"Usage: {0} -extract=[{1}] -inputfile=<filename>",  Assembly.GetExecutingAssembly().GetName().Name, String.Join(",", new List<ExtractionTarget> (targets).Select(element => element.ToString()).ToList().ToArray())));
 		}
 
 	}
