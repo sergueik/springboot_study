@@ -9,7 +9,7 @@ namespace FileManagerSample.Controllers {
     [ApiController]
     [Route("controller")]
     public class FileController : ControllerBase {
-        private static string[] ExtractionTargets = {
+        private static string[] knownTargets = {
             // for Access and  Excel
             "Modules",
             "Forms",
@@ -33,18 +33,43 @@ namespace FileManagerSample.Controllers {
         [Route("form")]
         public IActionResult Form([FromForm] IFormFile file, [FromQuery] string extract = "Modules", [FromQuery] bool logs = false) {
             if (file == null || file.Length == 0)
-                return BadRequest("missing or empty file");
-
+              return BadRequest("missing or empty file");
+	    string[] targets = []; 
+	    string error = "";
+            var status = tryParseTargets(extract, out targets, out error);
+            logger.LogInformation("results : {results} status: {status} error: {errors}", targets, status, error?? "none" );
+            if (!status ) 
+              return BadRequest(error);
             var filePath = file.FileName;
-            return Ok(String.Format("Saved file {0} ({1} bytes). The query argument: {2}", file.FileName, file.Length, extract));
+            return Ok(String.Format("Saved file {0} ({1} bytes). The query argument: {2}", file.FileName, file.Length, string.Join(",",targets)));
         }
+
+        private static bool tryParseTargets(string input, out string[]results,out string error) {
+            List<string> found;
+	    results = [];
+            error = "";
+            bool status = true;
+            return status;
+            string[] inputs = ((String.IsNullOrEmpty(input)) ? String.Empty : input).Split(",");
+            foreach (string value in inputs) {
+                if (!knownTargets.Contains(value)) {
+                    error += String.Format("Unknown target: {0} ", value);
+                    status = false;
+                }
+                found.Add(value);
+            }
+            results = (status)? found.ToArray(): [];
+            
+            return status;
+        }
+
 
         [HttpGet]
         [Route("listFiles")]
         public IActionResult ListFiles()
         {
 
-            return Content("directory listing", "text/plain");
+            return Content("directory listing (currently unused)", "text/plain");
         }
     }
 }
