@@ -1,217 +1,110 @@
 ### Info
 
-This directory contains a [basic nginx configuration](https://hellokoding.com/spring-boot/docker/) proxying a 
- copy of [basic static page springboot app](https://github.com/sergueik/springboot_study/tree/master/basic-static) in `app` with static content served from the nginx container as described in [configure serving static content with Nginx
-](http://www.java2novice.com/nginx/configure-static-content/) document
+This directory contains a [basic nginx configuration](https://hellokoding.com/spring-boot/docker/) proxying a minimal
+ dummy file upload server based on [aspnet multipart upload example](https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/mvc/models/file-uploads/samples/9.x/FileManagerSample)
+put on  final .NET 8 release (8.0.34 on Alpine 3.24 frozen) 
+app node proxyed by nginx node which also hosts a static HTML,CSS,Javascript assets - page invoking the app node endpoints:
 
-### Usage
+![capture upload page in action](screenshots/capture-upload.png)
 
-* remove static image - missing image is easy to discover. The fact the style sheet is missing too, can be seen indirectly through font change but one has to be aware of the desired page looks
-
-```sh
-IMAGEPATH=app/src/main/resources/static/images/cloud.png
-rm $IMAGEPATH
-```
-
-* build springbot app
-```sh
-pushd app
-mvn clean package
-popd
-```
-* comment the volumes instruction in `docker-compose.yml`:
-
-```YAML
-  nginx:
-  #  volumes:
-  #    - ./app/src/main/resources/static:/var/www/
-
-```
-* build cluster
 
 ```sh
-
-export COMPOSE_HTTP_TIMEOUT=600
+grep FROM app/Dockerfile  nginx/Dockerfile  | awk '{print $2}' | xargs -IX docker pull X
+```
+```text
+8.0-alpine: Pulling from dotnet/sdk
+mcr.microsoft.com/dotnet/sdk:8.0-alpine
+8.0-alpine-amd64: Pulling from dotnet/aspnet
+Status: Downloaded newer image for nginx:alpine
+docker.io/library/nginx:alpine
+```
+```sh
 docker-compose up --build
 ```
-
-open page in the browser (may need to clear browsing history first):
-
-![page with image problem](https://github.com/sergueik/springboot_study/blob/master/basic-nginx-static/screenshots/capture_broken_image_page.png)
-
-confirm in the console logs the `No such file or directory` is logged by `nginx`:
-```text
-nginx    | 2022/07/27 17:21:34 [error] 21#21: *16 open() "/var/www/images/cloud.png" failed (2: No such file or directory), client: 192.168.0.25, server: , request: "GET /images/cloud.png HTTP/1.1", host: "192.168.0.29", referrer: "http://192.168.0.29/application"
-
-```
-
-* restore image
 ```sh
-IMAGEPATH=app/src/main/resources/static/images/cloud.png
-git checkout $IMAGEPATH
-```
-
-do not rebuild the java app
-
-* uncomment the volumes instruction in `docker-compose.yml`:
-```YAML
-  nginx:
-    volumes:
-      - ./app/src/main/resources/static:/var/www/
-
-```
-* recycle and rebuild cluster
-```sh
-docker-compose stop
-docker-compose rm -f
-```
-
-```text
-Stopping nginx ... done
-Stopping app   ... done
+docker-compose ps
 ```
 ```text
-Removing nginx ... done
-Removing app   ... done
-
+app     sh -c dotnet /app/App.dll        Up      0.0.0.0:8080->8080/tcp         
+nginx   /docker-entrypoint.sh ngin ...   Up      0.0.0.0:443->443/tcp, 0.0.0.0:80->80/tcp
 ```
-```sh
-export COMPOSE_HTTP_TIMEOUT=600
-docker-compose up --build
-```
-open page in the browser:
-
-![page with static image](https://github.com/sergueik/springboot_study/blob/master/basic-nginx-static/screenshots/capture_page_with_image.png)
-
-* test in console from host
-```sh
-curl http://localhost:80/application/
-```
-* connect to nginx and app continers to see where the image static resource is
-```sh
-NAME='static_nginx'
-ID=$(docker container ls |  grep "$NAME" | awk '{print $1}' )
-docker exec -it $ID ls /var/www/
- 
-```
-this will show 
-```text
-css     images
-```
- 
-```sh
-NAME='static_app'
-ID=$(docker container ls |  grep "$NAME" | awk '{print $1}' )
-docker exec -it $ID ps
- ```
- 
- this will show
- 
-```text
- PID   USER     TIME  COMMAND
-    1 root      0:42 java -jar app.jar
-   47 root      0:00 ps
-
-```
- 
-verify there is no image inside the jar (will have to do it locally):
- 
-```sh
-jar tvf app/target/example.static_page.jar  | grep 'BOOT-INF/classes/static'
-```
-
-```text
-  0 Wed Jul 27 10:22:42 EDT 2022 BOOT-INF/classes/static/
-  0 Wed Jul 27 10:22:42 EDT 2022 BOOT-INF/classes/static/css/
-163 Wed Jul 27 10:22:42 EDT 2022 BOOT-INF/classes/static/css/core.css
-```
-
-- see no `cloud.png`
- 
-verify the operation of `nginx` server reporting missing files
-```
-curl http://localhost:80/css/missing.css
-```
-through the docker compose logs tagged by `nginx`:
-```  
-nginx    | 2022/07/27 15:51:45 [error] 22#22: *15 open() "/var/www/css/missing.css" failed (2: No such file or directory), client: 172.20.0.1, server: , request: "GET /css/missing.css HTTP/1.1", host: "localhost"
-```
-and
+or if `docker-compose` not available (likely so if `podman` is installed )
 
 ```sh
-curl http://localhost:80/images/missing.png
+docker network create test
+docker build -t app -f Dockerfile app
+docker build -t proxy -f Dockerfile nginx
+``` 
 ```
-logged in docker compose console log:
-```
-nginx    | 2022/07/27 15:52:15 [error] 22#22: *16 open() "/var/www/images/missing.png" failed (2: No such file or directory), client: 172.20.0.1, server: , request: "GET /images/missing.css HTTP/1.1", host: "localhost" 
-```
- 
-repeat with existing static image and style resources - there will not be any logging in docker console
- 
-```sh
-curl http://localhost:80/css/core.css
-```
-this will print the stylesheet
-
-```sh
-curl http://localhost:80/images/cloud.png -o /dev/null
-```
-this will show the progress (one can also check the status) 
- 
-* check nginx logs:
-```sh
-docker-compose logs -f nginx
-```
-this will show a mix of spring and nginx messages:
-```text
-app      | 2021-12-13 22:18:14.627  INFO 1 --- [nio-8080-exec-5] example.controller.HomeController        : Setting text from property application:application
-app      | 2021-12-13 22:18:14.627  INFO 1 --- [nio-8080-exec-5] example.controller.HomeController        : Setting text from environment hostname:Server:981fad0be0c8
-nginx    | 192.168.0.25 - - [13/Dec/2021:22:18:14 +0000] "GET /application HTTP/1.1" 200 876 "-" "curl/7.74.0" "-"
+docker run -d --name app --network test app 
+docker run -d --name nginx --network test nginx
 ```
 
+```sh
+docker ps
+```
+ 
+
+```sh
+docker-compose exec nginx sh
+```
 or
-```sh
-docket-compose exec -it nginx sh
-```
-```sh
-cat /proc/1/fd/1
-```
-alternatively set additional logging to file `/var/log/nginx/access_custom.log` (the `/var/log/nginx/access.log` is alreadt symlinked to `stdout` in Docker base image)
-and check via
-```sh
-docket-compose exec -it nginx sh
-```
 
 ```sh
-ls -l /var/log/nginx/access_custom.log
--rw-r--r--    1 root     root           104 Dec 13 22:27 /var/log/nginx/access_custom.log
+docker exec -it nginx sh
 ```
-
-```sh 
-cat /var/log/nginx/access_custom.log
-
+```sh
+curl -v -X DELETE http://app:8080/controller/form
 ```
 ```text
-192.168.0.25 - - [13/Dec/2021:22:27:09 +0000] "GET /application HTTP/1.1" 200 876 "-" "curl/7.74.0" "-"
+< HTTP/1.1 405 Method Not Allowed
+< Content-Length: 0
+< Date: Tue, 22 Dec 2026 17:11:37 GMT
+< Server: Kestrel
+< Allow: POST
 ```
-NOTE: there is no need in explicit mapping of the `/application` in the nginx configuration. 
 
-If there is need to troubleshoot the java instance
 ```sh
-cd app
-mvn clean package
-docker build -t app-image -f Dockerfile .
-docker run -it -p 8080:8080 app-image
+docker-compose exec app sh
 ```
-follodwed by a test on the application port, in the container:
+or
+
 ```sh
-curl http://localhost:8080/application/
+docker exec -it app sh
+```
+
+```sh
+apk add -qqq curl
+curl -X POST http://app:8080/controller/form
+```
+
+```text
+invalid request content type/app
+```
+
+```sh
+curl -X POST http://app:8080/controller/form -F 'file=@test.bin'
+```
+```text
+Saved file at test.bin. The query argument:
+```
+interactive steps:
+open  `$(docker-machine ip default):80/index.html` in the browser, attach file, fill additional required input(s), hit submit, observe "delivered" page div content
+```text
+[Upload Multiple Files]
+No file chosen ==> Choose Files
+test input: ____
+==>Submit
+
 ```
 ### Clean up
+
 ```sh
+docker-compose down
 docker-compose rm -f
 ```
-alterntively
+alternatively
+
 ```sh
 docker rm -v $(docker ps -aq -f status=exited)
 docker image prune -f

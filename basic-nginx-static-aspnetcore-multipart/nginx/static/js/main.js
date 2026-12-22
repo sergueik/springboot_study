@@ -15,7 +15,7 @@ function uploadMultipleFiles(files) {
     formData.append('file', file);
   }
   var xhr = new XMLHttpRequest();
-  var uploadUrl = '/controller/multipart';
+  var uploadUrl = '/controller/form';
   console.log('posting to: ' + uploadUrl);
   xhr.open('POST', uploadUrl);
   xhr.onload = function() {
