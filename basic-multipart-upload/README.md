@@ -372,6 +372,43 @@ Unconditional classes:
     org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration
     org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration
 ```
+
+#### Additional Form and Query Fields
+
+```powershell
+. .\client6.ps1 -url http://localhost:8080/uploadFile -debug
+```
+``` 
+Status: OK
+Result: data.txt_
+```
+```
+md5sum C:\temp\upload\data.txt_ data.txt
+```
+```text
+\a39769571a11e93c6712a296970edb5e *C:\\temp\\upload\\data.txt_
+a39769571a11e93c6712a296970edb5e *data.txt
+```
+```text
+2026-12-21 21:39:36.095 DEBUG 25412 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/uploadFile?field1=value1&field2=value2", parameters={multipart}
+2026-12-21 21:39:36.107 DEBUG 25412 --- [nio-8080-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to example.controller.FileUploadController#uploadFile(MultipartFile)
+2026-12-21 21:39:36.131  INFO 25412 --- [nio-8080-exec-3] example.controller.FileUploadController  : upload file: data.txt_
+2026-12-21 21:39:36.131  INFO 25412 --- [nio-8080-exec-3] example.controller.FileUploadController  : Query String param: value1
+2026-12-21 21:39:36.131  INFO 25412 --- [nio-8080-exec-3] example.service.FileStorageService       : UploadDir defined: c:/temp/upload
+2026-12-21 21:39:36.142 DEBUG 25412 --- [nio-8080-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'text/plain', given [*/*] and supported [text/plain, */*, text/plain, */*, application/json, application/*+json, application/json, application/*+json]
+2026-12-21 21:39:36.142 DEBUG 25412 --- [nio-8080-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing ["data.txt_"]
+2026-12-21 21:39:36.145 DEBUG 25412 --- [nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+```
+### Background Info
+
+MIME dramatically predates HTTP multipart uploads 
+
+- 1982 — RFC 822: Internet message format.
+- 1992 — RFC 1341: MIME (Multipurpose Internet Mail Extensions).
+- 1996 — RFC 1867: HTML file upload using multipart/form-data.
+- 1997 — RFC 2045–2049: Revised MIME specifications.
+- 1999 — RFC 2616: HTTP/1.1.
+
 ### See Also
 
 

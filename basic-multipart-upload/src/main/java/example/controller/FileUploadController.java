@@ -1,9 +1,11 @@
 package example.controller;
+
 /**
- * Copyright 2023-2024 Serguei Kouzmine
+ * Copyright 2023-2024,2026 Serguei Kouzmine
  */
 
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -36,11 +38,12 @@ public class FileUploadController {
 	}
 
 	@PostMapping("/uploadFile")
-	public String uploadFile(@RequestParam("file") MultipartFile file) {
+	public String uploadFile(@RequestParam("file") MultipartFile file, @RequestParam Optional<String> field1) {
 		if (file.getOriginalFilename().isEmpty())
 			// cannot currently upload zero size files
 			return null;
 		logger.info("upload file: " + file.getOriginalFilename());
+		logger.info("Query String param: {}" ,  (field1.isPresent() ? field1.get() : "not provided"));
 		String fileName = fileStorageService.storeFile(file);
 
 		// NOTE: when the file parameter is empty the custom exception is raised
@@ -52,11 +55,11 @@ public class FileUploadController {
 	}
 
 	@PostMapping("/uploadMultipleFiles")
-	public String uploadMultipleFiles(@RequestParam("files") MultipartFile[] files) {
+	public String uploadMultipleFiles(@RequestParam("files") MultipartFile[] files, @RequestParam Optional<String> field1) {
 		logger.info("upload " + files.length + " files: "
 				+ Arrays.asList(files).stream().map(file -> file.getOriginalFilename()).collect(Collectors.toList()));
 		// no longer showing the uploaded files urls
-		Arrays.asList(files).stream().forEach(file -> uploadFile(file));
+		Arrays.asList(files).stream().forEach(file -> uploadFile(file, field1));
 		String listing = Utils.listDirecroryFiles(fileStorageService.getUploadDir());
 		logger.info("Listing: {}", listing);
 		return listing;
