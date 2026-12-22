@@ -7,16 +7,39 @@ var multipleFileUploadSuccess = document.querySelector('#multipleFileUploadSucce
 
 // the <input type="file" miltiple> creates a FileList
 // the file upload back end typically expects a FormData
-function uploadMultipleFiles(files) {
+// NOTE: syntax error would lead to console output being lost
+function uploadMultipleFiles(files = []) {
+
   var formData = new FormData();
-  // NOTE: syntax error would lead to console output being lost
   for (let file of files) {
     console.log('adding file: ' + file );
     formData.append('file', file);
   }
   var xhr = new XMLHttpRequest();
-  var uploadUrl = '/controller/form';
+  let uploadUrl = document.querySelector('#uploadFormEnpoint');
+  if (uploadUrl == null || uploadUrl == '' )
+    uploadUrl = '/controller/form';
+  else
+    uploadUrl = uploadUrl.value;
+
+  // unused
+  // var form = document.querySelector('#multipleUploadForm');
+
+  const checkedBoxes = document.querySelectorAll('#extractFieldset input[type="checkbox"]:checked');
+
+  const selectedValues = Array.from(checkedBoxes).map(checkbox => checkbox.value);
+
+  if (selectedValues == null ){
+    console.log('no selected values');
+    return;
+  } else {
+    console.log(selectedValues);
+  }	  
+
+  uploadUrl = uploadUrl + '?extract=' + selectedValues.join();
+
   console.log('posting to: ' + uploadUrl);
+  // nothing is logged to console
   xhr.open('POST', uploadUrl);
   xhr.onload = function() {
     // console.log(xhr.responseText);
@@ -34,13 +57,14 @@ function uploadMultipleFiles(files) {
   xhr.send(formData);
 }
 multipleUploadForm.addEventListener('submit', function(event) {
-  var files = multipleFileUploadInput.files;
+  event.preventDefault();
+  const files = multipleFileUploadInput.files;
   if (files.length === 0) {
-    multipleFileUploadError.innerHTML = 'Please select at least one file';
+    multipleFileUploadError.textContent = 'Please select at least one file';
     multipleFileUploadError.style.display = 'block';
+    return;
   }
   uploadMultipleFiles(files);
-  event.preventDefault();
 }, true);
 window.addEventListener('load', function(event) {
   var xhr = new XMLHttpRequest();
@@ -66,7 +90,9 @@ window.addEventListener('load', function(event) {
     if (xhr.status == 200) {
       multipleFileUploadError.style.display = 'none';
       var content = xhr.responseText;
-      multipleFileUploadSuccess.innerHTML = '<pre>' + content + '</pre>';
+      const pre = document.createElement('pre');
+      pre.textContent = xhr.responseText;
+      multipleFileUploadSuccess.replaceChildren(pre);
       multipleFileUploadSuccess.style.display = 'block';
     } else {
       multipleFileUploadSuccess.style.display = 'none';

@@ -26,14 +26,38 @@
       <form id="multipleUploadForm" name="multipleUploadForm">
         <input id="multipleFileUploadInput" type="file" name="files" class="file-input" multiple required />
         <button type="submit" class="primary submit-btn">Submit</button>
-        <div id ="input" class="hidden">test input: <input id="special" type="text"></div>
-      </form>
+        <div id ="input" class="hidden">endpoint: <input id="uploadFormEnpoint" type="text" value="/controller/form"></div>
+      <fieldset id = "extractFieldset">
+        <legend>Select for extraction:</legend>
+    
+        <div>
+          <input type="checkbox" id="Macros" name="extract" value="Macros">
+          <label for="Macros">Macros</label>
+        </div>
+    
+        <div>
+          <input type="checkbox" id="Queries" name="extract" value="Queries">
+          <label for="Queries">Queries</label>
+        </div>
+    
+        <div>
+          <input type="checkbox" id="Modules" name="extract" value="Modules">
+          <label for="Modules">Modules</label>
+        </div>
+    
+        <div>
+          <input type="checkbox" id="Tables" name="extract" value="Tables">
+          <label for="Tables">Tables</label>
+        </div>
+      </fieldset>
+
+    </form>
       <div class="upload-response">
         <div id="multipleFileUploadError"></div>
         <div id="multipleFileUploadSuccess"></div>
       </div>
     </div>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261222-07"></script>
     <div class="hidden">debug: <span id="debug">true</span></div>
   </body>
 </html>

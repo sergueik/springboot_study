@@ -36,7 +36,7 @@ namespace FileManagerSample.Controllers {
                 return BadRequest("missing or empty file");
 
             var filePath = file.FileName;
-            return Ok(String.Format("Saved file {0} ({1} bytes) . The query argument: {2}", file.FileName, file.Length, extract));
+            return Ok(String.Format("Saved file {0} ({1} bytes). The query argument: {2}", file.FileName, file.Length, extract));
         }
 
         [HttpGet]
