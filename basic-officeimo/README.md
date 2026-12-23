@@ -5,6 +5,66 @@ and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Core/Documents/V
 and https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio, https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.Visio.Tests
 backed by [EvitectIT/OfficeIMO](https://github.com/EvotecIT/OfficeIMO)
 
+## Background information and choice of strategy
+
+The proposed solution uses a limited number of OfficeIMO assemblies to extract structured content from Office documents for downstream RAG and grounding purposes.
+
+OfficeIMO is an established, multifunctional open-source project covering Office document generation, manipulation, and extraction. Its capabilities include Excel workbooks (including legacy VBA-enabled documents), Access databases, and Visio diagrams, among other formats. In particular, its Visio functionality addresses document structures for which there may be no straightforward equivalent.
+
+The required assemblies are publicly available and have also been identified in the enterprise Nexus repository. However, their presence in Nexus does not establish their provenance or constitute approval for their use in this particular application or data-processing workflow.
+
+### Implementation approaches and runtime coverage
+
+Several small supporting projects have been created to explore different integration and deployment scenarios:
+
+- **Legacy .NET Framework 4.x:** command-line and Windows Forms applications, covering traditional Windows execution environments and compatibility with older enterprise tooling.
+- **Wine / Windows environment:** exploration of running the legacy applications under Wine as well as in a full Windows virtual machine, including both genuine and simulated legacy deployment scenarios.
+- **Modern .NET 8.0:** command-line implementation for standalone execution and ASP.NET implementation providing an RPC/HTTP web-facing interface.
+
+These implementations help distinguish document-extraction functionality from its hosting and integration model. They also provide a basis for evaluating compatibility with existing Windows environments, containerized execution, and service-oriented integration.
+
+### Reuse versus internal implementation
+
+An alternative would be to fork the existing project or implement equivalent functionality internally. Both approaches are legitimate enterprise strategies. Banks routinely maintain internal forks of open-source technologies, including infrastructure automation platforms such as Puppet and Ansible, when independent control over security, compatibility, release management, or product behavior is required.
+
+However, maintaining a fork introduces continuing responsibilities: security remediation, dependency management, regression testing, upstream change reconciliation, and compatibility maintenance. Reimplementing the functionality would additionally require reproducing accumulated document-format handling and compatibility work.
+
+In the absence of a demonstrated requirement for independent control, consuming the upstream implementation is considered the more proportionate initial strategy. An internally maintained fork remains an option should subsequent architectural, security, or operational requirements justify it.
+
+### Preliminary proof of concept
+
+A collection of publicly available, relatively complex Office document samples has been assembled to evaluate the library beyond basic document-processing scenarios. The samples cover different Office formats and less conventional structures, including VBA-enabled Excel workbooks, Access databases, and Visio diagrams.
+
+The objective is to establish technical feasibility and assess whether the extracted information is suitable for the intended downstream processing.
+
+Successful processing of these samples provides preliminary evidence of technical applicability. It does not, by itself, establish that the samples are representative of enterprise-owned documents or guarantee compatibility with all enterprise-specific document structures. Validation against appropriately authorized enterprise samples remains a separate step.
+
+### Approval boundaries
+
+Three separate considerations must not be conflated:
+
+1. **Technical feasibility:** whether the selected library can process the required document formats and structures.
+2. **Technology approval:** whether the specific assemblies, transitive dependencies, licensing, security posture, and proposed usage are acceptable under enterprise standards.
+3. **Data-use authorization:** whether enterprise-owned documents and extracted content may be processed for RAG and grounding, particularly when a third-party vendor service or project is involved.
+
+Approval or availability of a software dependency does not automatically authorize the processing or transmission of enterprise information through a vendor-associated service.
+
+Accordingly, no enterprise-owned documents should be submitted to the proposed external workflow until the applicable technology, information-security, and data-use approvals have been obtained.
+
+### Implementation approaches and runtime coverage
+
+Several supporting projects have been created and are maintained to explore different integration and deployment scenarios:
+
+- **Legacy .NET Framework 4.x:** command-line and Windows Forms applications, covering traditional Windows execution environments and compatibility with older enterprise tooling.
+- **Wine / Windows environment:** exploration of running the legacy applications under Wine as well as in a full Windows virtual machine, including genuine and simulated legacy deployment scenarios.
+- **Modern .NET 8.0:** command-line implementation for standalone execution and ASP.NET implementation providing an RPC/HTTP web-facing interface.
+- **Disposable Docker CLI:** a containerized, single-execution command-line deployment model, suitable for isolated extraction runs.
+
+The Windows CLI, Windows Forms, and disposable Docker CLI implementations remain maintained. They have comparatively heavier environmental prerequisites, however, and are therefore complemented by the lightweight, continuously available development-cycle cluster and its ASP.NET service interface.
+
+These implementations help distinguish document-extraction functionality from its hosting and integration model. They provide alternative execution paths for traditional Windows environments, isolated container execution, and service-oriented integration.
+
+> The availability of a dependency in an enterprise repository should not be confused with authorization for its use in a particular application or data-processing workflow. Having a driver's license, finding a neighbor's car with its keys in the ignition, and intending to return it in good condition do not collectively constitute permission to drive away in that car.
 
 #### Notebook
 

@@ -5,6 +5,86 @@ This directory contains a [basic nginx configuration](https://hellokoding.com/sp
 put on  final .NET 8 release (8.0.34 on Alpine 3.24 frozen) 
 app node proxyed by nginx node which also hosts a static HTML,CSS,Javascript assets - page invoking the app node endpoints:
 
+
+```mermaid
+flowchart LR 
+Start((("Start")))
+End((End))
+Document1[/"Access Database"/]
+
+Start--> Document1 -- "📁upload" -->Confirm--> Then1
+Then1-- upload --> Document2
+Document2 --> Cond2  -->  Dep -->Cond1
+Cond1--Modules-->M1
+Cond1--Queries-->M2
+Cond1--Visio-->M3
+M1 -->Then1
+M2 -->Then1
+M3 -->Then1
+Then1 -- "📥Download" -->End
+subgraph S2["NGINX"]
+
+Confirm{"Confirm<br/>inputs"}
+Then1[["Web page"]]
+
+end
+subgraph S1[".NET"]
+Dep[(OfficeIMO)]
+
+Document2[/"Access Database"/]
+
+Cond2[[Application]]
+Cond1{"What to<br/>Extract?"}
+
+M1[/"📝Content"/]
+M2[/"📒Content"/]
+M3[/"📊Diagram"/]
+
+
+end
+
+
+```
+![Flow](screenshots/flow.png)
+```code
+flowchart LR 
+Start((("Start")))
+End((End))
+Document1[/"Access Database"/]
+
+Start--> Document1 -- "📁upload" -->Confirm--> Then1
+Then1-- upload --> Document2
+Document2 --> Cond2  -->  Dep -->Cond1
+Cond1--Modules-->M1
+Cond1--Queries-->M2
+Cond1--Visio-->M3
+M1 -->Then1
+M2 -->Then1
+M3 -->Then1
+Then1 -- "📥Download" -->End
+subgraph S2["NGINX"]
+
+Confirm{"Confirm<br/>inputs"}
+Then1[["Web page"]]
+
+end
+subgraph S1[".NET"]
+Dep[(OfficeIMO)]
+
+Document2[/"Access Database"/]
+
+Cond2[[Application]]
+Cond1{"What to<br/>Extract?"}
+
+M1[/"📝Content"/]
+M2[/"📒Content"/]
+M3[/"📊Diagram"/]
+
+
+end
+
+
+```
 ![capture upload page in action](screenshots/capture-upload.png)
 
 
