@@ -1,8 +1,8 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /source
 ARG APP=AccessVBAInspect
-COPY example/${APP}/${APP}.csproj ./${APP}/${APP}.csproj
-RUN dotnet restore ./${APP}/${APP}.csproj --runtime linux-musl-x64
+COPY example/${APP}/App.csproj example/${APP}/${APP}.slnx ./${APP}/
+RUN dotnet restore ./${APP}/App.csproj --runtime linux-musl-x64
 COPY example ./
 WORKDIR /source/${APP}
 # do not 'tee' - too much output

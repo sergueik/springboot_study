@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /source
 ARG APP=AccessVBAInspect
-COPY example/${APP}/${APP}.csproj ./${APP}/${APP}.csproj
+COPY example/${APP}/App.csproj example/${APP}/${APP}.slnx ./${APP}/
 COPY example/${APP}/*.cs ./
 
 RUN cd /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0 && cp \
