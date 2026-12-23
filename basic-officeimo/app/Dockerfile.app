@@ -5,10 +5,7 @@ COPY example/${APP}/App.csproj example/${APP}/${APP}.slnx ./${APP}/
 RUN dotnet restore ./${APP}/App.csproj --runtime linux-musl-x64
 COPY example ./
 WORKDIR /source/${APP}
-# do not 'tee' - too much output
-RUN dotnet build -v:diag -clp:ShowCommandLine > /tmp/build.log 2>&1
-# the log will be 5 MB
-RUN dotnet build -c Release -o /app
+RUN dotnet build -c Release -o /app -v:minimal -clp:ShowCommandLine | tee /tmp/build.log 2>&1
 
 # make a release build
 RUN dotnet publish --no-self-contained --runtime linux-musl-x64 \
