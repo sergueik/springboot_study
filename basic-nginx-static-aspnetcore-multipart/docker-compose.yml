@@ -8,16 +8,21 @@ services:
     restart: always
     ports:
       - "80:80"
-      - "443:443"
     depends_on:
-      - app
-  app:
-    container_name: app
+      - app1
+  app1:
+    container_name: app1
     restart: always
     build:
-      context: app
+      context: app1
       dockerfile: Dockerfile
     expose:
       - "8080"
-    ports:
-      - "8080:8080"
+    depends_on:
+      - app2
+  app2:
+    container_name: app2
+    restart: always
+    build:
+      context: app2
+      dockerfile: Dockerfile
