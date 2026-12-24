@@ -1,10 +1,53 @@
 'use strict';
 console.log('loading');
-var multipleUploadForm = document.querySelector('#multipleUploadForm');
-var multipleFileUploadInput = document.querySelector('#multipleFileUploadInput');
-var multipleFileUploadError = document.querySelector('#multipleFileUploadError');
-var multipleFileUploadSuccess = document.querySelector('#multipleFileUploadSuccess');
+const multipleUploadForm = document.querySelector('#multipleUploadForm');
+const multipleFileUploadInput = document.querySelector('#multipleFileUploadInput');
+const multipleFileUploadError = document.querySelector('#multipleFileUploadError');
 
+const multipleFileUploadSuccess = document.querySelector('#multipleFileUploadSuccess');
+
+// javascript lacks String.format()
+// using template literals interpolation is bad style
+// https://stackoverflow.com/questions/610406/javascript-equivalent-to-printf-string-format
+/*
+String.prototype.format = function() {
+    var formatted = this;
+    for( var arg in arguments ) {
+        formatted = formatted.replace("{" + arg + "}", arguments[arg]);
+    }
+    return formatted;
+};
+*/
+// javascript lacks built-in syntax to enforce parameter types 
+function showResults( results ){
+  console.log('show results');
+  Object.entries(results || new Map() ).forEach(([target, data]) => {
+    try {
+      let selector = '*[target="' + target + '"]';
+      let dataElement = document.querySelector(selector);
+      // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+      if (null===dataElement)
+        return;
+      dataElement.classList.remove('hidden');
+      // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+      const indent = 2;
+      console.log('show result: ' + JSON.stringify(data, null,indent));
+      dataElement.querySelector('pre').textContent = JSON.stringify(data, null,indent);
+    } catch (error) {
+      console.log('error: ' + error);
+      return;
+    }
+  });  
+}
+function showLogs( logs ){
+  console.log('show log s');
+  let dataElement = document.querySelector('div#logs');
+  // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList 
+  dataElement.classList.remove('hidden');
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+  const indent = 2
+  dataElement.querySelector('pre').textContent = JSON.stringify(logs, null,indent);
+}
 // the <input type="file" miltiple> creates a FileList
 // the file upload back end typically expects a FormData
 // NOTE: syntax error would lead to console output being lost
@@ -48,6 +91,15 @@ function uploadMultipleFiles(files = []) {
       var content = xhr.responseText;
       multipleFileUploadSuccess.innerHTML = '<pre>' + content + '</pre>';
       multipleFileUploadSuccess.style.display = 'block';
+      try {
+        // 
+        var obj = JSON.parse(content);
+        showResults(obj.results);
+        showLogs(obj.logs);        
+      } catch (error) {
+        console.log('error: ' + error);
+        return;
+      }
     } else {
       multipleFileUploadSuccess.style.display = 'none';
       multipleFileUploadError.innerHTML = (response && response.message) || 'Some Error Occurred';

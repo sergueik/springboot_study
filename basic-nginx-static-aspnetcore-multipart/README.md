@@ -87,7 +87,26 @@ end
 ```
 ![capture upload page in action](screenshots/capture-upload.png)
 
-text on the page after the submission:
+text on the page after the submission shows:
+
+```
+Queries
+[
+  "Query: Alphabetical List of Products\nSQL unavailable",
+  "Query: Catalog\nSQL unavailable",
+  "Query: Customers and Suppliers by City\nSELECT City, CompanyName, ContactName, \"Customers\" AS [Relationship] \r\nFROM Customers\nUNION\nSELECT City, CompanyName, ContactName, \"Suppliers\"\r\nFROM Suppliers\nORDER BY City, CompanyName;",
+  "Query: Orders Qry\nSQL unavailable",
+  "Query: Products by Category\nSQL unavailable",
+  "Query: Sales Totals by Amount\nSQL unavailable",
+  "Query: Summary of Sales by Quarter\nSQL unavailable",
+  "Query: Summary of Sales by Year\nSQL unavailable"
+]
+Logs
+[
+  "Extracting: Queries from /tmp/uploads/sample2.mdb"
+]
+```
+and
 
 ```js
 {
@@ -142,7 +161,8 @@ app1     |       execution filePath: /tmp/basic.accdb targets: Modules status: S
 
 ### Usage
 ```sh
-grep FROM app/Dockerfile  nginx/Dockerfile  | awk '{print $2}' | xargs -IX docker pull X
+grep 'ARG IMAGE' app1/Dockerfile app2/Dockerfile nginx/Dockerfile| cut -d '=' -f2 | xargs -IX docker pull X
+grep FROM app1/Dockerfile app2/Dockerfile nginx/Dockerfile  | awk '{print $2}' | xargs -IX docker pull X
 ```
 ```text
 8.0-alpine: Pulling from dotnet/sdk
@@ -152,6 +172,7 @@ Status: Downloaded newer image for nginx:alpine
 docker.io/library/nginx:alpine
 ```
 ```sh
+docker-compose up --build app1
 docker-compose up --build
 ```
 ```sh
@@ -242,6 +263,15 @@ alternatively
 docker rm -v $(docker ps -aq -f status=exited)
 docker image prune -f
 ```
+
+### Troubleshooting
+
+```text
+#0 2.935 error CS8104: An error occurred while writing the output file: System.UnauthorizedAccessException: Access to the path '/source/AccessVBAInspect.dll' is denied.
+#0 2.935  ---> System.IO.IOException: Operation not permitted
+#0 2.935    --- End of inner exception stack trace ---
+#0 2.936    at System.IO.RandomAccess.WriteAtOffset(SafeFileHandle handle, ReadOnlySpan`1 buffer, Int64 fileOffset)
+````
 ### See Also
   * example with [mysql, spring hibernate, nginx](https://github.com/opstree/spring3hibernate)
   * [note](https://nginx.org/ru/docs/http/ngx_http_proxy_module.html#proxy_pass)  about URI format
