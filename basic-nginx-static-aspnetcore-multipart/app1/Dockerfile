@@ -16,6 +16,7 @@ RUN cd /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/ && c
   System.Linq.dll \
   System.Memory.dll \
   System.Runtime.dll \
+  System.Security.Cryptography.dll \
   System.Threading.Tasks.dll \
   System.Threading.dll \
   System.dll \
@@ -88,6 +89,7 @@ RUN /usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/
   /reference:System.Linq.dll \
   /reference:System.Memory.dll \ 
   /reference:System.Runtime.dll \
+  /reference:System.Security.Cryptography.dll \
   /reference:System.Threading.Tasks.dll \
   /reference:System.Threading.dll \
   /reference:System.dll \
@@ -103,7 +105,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64 AS runtime
 
 WORKDIR /app
 COPY --from=build /source .
-COPY basic.accdb /tmp
+
 RUN echo > /app/App.runtimeconfig.json '{ "runtimeOptions": { "tfm": "net8.0", "frameworks": [{ "name": "Microsoft.NETCore.App", "version": "8.0.0" }, { "name": "Microsoft.AspNetCore.App", "version": "8.0.0" } ]} }'
 # COPY --from=build /tmp/build.log .
 CMD ["sh", "-c", "dotnet /app/App.dll"]
