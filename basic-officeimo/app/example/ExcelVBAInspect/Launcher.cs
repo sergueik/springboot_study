@@ -10,10 +10,10 @@ using static ExcelVBAInspect.Program;
 
 namespace ExcelVBAInspect {
 
-    public class Launcher   {
+    public class Launcher {
         private static List<string> logs = new List<string>();
         private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
-        public static void Main(string[] args ){
+        public static void Main(string[] args) {
 
             // https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo
 
@@ -24,12 +24,9 @@ namespace ExcelVBAInspect {
 
             // https://learn.microsoft.com/en-us/dotnet/api/system.commandline.option-1?view=net-11.0-pp&viewFallbackFrom=netframework-4.8
             IEnumerable<string> targets = Enum.GetValues(typeof(Program.ExtractionTarget)).Cast<Program.ExtractionTarget>().Select(element => element.ToString());
-            Option<Program.ExtractionTarget[]> extractOption =
-              new Option<Program.ExtractionTarget[]>("--extract") {
+            Option<Program.ExtractionTarget[]> extractOption = new Option<Program.ExtractionTarget[]>("--extract") {
                   Arity = ArgumentArity.ZeroOrMore,
-                  Description =
-                  "Content to extract. Accepted values: " +
-                  String.Join(",", targets.Select(element => element.ToString()).ToArray())
+                  Description = "Content to extract. Accepted values: " + String.Join(",", targets.Select(element => element.ToString()).ToArray())
               };
 
             RootCommand rootCommand = new RootCommand("Examine Excel files");
@@ -45,9 +42,8 @@ namespace ExcelVBAInspect {
 
                 Program.ExtractionTarget[] selectedTargets = parseResult.GetValue(extractOption);
 
-                if (selectedTargets == null || selectedTargets.Length == 0) {
+                if (selectedTargets == null || selectedTargets.Length == 0)
                     selectedTargets = new Program.ExtractionTarget[] { Program.ExtractionTarget.Modules };
-                }
 
                 return program.InspectFiles(files, selectedTargets);
             });
