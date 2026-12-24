@@ -1,6 +1,8 @@
-# FROM app2 as dependency
 FROM basic-nginx-static-aspnetcore-multipart_app2:latest as dependency
-RUN ls
+# FROM basic-nginx-static-aspnetcore-multipart-app2:latest as dependency
+USER root
+WORKDIR /app
+RUN ls 
 FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /source
 ADD example/App/ ./
@@ -98,7 +100,7 @@ RUN /usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/
   /reference:OfficeIMO.Access.dll \
   /reference:OfficeIMO.Core.dll \
   /reference:AccessVBAInspect.dll \
-  /debug+ /debug:portable /filealign:512 /optimize- /out:App.dll /target:exe /warnaserror- /utf8output /langversion:12.0 \
+  /debug- /filealign:512 /optimize- /out:App.dll /target:exe /warnaserror- /utf8output /langversion:12.0 \
   Program.cs Controllers/FileController.cs
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64 AS runtime

@@ -87,26 +87,7 @@ end
 ```
 ![capture upload page in action](screenshots/capture-upload.png)
 
-text on the page after the submission shows:
-
-```
-Queries
-[
-  "Query: Alphabetical List of Products\nSQL unavailable",
-  "Query: Catalog\nSQL unavailable",
-  "Query: Customers and Suppliers by City\nSELECT City, CompanyName, ContactName, \"Customers\" AS [Relationship] \r\nFROM Customers\nUNION\nSELECT City, CompanyName, ContactName, \"Suppliers\"\r\nFROM Suppliers\nORDER BY City, CompanyName;",
-  "Query: Orders Qry\nSQL unavailable",
-  "Query: Products by Category\nSQL unavailable",
-  "Query: Sales Totals by Amount\nSQL unavailable",
-  "Query: Summary of Sales by Quarter\nSQL unavailable",
-  "Query: Summary of Sales by Year\nSQL unavailable"
-]
-Logs
-[
-  "Extracting: Queries from /tmp/uploads/sample2.mdb"
-]
-```
-and
+text on the page after the submission:
 
 ```js
 {
@@ -162,7 +143,7 @@ app1     |       execution filePath: /tmp/basic.accdb targets: Modules status: S
 ### Usage
 ```sh
 grep 'ARG IMAGE' app1/Dockerfile app2/Dockerfile nginx/Dockerfile| cut -d '=' -f2 | xargs -IX docker pull X
-grep FROM app1/Dockerfile app2/Dockerfile nginx/Dockerfile  | awk '{print $2}' | xargs -IX docker pull X
+grep FROM app1/Dockerfile app2/Dockerfile nginx/Dockerfile |grep -v IMAGE | awk '{print $2}' | xargs -IX docker pull X
 ```
 ```text
 8.0-alpine: Pulling from dotnet/sdk
@@ -172,7 +153,7 @@ Status: Downloaded newer image for nginx:alpine
 docker.io/library/nginx:alpine
 ```
 ```sh
-docker-compose up --build app1
+docker-compose up --build app2
 docker-compose up --build
 ```
 ```sh
@@ -264,14 +245,76 @@ docker rm -v $(docker ps -aq -f status=exited)
 docker image prune -f
 ```
 
-### Troubleshooting
+### Troubleshooting Docker Compose
 
 ```text
 #0 2.935 error CS8104: An error occurred while writing the output file: System.UnauthorizedAccessException: Access to the path '/source/AccessVBAInspect.dll' is denied.
 #0 2.935  ---> System.IO.IOException: Operation not permitted
 #0 2.935    --- End of inner exception stack trace ---
 #0 2.936    at System.IO.RandomAccess.WriteAtOffset(SafeFileHandle handle, ReadOnlySpan`1 buffer, Int64 fileOffset)
-````
+```
+```text
+#0 1.802 error CS0009: Metadata file '/source/AccessVBAInspect.dll' could not be opened -- PE image doesn't contain managed metadata.
+#0 1.806 Controllers/FileController.cs(13,7): error CS0246: The type or namespace name 'AccessVBAInspect' could not be found (are you missing a using directive or an assembly reference?)
+```
+```sh
+docker run -it --rm basic-nginx-static-aspnetcore-multipart-app2 sh
+```
+```text
+ls AccessVBAInspect.dll
+-rw-r--r--    1 root     root             0 Dec 24 16:36 AccessVBAInspect.dll
+```
+```sh
+pushd app2
+docker build -f Dockerfile -t basic-nginx-static-aspnetcore-multipart-app2 .
+popd
+```
+```sh
+docker-compose up --build
+```
+```text
+#0 1.163 Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+#0 1.164 Copyright (C) Microsoft Corporation. All rights reserved.
+#0 1.165
+#0 6.400 error CS0041: Unexpected error writing debug information -- 'Access to the path '/source/App.pdb' is denied.'
+#0 6.404 error CS0016: Could not write to output file '/source/App.pdb' -- 'Access to the path '/source/App.pdb' is denied.'
+```
+disabled debug writing pdb.
+
+```text
+#0 2.927 error CS8104: An error occurred while writing the output file: System.UnauthorizedAccessException: Access to the path '/source/App.dll' is denied.
+#0 2.927  ---> System.IO.IOException: Operation not permitted
+```
+changed to run as `root` user.
+```
+#0 1.778 error CS0009: Metadata file '/source/AccessVBAInspect.dll' could not be opened -- PE image doesn't contain managed metadata.
+#0 1.786 Controllers/FileController.cs(13,7): error CS0246: The type or namespace name 'AccessVBAInspect' could not be found (are you missing a using directive or an assembly reference?)
+------
+```
+
+```sh
+docker run -d --name test basic-nginx-static-aspnetcore-multipart-app2:latest
+```
+```sh
+docker cp test:/app/AccessVBAInspect.dll .
+```
+```sh
+file AccessVBAInspect.dll
+```
+```text
+AccessVBAInspect.dll: PE32 executable for MS Windows 4.00 (console), Intel i386 Mono/.Net assembly, 3 sections
+```
+
+
+#### TODO
+
+
+```text
+extract=Macros,Queries
+main.js?v=20261224-03:109  POST http://192.168.99.100/controller/form?extract=Macros,Queries 400 (Bad Request)
+main.js?v=20261224-03:105 Uncaught ReferenceError: response is not defined
+    at xhr.onload (main.js?v=20261224-03:105:44)
+```
 ### See Also
   * example with [mysql, spring hibernate, nginx](https://github.com/opstree/spring3hibernate)
   * [note](https://nginx.org/ru/docs/http/ngx_http_proxy_module.html#proxy_pass)  about URI format

@@ -23,11 +23,14 @@ function showResults( results ){
   console.log('show results');
   Object.entries(results || new Map() ).forEach(([target, data]) => {
     try {
-      let selector = '*[target="' + target + '"]';
+      var selector = '*[target="' + target + '"]';
+	    console.log('selector: ' + selector);
       let dataElement = document.querySelector(selector);
       // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
-      if (null===dataElement)
+      if (null === dataElement) {
+        console.log ('could not find element');
         return;
+      } 
       dataElement.classList.remove('hidden');
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
       const indent = 2;

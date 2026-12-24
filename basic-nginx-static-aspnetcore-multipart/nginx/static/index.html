@@ -5,6 +5,9 @@
   <title>Hello Nginx!  Download Rest API Example</title>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
   <link href="css/core.css" rel="stylesheet" media="screen" />
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <script src="js/bootstrap.bundle.min.js">
+</script>
   <link rel="icon" type="image/png" href="favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <meta charset="utf-8" />
@@ -19,7 +22,7 @@
   }
   </style>
   </head>
-  <body>
+  <body class="p-4">
     <img src="images/icons8-technician-64.png"/>
     <div>
       <h3>Upload Multiple Files</h3>
@@ -40,16 +43,40 @@
         <div id="multipleFileUploadError" role="alert"></div>
         <div id="multipleFileUploadSuccess" role="status"></div>
       </div>
-      <section id="results" aria-live="polite">
-      <div class="result-panel hidden" target="Modules"><h4>Modules</h4><pre/></div>
-      <div class="result-panel hidden" target="Macros"><h4>Macros</h4><pre/></div>
-      <div class="result-panel hidden" target="Tables"><h4>Tables</h4><pre/></div>
-      <div class="result-panel hidden" target="Queries"><h4>Queries</h4><pre/></div>
-      <div class="result-panel hidden" target="Reports"><h4>Reports</h4><pre/></div>
-      <div class="result-panel hidden" target="Forms"><h4>Forms</h4><pre/></div>
-      <div class="result-panel hidden" target="References"><h4>References</h4><pre/></div>
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane" type="button" role="tab">
+        Queries
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-pane" type="button" role="tab">
+        Modules
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings-pane" type="button" role="tab">
+        Macros
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content border border-top-0 p-3" id="myTabContent">
+    <div class="tab-pane fade show active" id="home-pane" role="tabpanel" tabindex="0" target="Queries">
+      <h5>Queries</h5>
+      <pre/>
+    </div>
+    <div class="tab-pane fade" id="profile-pane" role="tabpanel" target="Modules" tabindex="0">
+      <h5>Modules</h5>
+      <pre/>
+    </div>
+    <div class="tab-pane fade" id="settings-pane" role="tabpanel" tabindex="0" target="Macros">
+      <h5>Macros</h5>
+      <pre/>
+    </div>
+  </div>
+
       <div class="result-panel hidden" id="logs"><h4>Logs</h4><pre/></div>
-      </section>
     </div>
     <script src="js/main.js?v=20261224-03"></script>
     <div class="hidden">debug: <span id="debug">true</span></div>
