@@ -11,6 +11,7 @@ RUN cd /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/ && c
   System.Threading.Tasks.dll \
   System.Runtime.dll \
   System.IO.dll \
+  System.Security.Cryptography.dll \
   System.ComponentModel.dll \
   System.Console.dll \
   System.Collections.dll \
@@ -65,6 +66,7 @@ RUN /usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/
   /reference:System.Console.dll \
   /reference:System.Collections.dll \
   /reference:System.ComponentModel.dll \
+  /reference:System.Security.Cryptography.dll \
   /reference:System.Linq.dll \
   /reference:System.Threading.dll \
   /reference:System.Data.dll \

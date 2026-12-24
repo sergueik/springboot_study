@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
 using System.Linq;
+using System.Security.Cryptography;
 
 namespace FileManagerSample.Controllers {
     [ApiController]
@@ -21,7 +22,7 @@ namespace FileManagerSample.Controllers {
         private readonly ILogger<FileController> logger;
         private readonly FileManagerService fileManager;
 
-        public FileController(  ILogger<FileController> logger, FileManagerService fileManager) {
+        public FileController(ILogger<FileController> logger, FileManagerService fileManager) {
             this.logger = logger;
             this.fileManager = fileManager;
         }
@@ -46,8 +47,8 @@ namespace FileManagerSample.Controllers {
         [Route("pipe")]
         public async Task<IActionResult> UploadPipeReader() {
             if (!Request.HasFormContentType)
-                 return BadRequest("invalid request content type");
- 
+                return BadRequest("invalid request content type");
+
             var cancellationToken = HttpContext.RequestAborted;
             var filePath = await this.fileManager.SaveViaPipeReaderAsync(Request.BodyReader, cancellationToken);
             return Ok("Saved file at " + filePath);
@@ -55,21 +56,37 @@ namespace FileManagerSample.Controllers {
 
         [HttpPost]
         [Route("form")]
-        public async Task<IActionResult> ReadForms([FromQuery] string foo,  [FromForm] IFormFile file) {
+        public async Task<IActionResult> ReadForms( [FromQuery] string foo, [FromForm] IFormFile file) {
             if (!Request.HasFormContentType)
-                return BadRequest("invalid request content type");
-            this.logger.LogInformation("Received form data: foo = {Foo}, file = {FileName}", foo, file.FileName);
-            var cancellationToken = HttpContext.RequestAborted;
-	    // NOTE: warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread.
-            // redundant
-            // var formFeature = Request.HttpContext.Features.GetRequiredFeature<IFormFeature>();
-            // await formFeature.ReadFormAsync(cancellationToken);
+                return BadRequest("Invalid request content type");
 
-            // var filePath = Request.Form.Files.First().FileName;
             if (file == null || file.Length == 0)
-                return BadRequest("missing or empty file");
-            var filePath = file.FileName;
-            return Ok(String.Format("Saved file at {0}. The query argument: {1}" , filePath, foo));
+                return BadRequest("Missing or empty file");
+
+            this.logger.LogInformation( "Received form data: foo = {Foo}, file = {FileName}", foo, file.FileName);
+
+            string uploadDirectory = Path.Combine( Path.GetTempPath(), "uploads");
+
+            Directory.CreateDirectory(uploadDirectory);
+
+            string filePath = Path.Combine(
+                uploadDirectory, Path.GetFileName(file.FileName));
+
+            using (var stream = new FileStream( filePath, FileMode.Create))
+                await file.CopyToAsync(stream);
+
+            this.logger.LogInformation(
+                "Saved uploaded file to {FilePath}", filePath);
+
+            return Ok(String.Format("Saved file at {0} {1}", filePath, getFileMd5(filePath)));
+
+        }
+
+
+        static string getFileMd5(string filePath) {
+            using FileStream stream = System.IO.File.OpenRead(filePath);
+            byte[] hashBytes = MD5.HashData(stream);
+            return Convert.ToHexString(hashBytes).ToLowerInvariant();
         }
     }
 }

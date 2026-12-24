@@ -107,40 +107,32 @@ docker run --rm --name app -it -p 8080:8080 app
 
 ```sh
 dd if=/dev/urandom of=test.bin bs=1K count=10
+```
+```text
+10+0 records in
+10+0 records out
+10240 bytes (10 kB, 10 KiB) copied, 0.001217 s, 8.4 MB/s
+```
+```sh
+md5sum test.bin
+```
+```text
+4079579130707b906c20339add052b2d *test.bin
+```
+```sh
 curl -X POST http://$(docker-machine ip default):8080/controller/form?foo=bar -F "file=@test.bin"
 ```
 response:
 ```text
-Saved file at test.bin. The query argument: bar
+Saved file at /tmp/uploads/test.bin 4079579130707b906c20339add052b2d
 ```
 container log:
 
 ```text
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to bind parameter 'foo' of type 'System.String'.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Attempting to validate the bound parameter 'foo' of type 'System.String' ...
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to validate the bound parameter 'foo' of type 'System.String'.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' ...
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinder Attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' using the name '' in request data ...
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.Binders.FormFileModelBinder Done attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to bind parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Attempting to validate the bound parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile' ...
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.ModelBinding.ParameterBinder Done attempting to validate the bound parameter 'file' of type 'Microsoft.AspNetCore.Http.IFormFile'.
-[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] FileManagerSample.Controllers.FileController Received form data: foo = bar, file = test.bin
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector List of registered output formatters, in the following order: ["Microsoft.AspNetCore.Mvc.Formatters.HttpNoContentOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.StreamOutputFormatter", "Microsoft.AspNetCore.Mvc.Formatters.SystemTextJsonOutputFormatter"]
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector No information found on request to perform content negotiation.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector Attempting to select an output formatter without using a content type as no explicit content types were specified for the response.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector Attempting to select the first formatter in the output formatters list which can write the result.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.DefaultOutputFormatterSelector Selected output formatter 'Microsoft.AspNetCore.Mvc.Formatters.StringOutputFormatter' and content type 'text/plain' to write the response.
-[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.ObjectResultExecutor Executing OkObjectResult, writing value of type 'System.String'.
-[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker Executed action FileManagerSample.Controllers.FileController.ReadForms (App) in 203.4989ms
-[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Routing.EndpointMiddleware Executed endpoint 'FileManagerSample.Controllers.FileController.ReadForms (App)'
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Connections Connection id "0HNQV3HLHMFNK" completed keep alive response.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets Connection id "0HNQV3HLHMFNK" received FIN.
-[04:39:37 INF][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Hosting.Diagnostics Request finished HTTP/1.1 POST http://192.168.99.103:8080/controller/form?foo=bar - 200 null text/plain; charset=utf-8 440.1277ms
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Connections Connection id "0HNQV3HLHMFNK" disconnecting.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Connections Connection id "0HNQV3HLHMFNK" stopped.
-[04:39:37 DBG][ ApplicatioName: "App" CustomProperty: "My Custom Property"] Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets Connection id "0HNQV3HLHMFNK" sending FIN because: "The Socket transport's send loop completed gracefully."
-
+info: FileManagerSample.Controllers.FileController[0]
+      Received form data: foo = bar, file = test.bin
+info: FileManagerSample.Controllers.FileController[0]
+      Saved uploaded file to /tmp/uploads/test.bin
 ```
 
 for browser driven testing use [multipart Java example](https://github.com/sergueik/springboot_study/tree/master/basic-multipart-upload)
