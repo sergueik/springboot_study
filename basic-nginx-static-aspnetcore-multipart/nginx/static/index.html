@@ -27,37 +27,31 @@
         <input id="multipleFileUploadInput" type="file" name="files" class="file-input" multiple required />
         <button type="submit" class="primary submit-btn">Submit</button>
         <div id ="input" class="hidden">endpoint: <input id="uploadFormEnpoint" type="text" value="/controller/form"></div>
-      <fieldset id = "extractFieldset">
-        <legend>Select for extraction:</legend>
-    
-        <div>
-          <input type="checkbox" id="Macros" name="extract" value="Macros">
-          <label for="Macros">Macros</label>
-        </div>
-    
-        <div>
-          <input type="checkbox" id="Queries" name="extract" value="Queries">
-          <label for="Queries">Queries</label>
-        </div>
-    
-        <div>
-          <input type="checkbox" id="Modules" name="extract" value="Modules">
-          <label for="Modules">Modules</label>
-        </div>
-    
-        <div>
-          <input type="checkbox" id="Tables" name="extract" value="Tables">
-          <label for="Tables">Tables</label>
-        </div>
-      </fieldset>
-
-    </form>
+        <fieldset id = "extractFieldset">
+          <legend>Select for extraction:</legend>      
+          <div><input type="checkbox" id="Macros" name="extract" value="Macros"><label for="Macros">Macros</label></div>      
+          <div><input type="checkbox" id="Queries" name="extract" value="Queries"><label for="Queries">Queries</label></div>      
+          <div><input type="checkbox" id="Modules" name="extract" value="Modules"><label for="Modules">Modules</label></div>
+          <div><input type="checkbox" id="Tables" name="extract" value="Tables"></div><label for="Tables">Tables</label></div>
+        </fieldset>
+        <label><input type="checkbox" id="logs" name="logs">Include logs</label> 
+      </form>
       <div class="upload-response">
-        <div id="multipleFileUploadError"></div>
-        <div id="multipleFileUploadSuccess"></div>
+        <div id="multipleFileUploadError" role="alert"></div>
+        <div id="multipleFileUploadSuccess" role="status"></div>
       </div>
+      <section id="results" aria-live="polite">
+      <div class="result-panel hidden" data-target="Modules"><h4>Modules</h4><pre/></div>
+      <div class="result-panel hidden" data-target="Macros"><h4>Macros</h4><pre/></div>
+      <div class="result-panel hidden" data-target="Tables"><h4>Tables</h4><pre/></div>
+      <div class="result-panel hidden" data-target="Queries"><h4>Queries</h4><pre/></div>
+      <div class="result-panel hidden" data-target="Reports"><h4>Reports</h4><pre/></div>
+      <div class="result-panel hidden" data-target="Forms"><h4>Forms</h4><pre/></div>
+      <div class="result-panel hidden" data-target="References"><h4>References</h4><pre/></div>
+      <div class="result-panel hidden"><h4>Logs</h4><pre/></div>
+      </section>
     </div>
-    <script src="js/main.js?v=20261222-07"></script>
+    <script src="js/main.js?v=20261223-01"></script>
     <div class="hidden">debug: <span id="debug">true</span></div>
   </body>
 </html>

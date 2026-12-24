@@ -103,6 +103,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-amd64 AS runtime
 
 WORKDIR /app
 COPY --from=build /source .
+COPY basic.accdb /tmp
 RUN echo > /app/App.runtimeconfig.json '{ "runtimeOptions": { "tfm": "net8.0", "frameworks": [{ "name": "Microsoft.NETCore.App", "version": "8.0.0" }, { "name": "Microsoft.AspNetCore.App", "version": "8.0.0" } ]} }'
 # COPY --from=build /tmp/build.log .
 CMD ["sh", "-c", "dotnet /app/App.dll"]
