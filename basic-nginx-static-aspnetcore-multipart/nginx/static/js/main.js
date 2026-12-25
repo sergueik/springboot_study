@@ -20,11 +20,9 @@ String.prototype.format = function() {
 */
 // javascript lacks built-in syntax to enforce parameter types 
 function showResults( results ){
-  console.log('show results');
   Object.entries(results || new Map() ).forEach(([target, data]) => {
     try {
       var selector = '*[target="' + target + '"]';
-	    console.log('selector: ' + selector);
       let dataElement = document.querySelector(selector);
       // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
       if (null === dataElement) {
@@ -34,7 +32,6 @@ function showResults( results ){
       dataElement.classList.remove('hidden');
       // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
       const indent = 2;
-      console.log('show result: ' + JSON.stringify(data, null,indent));
       dataElement.querySelector('pre').textContent = JSON.stringify(data, null,indent);
     } catch (error) {
       console.log('error: ' + error);
@@ -43,7 +40,6 @@ function showResults( results ){
   });  
 }
 function showLogs( logs ){
-  console.log('show log s');
   let dataElement = document.querySelector('div#logs');
   // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList 
   dataElement.classList.remove('hidden');
@@ -78,12 +74,17 @@ function uploadMultipleFiles(files = []) {
   if (selectedValues == null ){
     console.log('no selected values');
     return;
-  } else {
-    console.log(selectedValues);
   }	  
 
   uploadUrl = uploadUrl + '?extract=' + selectedValues.join();
 
+  const selectedValue = document.querySelector('input[name="media"]:checked')?.value;
+  if (selectedValue == null ){
+    console.log('no selected media');
+    return;
+  }
+
+  uploadUrl = uploadUrl + '&media=' + selectedValue;
   console.log('posting to: ' + uploadUrl);
   // nothing is logged to console
   xhr.open('POST', uploadUrl);

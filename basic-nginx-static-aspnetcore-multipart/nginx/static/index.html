@@ -28,58 +28,80 @@
       <h3>Upload Multiple Files</h3>
       <form id="multipleUploadForm" name="multipleUploadForm">
         <input id="multipleFileUploadInput" type="file" name="files" class="file-input" multiple required />
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="media" id="access" value="access" checked/>
+          <label class="form-check-label" for="access">Access</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="media" id="excel" value="excel"/>
+          <label class="form-check-label" for="excel">Excel</label>
+        </div>
+  
         <button type="submit" class="primary submit-btn">Submit</button>
+
         <div id ="input" class="hidden">endpoint: <input id="uploadFormEnpoint" type="text" value="/controller/form"></div>
         <fieldset id = "extractFieldset">
           <legend>Select for extraction:</legend>      
-          <div><input type="checkbox" id="Macros" name="extract" value="Macros"><label for="Macros">Macros</label></div>      
           <div><input type="checkbox" id="Queries" name="extract" value="Queries"><label for="Queries">Queries</label></div>      
           <div><input type="checkbox" id="Modules" name="extract" value="Modules"><label for="Modules">Modules</label></div>
+          <div><input type="checkbox" id="Macros" name="extract" value="Macros"><label for="Macros">Macros</label></div>      
           <div><input type="checkbox" id="Tables" name="extract" value="Tables"></div><label for="Tables">Tables</label></div>
         </fieldset>
-        <label><input type="checkbox" id="logs" name="logs">Include logs</label> 
+        <hr/>
+        <div>
+          <input type="checkbox" id="logs" name="logs"/>
+          <label for="logs">Include logs</label>
+        </div>
       </form>
       <div class="upload-response">
         <div id="multipleFileUploadError" role="alert"></div>
         <div id="multipleFileUploadSuccess" role="status"></div>
       </div>
-  <ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane" type="button" role="tab">
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane" type="button" role="tab">
         Queries
       </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-pane" type="button" role="tab">
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-pane" type="button" role="tab">
         Modules
       </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings-pane" type="button" role="tab">
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings-pane" type="button" role="tab">
         Macros
       </button>
-    </li>
-  </ul>
-
-  <div class="tab-content border border-top-0 p-3" id="myTabContent">
-    <div class="tab-pane fade show active" id="home-pane" role="tabpanel" tabindex="0" target="Queries">
-      <h5>Queries</h5>
-      <pre/>
-    </div>
-    <div class="tab-pane fade" id="profile-pane" role="tabpanel" target="Modules" tabindex="0">
-      <h5>Modules</h5>
-      <pre/>
-    </div>
-    <div class="tab-pane fade" id="settings-pane" role="tabpanel" tabindex="0" target="Macros">
-      <h5>Macros</h5>
-      <pre/>
-    </div>
-  </div>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tables-tab" data-bs-toggle="tab" data-bs-target="#tables-pane" type="button" role="tab">
+        Tables
+      </button>
+        </li>
+      </ul>
+      <div class="tab-content border border-top-0 p-3" id="myTabContent">
+        <div class="tab-pane fade show active" id="home-pane" role="tabpanel" tabindex="0" target="Queries">
+          <h5>Queries</h5>
+          <pre/>
+        </div>
+        <div class="tab-pane fade" id="profile-pane" role="tabpanel" target="Modules" tabindex="0">
+          <h5>Modules</h5>
+          <pre/>
+        </div>
+        <div class="tab-pane fade" id="settings-pane" role="tabpanel" tabindex="0" target="Macros">
+          <h5>Macros</h5>
+          <pre/>
+        </div>
+        <div class="tab-pane fade" id="tables-pane" role="tabpanel" tabindex="0" target="Tables">
+          <h5>Tables</h5>
+          <pre/>
+        </div>
+      </div>
 
       <div class="result-panel hidden" id="logs"><h4>Logs</h4><pre/></div>
     </div>
-    <script src="js/main.js?v=20261224-03"></script>
+    <script src="js/main.js?v=20261225-08"></script>
     <div class="hidden">debug: <span id="debug">true</span></div>
   </body>
 </html>
-
