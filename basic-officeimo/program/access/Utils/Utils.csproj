@@ -39,6 +39,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataDialog.cs" />
+    <Compile Include="FileTypeDetector.cs" />
     <Compile Include="IniFiles.cs" />
     <Compile Include="Logger.cs" />
     <Compile Include="ParseArgs.cs" />
