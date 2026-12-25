@@ -305,16 +305,81 @@ file AccessVBAInspect.dll
 AccessVBAInspect.dll: PE32 executable for MS Windows 4.00 (console), Intel i386 Mono/.Net assembly, 3 sections
 ```
 
-
-#### TODO
-
+### TODO
 
 ```text
 extract=Macros,Queries
-main.js?v=20261224-03:109  POST http://192.168.99.100/controller/form?extract=Macros,Queries 400 (Bad Request)
+main.js?v=20261224-03:109  POST http://192.168.99.100/controller/form?extract=M
+acros,Queries 400 (Bad Request)
 main.js?v=20261224-03:105 Uncaught ReferenceError: response is not defined
     at xhr.onload (main.js?v=20261224-03:105:44)
 ```
+
+
 ### See Also
   * example with [mysql, spring hibernate, nginx](https://github.com/opstree/spring3hibernate)
   * [note](https://nginx.org/ru/docs/http/ngx_http_proxy_module.html#proxy_pass)  about URI format
+---
+
+broken:
+
+```
+docker-compose  version
+```
+```text
+Docker Compose version v2.14.0
+```
+```sh
+docker version
+```
+```text
+Client:
+ Version:           19.03.1
+ API version:       1.40
+ Go version:        go1.12.7
+ Git commit:        74b1e89e8a
+ Built:             Wed Jul 31 15:18:18 2019
+ OS/Arch:           windows/amd64
+ Experimental:      false
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          19.03.12
+  API version:      1.40 (minimum version 1.12)
+  Go version:       go1.13.10
+  Git commit:       48a66213fe
+  Built:            Mon Jun 22 15:49:35 2020
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v1.2.13
+  GitCommit:        7ad184331fa3e55e52b890ea95e65ba581ae3429
+ runc:
+  Version:          1.0.0-rc10
+  GitCommit:        dc9208a3303feef5b3839f4323d9beb36df0a9dd
+ docker-init:
+  Version:          0.18.0
+  GitCommit:        fec3683
+```
+working: 
+
+```sh
+docker-compose version
+```
+```text
+docker-compose version 1.24.1, build 4667896b
+docker-py version: 3.7.3
+CPython version: 3.6.8
+OpenSSL version: OpenSSL 1.0.2q  20 Nov 2018
+
+```
+```sh
+docker version
+```
+```text
+Client:
+ Version:           19.03.1
+ ...
+  GitCommit:        fec3683
+
+```
