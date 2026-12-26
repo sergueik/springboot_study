@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using System.Reflection;
-
+using System.Diagnostics;
 using NUnit.Framework;
 using Utils;
 
@@ -10,44 +10,69 @@ namespace Test {
 	[TestFixture]
 	public class FileTypeDetectorTest {
 		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
-		private string filename  = null;
+		private string filename = null;
+		private string result = null;
+		
 		private FileTypeDetector fileTypeDetector = null;
 
 		[Test]		
 		public void test1() {
 			filename = "basic.accdb";
 			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("access", fileTypeDetector.Detect().ToLower(),  String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("access", fileTypeDetector.Detect().ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 		}
 		[Test]
 		public void test2() {
 			filename = "macro-enabled_workbook1.xlsm";
 			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("zip", fileTypeDetector.Detect().ToLower(),  String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			result = fileTypeDetector.Detect();
+			StringAssert.Contains("zip", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("excel", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
 		[Test]
 		public void test3() {
 			filename = "BlkDia.vsd";
 			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("ole", fileTypeDetector.Detect().ToLower(),  String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ole", fileTypeDetector.Detect().ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 		}
 		
 		[Test]
-		public void Test4() {
+		public void test4() {
+			filename = "sample.vsdx";
+			fileTypeDetector = new FileTypeDetector(filename);
+			result = fileTypeDetector.Detect();
+			StringAssert.Contains("zip", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("visio", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			System.Diagnostics.Debug.WriteLine("result: " + result);
+		}
+
+		[Test]
+		public void test5() {
+			filename = "sample-presentation.pptx";
+			fileTypeDetector = new FileTypeDetector(filename);
+			result = fileTypeDetector.Detect();
+			StringAssert.Contains("zip", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("power point", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			System.Diagnostics.Debug.WriteLine("result: " + result);
+		}
+
+		[Test]
+		public void Test6() {
 			string[,] cases = {
 				{ "BlkDia.vsd", "ole" },
-//				{ "OrgChart.vsd", "ole" },
-				{ "sample.vsdx", "zip" },
+				{ "sample-presentation.pptx", "zip power point" },
+				{ "sample.vsdx", "zip visio" },
 				{ "basic.accdb", "access" },
 				{ "sample2.mdb", "access" },
-				{ "macro-enabled_workbook1.xlsm", "zip" }
+				{ "macro-enabled_workbook1.xlsm", "zip excel" }
 			};
 
 			for (int i = 0; i < cases.GetLength(0); i++) {
 				string filename = cases[i, 0];
 				string expected = cases[i, 1];
 				
-				var detector =  new FileTypeDetector(filename);
+				var detector = new FileTypeDetector(filename);
 				
 				string actual = detector.Detect();
 				
