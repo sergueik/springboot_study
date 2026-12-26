@@ -4121,6 +4121,24 @@ The lifelines are represented as grouped shapes, each containing four child shap
 This does not establish that the relationship information is absent from the document. The XML dump contains page-level `Connect` records linking message-shape endpoints to lifeline connection points. The next step is to determine whether OfficeIMO exposes these relationships through another API or whether the relevant metadata is not currently surfaced.
 
 For now, this is a diagnostic checkpoint, not a failed conversion or a claim that sequence-diagram reconstruction is impossible. The extraction boundary has been identified; reconstruction remains future work.
+### Note
+
+|dimension|Java|JavaScript|
+|Elementary|Elementary-school straightforw|College-level sophisticated|
+|complexty|Explicit complexity | implicit complexity |
+|Compilation|Compiled to bytecode|Traditionally interpreted<br/>JIT-compiled nowadays|
+|Stability|Strongly typed, comparatively predictable|Dynamically typed, flexible|
+|Age|Old (1995)|Young (1995)|
+
+SPREAD (an acronym for Systems Programming, Research, Engineering, And Development)
+Well, if __James Gosling__ had been at the SPREAD presentation, I would say, um...
+
+> *"Oh, wise men."*
+
+And if __Brendan Eich__ had been there...
+
+> *"Idiots."*
+
 
 ### See Also:
   * https://github.com/TopLocalAI/vsdx-sample-files/tree/main/samples - basic samples, no sequences

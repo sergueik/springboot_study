@@ -12,29 +12,29 @@ namespace Test {
 		private static readonly string name = Assembly.GetExecutingAssembly().GetName().Name;
 		private string filename = null;
 		private string result = null;
-		
+		private const string format = @"unexpected result from FileTypeDetector: {0} = {1}";
 		private FileTypeDetector fileTypeDetector = null;
 
 		[Test]		
 		public void test1() {
 			filename = "basic.accdb";
 			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("access", fileTypeDetector.Detect().ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("access", fileTypeDetector.Detect().ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
 		}
 		[Test]
 		public void test2() {
 			filename = "macro-enabled_workbook1.xlsm";
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("ooxml", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
-			StringAssert.Contains("excel", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ooxml", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("excel", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
 		[Test]
 		public void test3() {
 			filename = "BlkDia.vsd";
 			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("ole", fileTypeDetector.Detect().ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ole", fileTypeDetector.Detect().ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
 		}
 		
 		[Test]
@@ -42,8 +42,8 @@ namespace Test {
 			filename = "sample.vsdx";
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("ooxml", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
-			StringAssert.Contains("visio", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ooxml", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("visio", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
 
@@ -52,8 +52,8 @@ namespace Test {
 			filename = "sample-presentation.pptx";
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("ooxml", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
-			StringAssert.Contains("power point", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ooxml", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("power point", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
 
@@ -65,7 +65,7 @@ namespace Test {
 				{ "sample.vsdx", "ooxml visio" },
 				{ "basic.accdb", "access" },
 				{ "sample2.mdb", "access" },
-				{ "macro-enabled_workbook1.xlsm", "ooxml excel" }
+				{ "macro-enabled_workbook1.xlsm", "ooxml macro enabled excel" }
 			};
 
 			for (int i = 0; i < cases.GetLength(0); i++) {

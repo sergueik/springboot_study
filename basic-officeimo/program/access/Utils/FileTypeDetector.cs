@@ -12,10 +12,13 @@ namespace Utils {
 		private const int length = 8;
 		private byte[] bytes = new byte[length];
 		private string filename;
-		private Dictionary<string,string> knownEntries = new Dictionary<string,string>() {
-				{ "visio/document.xml", "OOXML visio" },
-				{ "xl/workbook.xml", "OOXML excel" },
-				{ "ppt/presentation.xml", "OOXML power point" },
+
+		// NOTE : the modern syntax is 8.0/12x + only
+		private Dictionary<string,string[]> knownEntries = new Dictionary<string,string[]>() {
+			{ "OOXML visio",  new[]  { "visio/document.xml" }},
+			{ "OOXML excel", new[] { "xl/workbook.xml" }},
+			{ "OOXML macro enabled excel",new[] { "xl/workbook.xml", "xl/vbaProject.bin"}},
+			{ "OOXML power point",new[] { "ppt/presentation.xml"}},
 		};
 		public FileTypeDetector(string filename) {
 			this.filename = filename;
@@ -52,9 +55,9 @@ namespace Utils {
 			if ("ZIP".Equals(result)) {
 				entries.AddRange(viewZip(filename));
 			}
-			foreach( KeyValuePair<string, string> entry in knownEntries)				
-				if (entries.Contains(entry.Key))
-					result = entry.Value;
+			foreach( KeyValuePair<string, string[]> entry in knownEntries)
+				if ( entry.Value.All(v => entries.Contains(v)))
+					result = entry.Key;
 			
 			return result ?? "unknown";
 			
