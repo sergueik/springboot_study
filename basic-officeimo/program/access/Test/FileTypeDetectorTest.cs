@@ -26,7 +26,7 @@ namespace Test {
 			filename = "macro-enabled_workbook1.xlsm";
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("zip", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ooxml", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 			StringAssert.Contains("excel", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
@@ -42,7 +42,7 @@ namespace Test {
 			filename = "sample.vsdx";
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("zip", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ooxml", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 			StringAssert.Contains("visio", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
@@ -52,7 +52,7 @@ namespace Test {
 			filename = "sample-presentation.pptx";
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("zip", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
+			StringAssert.Contains("ooxml", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 			StringAssert.Contains("power point", result.ToLower(), String.Format(@"unexpetced result from FileTypeDetector: {0} = {1}", filename, fileTypeDetector.Detect()));
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
@@ -61,11 +61,11 @@ namespace Test {
 		public void Test6() {
 			string[,] cases = {
 				{ "BlkDia.vsd", "ole" },
-				{ "sample-presentation.pptx", "zip power point" },
-				{ "sample.vsdx", "zip visio" },
+				{ "sample-presentation.pptx", "ooxml power point" },
+				{ "sample.vsdx", "ooxml visio" },
 				{ "basic.accdb", "access" },
 				{ "sample2.mdb", "access" },
-				{ "macro-enabled_workbook1.xlsm", "zip excel" }
+				{ "macro-enabled_workbook1.xlsm", "ooxml excel" }
 			};
 
 			for (int i = 0; i < cases.GetLength(0); i++) {
