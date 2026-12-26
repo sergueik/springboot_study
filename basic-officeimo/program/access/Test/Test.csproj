@@ -70,9 +70,40 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FileTypeDetectorTest.cs" />
     <Compile Include="ProgramTest.cs" />
     <None Include="packages.config" />
     <Compile Include="ParseArgsTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\fixtures\macro-enabled_workbook1.xlsm">
+      <Link>macro-enabled_workbook1.xlsm</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\fixtures\sample2.mdb">
+      <Link>sample2.mdb</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\fixtures\BlkDia.vsd">
+      <Link>BlkDia.vsd</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\fixtures\sample.vsdx">
+      <Link>sample.vsdx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\fixtures\basic.accdb">
+      <Link>basic.accdb</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Program\Program.csproj">
