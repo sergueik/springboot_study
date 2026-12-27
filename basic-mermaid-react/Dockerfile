@@ -14,7 +14,7 @@ ADD src /app/src
 
 RUN npm run build
 
-FROM nginx:1.30.3-alpine3.23
+FROM nginx:stable-alpine3.24-slim
 
 WORKDIR /usr/share/nginx/html
 

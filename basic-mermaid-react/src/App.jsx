@@ -255,22 +255,15 @@ window.exportSvg = async function(sourceSvg) {
 
 export default function App() {
   const [diagram, setDiagram] = useState(`
-  swimlane-beta LR
-  subgraph Customer
-    Browse[Browse catalogue]
-    Pay[Pay]
+  agentflow TB
+  flow reviewer["Review Agent"]
+    changes["Gather changes"]@{ shape: input }
+    analyse["Analyse diff"]@{ shape: task }
+    lint["run_linter"]@{ shape: tool }
+    ok["Clean?"]@{ shape: decision }
+
+    changes --> analyse --> lint --> ok
   end
-  subgraph Warehouse
-    Pick[Pick items]
-    Ship[Ship order]
-  end
-  subgraph Finance
-    Invoice[Raise invoice]
-  end
-  Browse --> Pay
-  Pay --> Pick
-  Pick --> Ship
-  Pay --> Invoice
 `);
 
   const [svg, setSvg] = useState("");

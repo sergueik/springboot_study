@@ -3,72 +3,9 @@
 Latest [Mermaid](https://github.com/mermaid-js/mermaid)
 bundled with [React (software)](https://en.wikipedia.org/wiki/React_(software)) library for web and native user interfaces and [Vite](https://github.com/vitejs/vite) fast next generation frontend tooling in order to run dist as a static resource (partial success)
 
-### TL; DR
+### Latest
 
-To run the application, one needs to open the console to run the command line:
-```cmd
-pushd dist
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir=C:\temp\chrome-file-test --allow-file-access-from-files file:///%CD%\index.html
-```
-or equivalent command engaging the [create-shortcut.ps1](https://github.com/gangstanthony/PowerShell/blob/master/Create-Shortcut.ps1) call. See Puppetized version of the same in [create_simple_shortcut_ps1.erb](https://github.com/sergueik/puppetmaster_vagrant/blob/master/modules/custom_command/templates/create_simple_shortcut_ps1.erb)
-
-e.g. in powershell console
-
-```powershell
-
-$scriptCode = (get-content -path (resolve-path -path 'link_generator.ps1').path ) -join [char]10
-$scriptBlock = [scriptblock]::Create($scriptCode)
-$filepath = (resolve-path -path 'dist\index.html').path
-[Uri] $fileUri = new-object Uri($filepath)
-new-item -path 'launch.lnk' -itemtype file -erroraction silentlycontinue
-$destination = (resolve-path -path 'launch.lnk').path
-$arguments =  ('--user-data-dir=C:\temp\chrome-file-test --allow-file-access-from-files {0}' -f $fileUri.AbsoluteUri)
-$key = 'HKLM:\SOFTWARE\Classes\ChromeHTML\shell\open\command'
-$source =  (Get-Item -Path $key).GetValue('') -replace ' *--.*', ''
-& $scriptBlock -Source $source -Arguments "$arguments" -DestinationLnk "$destination" -Verbose
-
-```
-> NOTE: `Invoke-Expression` does not recognize `ArgumentList` nor `Parameter` parameter
-
-> NOTE: For a GitHub blob URL, `System.UriBuilder` is the way. The mapping is:
-
-|Component|Browser URL|Raw URL|
-|---------|-----------|-------|
-|Host|`github.com`|`raw.githubusercontent.com`|
-|Repository path|`/gangstanthony/PowerShell`|same|
-|Branch|`/blob/master/`|`/refs/heads/master/`<br/>the `/refs/heads/` part is unnecessary|
-|File path|`Create-Shortcut.ps1`|same|
-
-
-On Ubuntu, create or edit the desktop launcher `mermaid-local.desktop`:
-
-```text
-[Desktop Entry]
-Version=1.0
-Name=Mermaid Local
-GenericName=Mermaid Local on Web Browser
-Comment=Render the Mermaid Content
-Exec=/usr/bin/google-chrome-stable --user-data-dir=/tmp/chrome-file-test --allow-file-access-from-files file://[PROJECT_DIR]/dist/index.html
-Terminal=false
-Icon=[PROJECT_DIR]/icons8-workflow-80.png
-Type=Application
-Categories=Network;WebBrowser;
-MimeType=text/html;text/xml;application/xhtml_xml;image/webp;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;
-Actions=new-window;
-
-Name[en_US]=Mermaid Local
-
-[Desktop Action new-window]
-Name=New Window
-Exec=/usr/bin/google-chrome-stable --user-data-dir=/tmp/chrome-file-test --allow-file-access-from-files file://[PROJECT_DIR]/dist/index.html
-
-```
-```sh
-sed -i "s|\[PROJECT_DIR\]|$(pwd)|g" mermaid-local.desktop
-```
-![capture launcher browser](screenshots/capture-launched-browser.png)
-
-> NOTE: in the very first launch one will have to confirm few Chrome welcome dialogs.
+__Mermaid__ __13__ is a ground-up rewrite built on a modular
 
 ### Background
 
@@ -177,7 +114,7 @@ Microsoft's own development of [MarkItDown](https://markitdown.online)
 
 ```sh
 docker pull node:22.12.0-alpine
-docker pull nginx:1.30.3-alpine3.23
+docker pull nginx:stable-alpine3.24-slim
 ```
 ```sh
 IMAGE=mermaid-react
@@ -190,176 +127,291 @@ docker build -t $IMAGE -f Dockerfile .
 > NOTE: the log will vary with precence of `package-lock.json` that only kept to workaround enterprise `%2f` trouble in certain commits (e.g. `1ebe810ae82df4b22ad13bdd0f7e90b9e34decf6`):
 
 ```text
-Sending build context to Docker daemon  15.59MB
 Step 1/15 : FROM node:22.12.0-alpine AS builder
  ---> 3448d7ddbc59
 Step 2/15 : WORKDIR /app
- ---> Using cache
- ---> 53cfdb8bb677
+ ---> Running in 40427a1c2a8c
+Removing intermediate container 40427a1c2a8c
+ ---> 31959d7aa70b
 Step 3/15 : COPY package*.json /app/
- ---> Using cache
- ---> 631799504f66
+ ---> b70cfb202fbf
 Step 4/15 : ARG NPM_REGISTRY
- ---> Using cache
- ---> 9c569fb31141
+ ---> Running in 24672fd24120
+Removing intermediate container 24672fd24120
+ ---> 2ef20d87fb46
 Step 5/15 : RUN if [ -n "$NPM_REGISTRY" ]; then npm config set registry "$NPM_REGISTRY"; fi
- ---> Using cache
- ---> a21cd7941b65
+ ---> Running in f4b8c5bd370c
+Removing intermediate container f4b8c5bd370c
+ ---> 823391cbb34e
 Step 6/15 : RUN npm install || { cat /root/.npm/_logs/*.log; exit 1; }
- ---> Running in 1f6870e0451e
+ ---> Running in 2df8723611d5
 
-added 140 packages, and audited 141 packages in 1m
+added 62 packages, and audited 63 packages in 49s
 
-11 packages are looking for funding
+8 packages are looking for funding
   run `npm fund` for details
 
 found 0 vulnerabilities
 npm notice
-npm notice New major version of npm available! 10.9.0 -> 12.2.2
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
-npm notice To update run: npm install -g npm@12.2.2
+npm notice New major version of npm available! 10.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
 npm notice
-Removing intermediate container 1f6870e0451e
- ---> b43e574b198c
+Removing intermediate container 2df8723611d5
+ ---> 87eae149f8bb
 Step 7/15 : COPY index.html vite.config.js favicon.png /app/
- ---> 7a46485ae33c
+ ---> 36aaffa93cef
 Step 8/15 : ADD src /app/src
- ---> ed46526a5ffd
+ ---> b4116c9d3cc7
 Step 9/15 : RUN npm run build
- ---> Running in 7a771ad51d88
+ ---> Running in 4e94f8e260a7
 
-> mermaid-react@0.2.0 build
+> mermaid-react@0.4.0 build
 > vite build
 
-vite v8.3.8 building client environment for production...
+vite v8.4.6 building client environment for production...
 transforming...
-[plugin rolldown:vite-resolve] Module "util" has been externalized for browser compatibility, imported by "/app/node_modules/blob-stream/index.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
 [plugin rolldown:vite-resolve] Module "stream" has been externalized for browser compatibility, imported by "/app/node_modules/blob-stream/index.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
-✓ 1569 modules transformed.
+[plugin rolldown:vite-resolve] Module "util" has been externalized for browser compatibility, imported by "/app/node_modules/blob-stream/index.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 1398 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/assets/favicon-Zy_Yp00f.png                                                         0.66 kB
-dist/index.html                                                                          1.36 kB │ gzip:   0.46 kB
-dist/assets/pie-XZMESJXO-BkOyCedx.js                                                     0.10 kB │ gzip:   0.12 kB
-dist/assets/info-OHQRW6UA-D3f9en0a.js                                                    0.10 kB │ gzip:   0.12 kB
-dist/assets/radar-ABXABTNO-CfxPUqgx.js                                                   0.10 kB │ gzip:   0.12 kB
-dist/assets/packet-JDAUHWVQ-BPtF6PPI.js                                                  0.11 kB │ gzip:   0.12 kB
-dist/assets/cynefin-EF2NZ3EQ-BoCGwdk4.js                                                 0.11 kB │ gzip:   0.12 kB
-dist/assets/treemap-SAJKECNS-DIm4KacE.js                                                 0.11 kB │ gzip:   0.12 kB
-dist/assets/wardley-7MLQ67FV-ZJCQVSPx.js                                                 0.11 kB │ gzip:   0.12 kB
-dist/assets/gitGraph-VSP46ZUC-CF3RSxCv.js                                                0.11 kB │ gzip:   0.12 kB
-dist/assets/railroad-I3PHUGI6-C7pKS08o.js                                                0.11 kB │ gzip:   0.12 kB
-dist/assets/treeView-D4JQ5SDB-Dr_ne_22.js                                                0.11 kB │ gzip:   0.12 kB
-dist/assets/railroad-peg-JR7BVNR7-D_Us9wAk.js                                            0.11 kB │ gzip:   0.13 kB
-dist/assets/architecture-WOLXFQ4H-BVmOKT6g.js                                            0.11 kB │ gzip:   0.13 kB
-dist/assets/railroad-abnf-LNEFI6M7-ChrckDFx.js                                           0.11 kB │ gzip:   0.13 kB
-dist/assets/railroad-ebnf-DWYD2UWJ-29s4hWqg.js                                           0.11 kB │ gzip:   0.13 kB
-dist/assets/eventmodeling-K75KTNOO-BII2i0MJ.js                                           0.11 kB │ gzip:   0.13 kB
-dist/assets/__vite-optional-peer-dep_canvg_svg-exportjs-browser-mNUDxd_4.js              0.12 kB │ gzip:   0.12 kB
-dist/assets/__vite-optional-peer-dep_pdfkit_svg-exportjs-browser-N1KX9UJ0.js             0.12 kB │ gzip:   0.12 kB
-dist/assets/__vite-optional-peer-dep_svg-to-pdfkit_svg-exportjs-browser-va1HP462.js      0.13 kB │ gzip:   0.13 kB
-dist/assets/chunk-Y2CYZVJY-DsF7k-Jl.js                                                   0.15 kB │ gzip:   0.14 kB
-dist/assets/chunk-2Q5K7J3B-C1jixKkw.js                                                   0.19 kB │ gzip:   0.16 kB
-dist/assets/chunk-JWPE2WC7-DVXcaiue.js                                                   0.22 kB │ gzip:   0.17 kB
-dist/assets/chunk-XXDRQBXY-i7MKP1NY.js                                                   0.26 kB │ gzip:   0.22 kB
-dist/assets/chunk-5VM5RSS4-ZNzvKenW.js                                                   0.36 kB │ gzip:   0.27 kB
-dist/assets/flowDiagram-MALGAFMO-DZPsClzt.js                                             0.45 kB │ gzip:   0.26 kB
-dist/assets/chunk-TU62E6Q5-vp5xeYd1.js                                                   0.57 kB │ gzip:   0.40 kB
-dist/assets/chunk-J5ZVWO5B-oDCd-gWO.js                                                   0.63 kB │ gzip:   0.43 kB
-dist/assets/infoDiagram-KBXO4MBG-cMfV9Cfe.js                                             0.65 kB │ gzip:   0.42 kB
-dist/assets/swimlanesDiagram-OMPLPG4O-tjaOqoKA.js                                        0.71 kB │ gzip:   0.43 kB
-dist/assets/sizeCapture-INFHLROL-3uHXrFqA.js                                             0.87 kB │ gzip:   0.51 kB
-dist/assets/rolldown-runtime-COiEfhsA.js                                                 1.11 kB │ gzip:   0.62 kB
-dist/assets/chunk-LEVMRMFU-aarFh5Aq.js                                                   1.42 kB │ gzip:   0.79 kB
-dist/assets/blob-stream-CvQ_hpSk.js                                                      1.55 kB │ gzip:   0.70 kB
-dist/assets/railroadDiagram-MRQ6NCDL-BSSrokUV.js                                         1.67 kB │ gzip:   0.78 kB
-dist/assets/abnfDiagram-S7VZAUFO-Dg0bp650.js                                             1.85 kB │ gzip:   0.90 kB
-dist/assets/chunk-X4PVCEUW-DlehkGvG.js                                                   1.95 kB │ gzip:   0.95 kB
-dist/assets/chunk-HFQBQIA3-DM7z7zhg.js                                                   1.98 kB │ gzip:   0.90 kB
-dist/assets/pegDiagram-FD4XPPHP-DKCKRHKE.js                                              2.01 kB │ gzip:   0.94 kB
-dist/assets/ebnfDiagram-UZSYDL2S-B_rHXYQ6.js                                             2.07 kB │ gzip:   0.89 kB
-dist/assets/diagram-DNEMPZML-CUdiLG4-.js                                                 4.34 kB │ gzip:   1.90 kB
-dist/assets/pieDiagram-J4AKIIQI-tCsE-HwC.js                                              5.00 kB │ gzip:   2.12 kB
-dist/assets/bpmnIcons-APHXDYXF-C0jbCElo.js                                               5.21 kB │ gzip:   1.15 kB
-dist/assets/chunk-KS47KZWR-B-Y-fHLo.js                                                   5.43 kB │ gzip:   2.49 kB
-dist/assets/chunk-R3KSYZAL-C-y1wYKj.js                                                   5.89 kB │ gzip:   2.71 kB
-dist/assets/diagram-L3MUGCDN-DlB7lfFQ.js                                                 6.07 kB │ gzip:   2.57 kB
-dist/assets/diagram-XPFHEONP-BIlQamyb.js                                                 8.12 kB │ gzip:   3.63 kB
-dist/assets/cynefinDiagram-L36ESFBY-DGl8i2Iv.js                                          9.94 kB │ gzip:   3.51 kB
-dist/assets/chunk-KQLB2F66-mjbj8J5J.js                                                  10.32 kB │ gzip:   4.29 kB
-dist/assets/diagram-MHCOC4E2-_7J2qqho.js                                                10.94 kB │ gzip:   4.24 kB
-dist/assets/chunk-6MUBBAK2-B2a72OhG.js                                                  15.39 kB │ gzip:   6.10 kB
-dist/assets/chunk-OY52VR5R-C2JfAhOt.js                                                  15.64 kB │ gzip:   4.35 kB
-dist/assets/diagram-LA4NIPWU-CzR8X1f_.js                                                16.12 kB │ gzip:   5.65 kB
-dist/assets/mermaid-parser.core-Ct0f9kDv.js                                             16.61 kB │ gzip:   3.93 kB
-dist/assets/ishikawaDiagram-M35NCXHK-RkxjP3-6.js                                        17.30 kB │ gzip:   6.53 kB
-dist/assets/kanban-definition-BZKZHSQY-I1LVVxL0.js                                      20.22 kB │ gzip:   7.14 kB
-dist/assets/d3-selection-COWvaQNI.js                                                    20.94 kB │ gzip:   7.36 kB
-dist/assets/mindmap-definition-I2QAS2VK-zU8nJO8L.js                                     22.80 kB │ gzip:   7.63 kB
-dist/assets/journeyDiagram-OPLOXDXO-DiTZE0ce.js                                         23.17 kB │ gzip:   8.15 kB
-dist/assets/graphlib-DS17s2tU.js                                                        23.90 kB │ gzip:   8.31 kB
-dist/assets/wardleyDiagram-S7YFUSEH-Cvek152z.js                                         25.20 kB │ gzip:   6.55 kB
-dist/assets/d3-shape-D-5p59x6.js                                                        25.62 kB │ gzip:   6.39 kB
-dist/assets/rough.esm-Dy-Kn_BL.js                                                       27.10 kB │ gzip:   8.85 kB
-dist/assets/gitGraphDiagram-STJD7YCW-DrH9CAO5.js                                        29.00 kB │ gzip:   8.53 kB
-dist/assets/timeline-definition-SEUHKTQE-DPT5UTuj.js                                    30.46 kB │ gzip:  10.02 kB
-dist/assets/erDiagram-EYBAPDEH-BGFwQB9_.js                                              30.54 kB │ gzip:  10.53 kB
-dist/assets/requirementDiagram-Y7LWUY3S-Dxxhnbw7.js                                     30.98 kB │ gzip:   9.79 kB
-dist/assets/quadrantDiagram-XTYBLID2-GkyZRPGg.js                                        33.52 kB │ gzip:   9.74 kB
-dist/assets/sankeyDiagram-WGJFYUXA-WAUgPgbH.js                                          38.82 kB │ gzip:  14.66 kB
-dist/assets/d3-scale-CElPUUud.js                                                        40.67 kB │ gzip:  14.78 kB
-dist/assets/vennDiagram-NNMJR3RB-B8MEIBUb.js                                            41.18 kB │ gzip:  15.11 kB
-dist/assets/stateDiagram-v2-FJ4FJNEA-BWuTj7OJ.js                                        41.45 kB │ gzip:  13.83 kB
-dist/assets/blockDiagram-APKKGZFW-Ds6g4tse.js                                           42.35 kB │ gzip:  13.85 kB
-dist/assets/xychartDiagram-GGNKY7IX-Bx85A-Rz.js                                         43.21 kB │ gzip:  11.86 kB
-dist/assets/dagre-SPEB5RXH-C5QlJ7aq.js                                                  47.80 kB │ gzip:  17.07 kB
-dist/assets/classDiagram-v2-L25IHNXF-BgmgHTL9.js                                        49.63 kB │ gzip:  16.12 kB
-dist/assets/chunk-STOXU5M4-lNwrFBkV.js                                                  51.23 kB │ gzip:  16.63 kB
-dist/assets/ganttDiagram-23REXITY-oLeJwOkW.js                                           53.01 kB │ gzip:  17.63 kB
-dist/assets/chunk-QB3YPZ4I-DfeRDiex.js                                                  64.35 kB │ gzip:  20.87 kB
-dist/assets/c4Diagram-KJ2TOQU5-CvLRT6AC.js                                              65.09 kB │ gzip:  18.63 kB
-dist/assets/diagram-3B7GL73J-Bi_MOWIz.js                                                80.37 kB │ gzip:  25.13 kB
-dist/assets/cose-bilkent-JH36ORCC-C6J2IoHg.js                                           81.23 kB │ gzip:  21.53 kB
-dist/assets/sequenceDiagram-5NDRBG5M-Bncegqtd.js                                       117.68 kB │ gzip:  31.28 kB
-dist/assets/swimlanes-UMQ2AFYF-kYNojH_t.js                                             117.80 kB │ gzip:  40.48 kB
-dist/assets/chunk-AXFCVDMN-XL0kFDxy.js                                                 122.74 kB │ gzip:  31.43 kB
-dist/assets/architectureDiagram-YGSQEFNW-B-UDOd8v.js                                   148.87 kB │ gzip:  41.11 kB
-dist/assets/usecaseDiagram-AFA6YXN4-Bqy9s3qI.js                                        187.82 kB │ gzip:  49.22 kB
-dist/assets/chunk-BG4553SI-Di8yMrb5.js                                                 243.02 kB │ gzip:  41.01 kB
-dist/assets/katex-MEuSR36T.js                                                          258.78 kB │ gzip:  77.66 kB
-dist/assets/cytoscape.esm-nTrd5EVq.js                                                  441.71 kB │ gzip: 139.68 kB
-dist/assets/index-Cmi_YQ-f.js                                                          459.13 kB │ gzip: 139.95 kB
-dist/assets/chunk-NGNAAXSQ-DI_UYJZ4.js                                                 629.04 kB │ gzip: 127.32 kB
-dist/assets/elk-XV6XMXQE-B-GY9hV0.js                                                 1,498.89 kB │ gzip: 465.88 kB
+dist/index.html                                                                        0.35 kB │ gzip:   0.24 kB
+dist/assets/favicon-Zy_Yp00f.png                                                       0.66 kB
+dist/assets/index-D3I3hlj1.css                                                         1.39 kB │ gzip:   0.63 kB
+dist/assets/stop-Dt7yHkhq.js                                                           0.04 kB │ gzip:   0.06 kB
+dist/assets/tags-only-CNIM7VGq.js                                                      0.07 kB │ gzip:   0.08 kB
+dist/assets/rect-C3bCiwce.js                                                           0.09 kB │ gzip:   0.09 kB
+dist/assets/__vite-optional-peer-dep_canvg_svg-exportjs-browser-mNUDxd_4.js            0.12 kB │ gzip:   0.12 kB
+dist/assets/__vite-optional-peer-dep_pdfkit_svg-exportjs-browser-N1KX9UJ0.js           0.12 kB │ gzip:   0.12 kB
+dist/assets/__vite-optional-peer-dep_svg-to-pdfkit_svg-exportjs-browser-va1HP462.js    0.13 kB │ gzip:   0.13 kB
+dist/assets/tint-DCuTtVdv.js                                                           0.15 kB │ gzip:   0.13 kB
+dist/assets/shares-0wk40KAz.js                                                         0.16 kB │ gzip:   0.14 kB
+dist/assets/recovery-CPZrstGi.js                                                       0.17 kB │ gzip:   0.16 kB
+dist/assets/grown-mHM0125q.js                                                          0.18 kB │ gzip:   0.13 kB
+dist/assets/ascii-BBpbRQ5f.js                                                          0.20 kB │ gzip:   0.18 kB
+dist/assets/placement-key-0A6ykhX_.js                                                  0.21 kB │ gzip:   0.16 kB
+dist/assets/authored-D3IvGpl4.js                                                       0.21 kB │ gzip:   0.19 kB
+dist/assets/segment-clip-BhDHNyZO.js                                                   0.22 kB │ gzip:   0.19 kB
+dist/assets/title-CMaZemlT.js                                                          0.29 kB │ gzip:   0.20 kB
+dist/assets/fold-E63JysOo.js                                                           0.32 kB │ gzip:   0.26 kB
+dist/assets/load-hook-CBxNLvf9.js                                                      0.35 kB │ gzip:   0.25 kB
+dist/assets/facet-BcnPczg4.js                                                          0.37 kB │ gzip:   0.26 kB
+dist/assets/support-DDbqkoAn.js                                                        0.38 kB │ gzip:   0.27 kB
+dist/assets/display-text-m14IIlOW.js                                                   0.40 kB │ gzip:   0.28 kB
+dist/assets/curve-Bs5PBCeC.js                                                          0.40 kB │ gzip:   0.27 kB
+dist/assets/drop-DAUSw4c2.js                                                           0.40 kB │ gzip:   0.29 kB
+dist/assets/bounds-BRRlgmil.js                                                         0.40 kB │ gzip:   0.23 kB
+dist/assets/forms-B3ZWiQCL.js                                                          0.40 kB │ gzip:   0.26 kB
+dist/assets/snap-BVtRG0kK.js                                                           0.40 kB │ gzip:   0.26 kB
+dist/assets/expected-0GEXB-xn.js                                                       0.41 kB │ gzip:   0.26 kB
+dist/assets/domains-CorlISFt.js                                                        0.42 kB │ gzip:   0.23 kB
+dist/assets/redux-dark-CCbqC4Lg.js                                                     0.42 kB │ gzip:   0.30 kB
+dist/assets/options-BKKkzQug.js                                                        0.45 kB │ gzip:   0.30 kB
+dist/assets/icons-BJDNWopY.js                                                          0.45 kB │ gzip:   0.32 kB
+dist/assets/unknown-icon-ac8r5Y3V.js                                                   0.46 kB │ gzip:   0.32 kB
+dist/assets/outline-DOVDL1bf.js                                                        0.46 kB │ gzip:   0.29 kB
+dist/assets/dark-Cfi__Uyd.js                                                           0.50 kB │ gzip:   0.34 kB
+dist/assets/view-T7nrKwTY.js                                                           0.50 kB │ gzip:   0.31 kB
+dist/assets/state-helpers-CejLvmwp.js                                                  0.53 kB │ gzip:   0.33 kB
+dist/assets/style-keys-BMZGQwss.js                                                     0.53 kB │ gzip:   0.35 kB
+dist/assets/ellipsis-Vpa2TooI.js                                                       0.54 kB │ gzip:   0.35 kB
+dist/assets/font-size-Dkxf71Cy.js                                                      0.54 kB │ gzip:   0.35 kB
+dist/assets/scales-DnEpBi8H.js                                                         0.55 kB │ gzip:   0.34 kB
+dist/assets/symbol-end-8mbNLmXR.js                                                     0.57 kB │ gzip:   0.38 kB
+dist/assets/sequence-BFyv5ViW.js                                                       0.58 kB │ gzip:   0.39 kB
+dist/assets/redux-dark-color-BS3BakPO.js                                               0.63 kB │ gzip:   0.42 kB
+dist/assets/label-source-C7UJ0566.js                                                   0.65 kB │ gzip:   0.38 kB
+dist/assets/classic-geometry-DPqNLgp0.js                                               0.67 kB │ gzip:   0.27 kB
+dist/assets/embed-block-IvIorJSE.js                                                    0.69 kB │ gzip:   0.37 kB
+dist/assets/graph-Dysu_ipv.js                                                          0.73 kB │ gzip:   0.44 kB
+dist/assets/measurer-KXSAU6Iw.js                                                       0.75 kB │ gzip:   0.56 kB
+dist/assets/generic-types-C5R-cz-C.js                                                  0.76 kB │ gzip:   0.42 kB
+dist/assets/tokens-BUyznhrY.js                                                         0.78 kB │ gzip:   0.39 kB
+dist/assets/graph-BD10KtEZ.js                                                          0.79 kB │ gzip:   0.50 kB
+dist/assets/document-DbE8RVq4.js                                                       0.80 kB │ gzip:   0.47 kB
+dist/assets/heap-Bzwnx28m.js                                                           0.85 kB │ gzip:   0.41 kB
+dist/assets/base-B98nbbW9.js                                                           0.91 kB │ gzip:   0.51 kB
+dist/assets/sizes-D_pRR04r.js                                                          0.94 kB │ gzip:   0.55 kB
+dist/assets/group-title-position-CfkeBm9E.js                                           0.97 kB │ gzip:   0.54 kB
+dist/assets/embed-KMz9RudS.js                                                          0.98 kB │ gzip:   0.54 kB
+dist/assets/styled-graph-DN2Xkj1N.js                                                   1.05 kB │ gzip:   0.60 kB
+dist/assets/neo-CzMKnqeF.js                                                            1.13 kB │ gzip:   0.60 kB
+dist/assets/neo-dark-CxoTykjV.js                                                       1.26 kB │ gzip:   0.70 kB
+dist/assets/pin-D_sAB5Ey.js                                                            1.27 kB │ gzip:   0.72 kB
+dist/assets/label-source-BK1P48gG.js                                                   1.32 kB │ gzip:   0.71 kB
+dist/assets/style-sources-aYucko5_.js                                                  1.33 kB │ gzip:   0.65 kB
+dist/assets/common-values-D_pSwuNY.js                                                  1.34 kB │ gzip:   0.67 kB
+dist/assets/redux-dark-values-B-cjV4M_.js                                              1.36 kB │ gzip:   0.63 kB
+dist/assets/cursor-DkyHOm3U.js                                                         1.37 kB │ gzip:   0.58 kB
+dist/assets/entities-CT-rcZkb.js                                                       1.40 kB │ gzip:   0.92 kB
+dist/assets/ascii-Cz3wZv-R.js                                                          1.43 kB │ gzip:   0.75 kB
+dist/assets/graph-cOUcAuQy.js                                                          1.43 kB │ gzip:   0.77 kB
+dist/assets/blob-stream-DpQ8ww-w.js                                                    1.54 kB │ gzip:   0.70 kB
+dist/assets/check-D9CzjDuF.js                                                          1.56 kB │ gzip:   0.63 kB
+dist/assets/ascii-POqZ5jZv.js                                                          1.64 kB │ gzip:   1.01 kB
+dist/assets/readers-BM8QXyJT.js                                                        1.67 kB │ gzip:   0.85 kB
+dist/assets/support-B8xJzs1v.js                                                        1.73 kB │ gzip:   0.92 kB
+dist/assets/arrowheads-DR1iiJJP.js                                                     1.75 kB │ gzip:   0.66 kB
+dist/assets/chart-Bg9tD29m.js                                                          1.76 kB │ gzip:   0.95 kB
+dist/assets/neutral-DO2B370j.js                                                        1.80 kB │ gzip:   0.84 kB
+dist/assets/line-tokens-BUKIwGZv.js                                                    1.87 kB │ gzip:   0.94 kB
+dist/assets/classic-dark-BkaQ4Ylb.js                                                   1.94 kB │ gzip:   0.89 kB
+dist/assets/manifest-loaders-DzsbnXCN.js                                               1.97 kB │ gzip:   0.77 kB
+dist/assets/canvas-D_NFcsp8.js                                                         2.05 kB │ gzip:   1.03 kB
+dist/assets/labels-Coxurmf8.js                                                         2.06 kB │ gzip:   1.08 kB
+dist/assets/ascii-l7C4d3tV.js                                                          2.10 kB │ gzip:   1.06 kB
+dist/assets/outline-DncYIstj.js                                                        2.11 kB │ gzip:   1.04 kB
+dist/assets/config-B4meoYsf.js                                                         2.12 kB │ gzip:   1.08 kB
+dist/assets/declarations-BhFj4mPe.js                                                   2.13 kB │ gzip:   1.10 kB
+dist/assets/forest-CpqeGw4z.js                                                         2.15 kB │ gzip:   0.91 kB
+dist/assets/ascii-uiY2AsoA.js                                                          2.17 kB │ gzip:   1.17 kB
+dist/assets/classic-DSTgunm3.js                                                        2.31 kB │ gzip:   1.02 kB
+dist/assets/lanes-boVTEcc5.js                                                          2.33 kB │ gzip:   1.15 kB
+dist/assets/paint-3jf8sgPT.js                                                          2.40 kB │ gzip:   1.05 kB
+dist/assets/framed-D6PHR6So.js                                                         2.40 kB │ gzip:   1.23 kB
+dist/assets/v12-text-B8zeAN0E.js                                                       2.42 kB │ gzip:   1.12 kB
+dist/assets/font-tables-D2UNgKqJ.js                                                    2.43 kB │ gzip:   1.24 kB
+dist/assets/ascii-BKTrYx89.js                                                          2.44 kB │ gzip:   1.17 kB
+dist/assets/chars-BOGHLeXb.js                                                          2.51 kB │ gzip:   1.26 kB
+dist/assets/ascii-qj5r-1Md.js                                                          2.68 kB │ gzip:   1.41 kB
+dist/assets/preamble-D5ChEif6.js                                                       2.79 kB │ gzip:   1.33 kB
+dist/assets/document-CxsgZKzA.js                                                       2.80 kB │ gzip:   1.48 kB
+dist/assets/lazy-Bzseoj-K.js                                                           2.82 kB │ gzip:   1.30 kB
+dist/assets/node-paint-5JQ8A9mD.js                                                     2.96 kB │ gzip:   1.31 kB
+dist/assets/rule-parser-D5Uj7U1i.js                                                    2.98 kB │ gzip:   1.37 kB
+dist/assets/ascii-EwPPgPw_.js                                                          3.08 kB │ gzip:   1.61 kB
+dist/assets/ascii-B5suXa-f.js                                                          3.10 kB │ gzip:   1.63 kB
+dist/assets/ascii--XVYaiwL.js                                                          3.21 kB │ gzip:   1.52 kB
+dist/assets/draw-DJKYg98Q.js                                                           3.27 kB │ gzip:   1.79 kB
+dist/assets/ascii-CjPTku_j.js                                                          3.37 kB │ gzip:   1.77 kB
+dist/assets/ascii-D9IvppCh.js                                                          3.39 kB │ gzip:   1.66 kB
+dist/assets/ascii-DtUAh35t.js                                                          3.47 kB │ gzip:   1.64 kB
+dist/assets/ascii-DYcanjZ_.js                                                          3.48 kB │ gzip:   1.47 kB
+dist/assets/ascii-2cRMl6wV.js                                                          3.49 kB │ gzip:   1.74 kB
+dist/assets/web-fonts-YkM-x_8T.js                                                      3.65 kB │ gzip:   1.68 kB
+dist/assets/ascii-DmJdXYtQ.js                                                          3.65 kB │ gzip:   1.82 kB
+dist/assets/dist-C5wOlwrP.js                                                           3.79 kB │ gzip:   1.82 kB
+dist/assets/basic-DtIsZu66.js                                                          3.91 kB │ gzip:   1.79 kB
+dist/assets/scale-J4A9FTRB.js                                                          4.12 kB │ gzip:   1.98 kB
+dist/assets/state-lexer-BIaUwCUS.js                                                    4.18 kB │ gzip:   1.69 kB
+dist/assets/ascii-0-nB5teO.js                                                          4.39 kB │ gzip:   2.04 kB
+dist/assets/ascii-CS75vZBx.js                                                          4.45 kB │ gzip:   2.13 kB
+dist/assets/ascii-Dedfqvqa.js                                                          4.57 kB │ gzip:   2.15 kB
+dist/assets/ascii-D2J-UZLq.js                                                          4.60 kB │ gzip:   2.20 kB
+dist/assets/ascii-evwYXb6X.js                                                          4.61 kB │ gzip:   2.09 kB
+dist/assets/ascii-BDKSgaKx.js                                                          4.65 kB │ gzip:   2.04 kB
+dist/assets/table-niDQGqI0.js                                                          4.68 kB │ gzip:   1.99 kB
+dist/assets/ascii-C_4RN-qK.js                                                          4.73 kB │ gzip:   2.32 kB
+dist/assets/ascii-DkOMywaa.js                                                          5.02 kB │ gzip:   2.49 kB
+dist/assets/prepare-DGxDLdva.js                                                        5.02 kB │ gzip:   2.20 kB
+dist/assets/ascii-Cp5ibLhl.js                                                          5.04 kB │ gzip:   1.86 kB
+dist/assets/ascii-AtXUoy0V.js                                                          5.06 kB │ gzip:   2.41 kB
+dist/assets/route-BmwYYQU-.js                                                          5.06 kB │ gzip:   2.12 kB
+dist/assets/ascii-DqTRBEEK.js                                                          5.09 kB │ gzip:   2.46 kB
+dist/assets/kit-CwsNtN_I.js                                                            5.15 kB │ gzip:   2.28 kB
+dist/assets/flow-tables-31ndsWrG.js                                                    5.18 kB │ gzip:   2.16 kB
+dist/assets/ascii-C7sl6USb.js                                                          5.42 kB │ gzip:   2.51 kB
+dist/assets/layout-GMTb6Ps6.js                                                         5.96 kB │ gzip:   2.67 kB
+dist/assets/block-arrow-DgrYPoIc.js                                                    6.03 kB │ gzip:   2.21 kB
+dist/assets/ascii-BMigqY5B.js                                                          6.31 kB │ gzip:   2.77 kB
+dist/assets/layout-D7O1b4cv.js                                                         6.42 kB │ gzip:   2.95 kB
+dist/assets/ascii-Dba2QT-1.js                                                          6.89 kB │ gzip:   2.84 kB
+dist/assets/links-D5CGIQbG.js                                                          7.15 kB │ gzip:   3.17 kB
+dist/assets/tree-D0tIjQPh.js                                                           7.28 kB │ gzip:   3.02 kB
+dist/assets/rule-text-CzHKu4J5.js                                                      7.35 kB │ gzip:   2.87 kB
+dist/assets/repair-BfBKH88R.js                                                         7.82 kB │ gzip:   3.37 kB
+dist/assets/diagram-GYpRkaU5.js                                                        8.06 kB │ gzip:   3.74 kB
+dist/assets/paint-DVMyPFY6.js                                                          8.14 kB │ gzip:   3.42 kB
+dist/assets/loaders-BPZxBmhH.js                                                        8.15 kB │ gzip:   2.63 kB
+dist/assets/block-pass-BAAw_5Sj.js                                                     9.09 kB │ gzip:   3.95 kB
+dist/assets/source-view-D4OdUUCT.js                                                    9.09 kB │ gzip:   3.74 kB
+dist/assets/ascii-COILPD3v.js                                                          9.40 kB │ gzip:   3.95 kB
+dist/assets/ascii-xQ42QJWH.js                                                          9.75 kB │ gzip:   4.11 kB
+dist/assets/ascii-C5uqOsts.js                                                         10.00 kB │ gzip:   3.97 kB
+dist/assets/dist-BlqNhV6v.js                                                          10.25 kB │ gzip:   4.33 kB
+dist/assets/layout-CzV_Bbi-.js                                                        10.38 kB │ gzip:   4.31 kB
+dist/assets/options-DL0vLcIS.js                                                       10.44 kB │ gzip:   4.68 kB
+dist/assets/layout-DwqC6atL.js                                                        10.65 kB │ gzip:   4.80 kB
+dist/assets/layout-DlOmPLTb.js                                                        10.76 kB │ gzip:   4.24 kB
+dist/assets/layout-BRMku667.js                                                        11.77 kB │ gzip:   5.28 kB
+dist/assets/tree-parser-CvUbp3BN.js                                                   14.09 kB │ gzip:   4.92 kB
+dist/assets/paint-QARr1mGP.js                                                         14.25 kB │ gzip:   5.55 kB
+dist/assets/layout-Dr7NmKQo.js                                                        14.58 kB │ gzip:   5.90 kB
+dist/assets/dist-CmjuC5L_.js                                                          15.03 kB │ gzip:   6.35 kB
+dist/assets/dist-CWAIoeWK.js                                                          15.64 kB │ gzip:   6.35 kB
+dist/assets/styles-D2NeRMMo.js                                                        16.36 kB │ gzip:   6.51 kB
+dist/assets/ascii-B_Bai0ON.js                                                         16.87 kB │ gzip:   6.94 kB
+dist/assets/ascii-DZ5Anbmv.js                                                         17.13 kB │ gzip:   7.27 kB
+dist/assets/dist-RZKkOd0p.js                                                          17.19 kB │ gzip:   7.33 kB
+dist/assets/dist-DM4DUlOL.js                                                          17.37 kB │ gzip:   7.27 kB
+dist/assets/dist-BGuVIWgc.js                                                          18.35 kB │ gzip:   7.32 kB
+dist/assets/dist-KQq6Ymu_.js                                                          20.10 kB │ gzip:   8.22 kB
+dist/assets/markdown-warning-Bx4wX7cv.js                                              20.23 kB │ gzip:   9.13 kB
+dist/assets/dist-CqrWto_2.js                                                          22.31 kB │ gzip:   8.17 kB
+dist/assets/icons-Dn7r61Nd.js                                                         22.63 kB │ gzip:   8.77 kB
+dist/assets/dist-DAZsaIlX.js                                                          24.15 kB │ gzip:   9.13 kB
+dist/assets/dist-B4Uapkbx.js                                                          24.18 kB │ gzip:   9.74 kB
+dist/assets/dist-VPWMixCm.js                                                          24.46 kB │ gzip:   9.48 kB
+dist/assets/layout-B7w1Cx8o.js                                                        25.83 kB │ gzip:  10.26 kB
+dist/assets/compass-CuXIImZq.js                                                       26.97 kB │ gzip:  10.35 kB
+dist/assets/dist-BzcbILNP.js                                                          27.09 kB │ gzip:  10.08 kB
+dist/assets/dist-DMRVCZqu.js                                                          27.30 kB │ gzip:  10.33 kB
+dist/assets/dist-Dzo61ZIG.js                                                          30.34 kB │ gzip:  10.09 kB
+dist/assets/dist-Bwt-XIya.js                                                          32.26 kB │ gzip:  12.63 kB
+dist/assets/layout-B19vJTwF.js                                                        32.46 kB │ gzip:  11.24 kB
+dist/assets/dist-DMKem5Nt.js                                                          36.07 kB │ gzip:  12.98 kB
+dist/assets/dist-BcSyBcpR.js                                                          36.14 kB │ gzip:  13.89 kB
+dist/assets/render-BiXiIpAN.js                                                        38.01 kB │ gzip:  14.44 kB
+dist/assets/dist-CYUSvUYi.js                                                          38.04 kB │ gzip:  13.39 kB
+dist/assets/dist-CkJUrhb2.js                                                          38.27 kB │ gzip:  13.87 kB
+dist/assets/flow-parser-C61vnAXG.js                                                   40.85 kB │ gzip:  13.49 kB
+dist/assets/dist-CntUP15W.js                                                          41.31 kB │ gzip:  14.15 kB
+dist/assets/dist-CkLDF50N.js                                                          45.55 kB │ gzip:  15.60 kB
+dist/assets/dist-D_p0NaU8.js                                                          46.12 kB │ gzip:  16.31 kB
+dist/assets/dist-C0Lmwub-.js                                                          47.24 kB │ gzip:  18.11 kB
+dist/assets/dist-BP6lcHJS.js                                                          48.26 kB │ gzip:  17.92 kB
+dist/assets/dist-DRdqJrjo.js                                                          49.23 kB │ gzip:  16.96 kB
+dist/assets/dist-CkdbkJl_.js                                                          54.13 kB │ gzip:  19.27 kB
+dist/assets/dist-B-0Y8VGp.js                                                          54.34 kB │ gzip:  18.65 kB
+dist/assets/dist-DoAN9il8.js                                                          56.79 kB │ gzip:  19.23 kB
+dist/assets/dist-fRnsUwZO.js                                                          57.34 kB │ gzip:  19.05 kB
+dist/assets/dist-BK4nBVa6.js                                                          66.84 kB │ gzip:  23.81 kB
+dist/assets/dist-DGw3x1Oz.js                                                          76.84 kB │ gzip:  24.47 kB
+dist/assets/dist-lK7ptibj.js                                                         137.13 kB │ gzip:  48.26 kB
+dist/assets/dist-D7T7Fac8.js                                                         148.63 kB │ gzip:  48.85 kB
+dist/assets/swimlane-OOKfqoPz.js                                                     151.22 kB │ gzip:  52.24 kB
+dist/assets/index-B6udHLyY.js                                                        597.90 kB │ gzip: 201.42 kB
 
 [plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 7.78s
-Removing intermediate container 7a771ad51d88
- ---> 4a0b3bb79659
-Step 10/15 : FROM nginx:1.30.3-alpine3.23
- ---> d0701bd41f82
+✓ built in 4.32s
+Removing intermediate container 4e94f8e260a7
+ ---> 10d02f91f07e
+Step 10/15 : FROM nginx:stable-alpine3.24-slim
+ ---> 7f06da742926
 Step 11/15 : WORKDIR /usr/share/nginx/html
- ---> Running in 9f4a939bfc7f
-Removing intermediate container 9f4a939bfc7f
- ---> 7e90ca262b7a
+ ---> Running in b418a9edf444
+Removing intermediate container b418a9edf444
+ ---> 6e66b9fb51b6
 Step 12/15 : COPY --from=builder /app/dist ./
- ---> e407f2da0349
+ ---> abc977a265e3
 Step 13/15 : COPY default.conf /etc/nginx/conf.d/
- ---> 45b136166dd6
+ ---> 3aa86737523b
 Step 14/15 : EXPOSE 80
- ---> Running in 3a176938b07d
-Removing intermediate container 3a176938b07d
- ---> 62de0178b407
+ ---> Running in 16a95685817c
+Removing intermediate container 16a95685817c
+ ---> 9772402d6d53
 Step 15/15 : CMD ["nginx", "-g", "daemon off;"]
- ---> Running in 2c8bda964166
-Removing intermediate container 2c8bda964166
- ---> b8851ecce844
-Successfully built b8851ecce844
+ ---> Running in 30b2209d3e8b
+Removing intermediate container 30b2209d3e8b
+ ---> d17901eac4c2
+Successfully built d17901eac4c2
 Successfully tagged mermaid-react:latest
+SECURITY WARNING: You are building a Docker image from Windows against a non-Windows Docker host. All files and directories added to build context will have '-rwxr-xr-x' permissions. It is recommended to double check and reset permissions for sensitive files and directories.
 ```
 Save the web root into `dist`:
 
@@ -441,7 +493,79 @@ then open the site in the browser `http://localhost:8000`
 
 ![Bookmark](screenshots/capture-python-bookmark.png)
 
-### Local File
+### Launcher
+
+To run the application, one needs to open the console to run the command line:
+```cmd
+pushd dist
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir=C:\temp\chrome-file-test --allow-file-access-from-files file:///%CD%\index.html
+```
+or equivalent command engaging the [create-shortcut.ps1](https://github.com/gangstanthony/PowerShell/blob/master/Create-Shortcut.ps1) call. See Puppetized version of the same in [create_simple_shortcut_ps1.erb](https://github.com/sergueik/puppetmaster_vagrant/blob/master/modules/custom_command/templates/create_simple_shortcut_ps1.erb)
+
+e.g. in powershell console
+
+```powershell
+
+$scriptCode = (get-content -path (resolve-path -path 'link_generator.ps1').path ) -join [char]10
+$scriptBlock = [scriptblock]::Create($scriptCode)
+$filepath = (resolve-path -path 'dist\index.html').path
+[Uri] $fileUri = new-object Uri($filepath)
+new-item -path 'launch.lnk' -itemtype file -erroraction silentlycontinue
+$destination = (resolve-path -path 'launch.lnk').path
+$arguments =  ('--user-data-dir=C:\temp\chrome-file-test --allow-file-access-from-files {0}' -f $fileUri.AbsoluteUri)
+$key = 'HKLM:\SOFTWARE\Classes\ChromeHTML\shell\open\command'
+$source =  (Get-Item -Path $key).GetValue('') -replace ' *--.*', ''
+& $scriptBlock -Source $source -Arguments "$arguments" -DestinationLnk "$destination" -Verbose
+
+```
+> NOTE: `Invoke-Expression` does not recognize `ArgumentList` nor `Parameter` parameter
+
+> NOTE: For a GitHub blob URL, `System.UriBuilder` is the way. The mapping is:
+
+|Component|Browser URL|Raw URL|
+|---------|-----------|-------|
+|Host|`github.com`|`raw.githubusercontent.com`|
+|Repository path|`/gangstanthony/PowerShell`|same|
+|Branch|`/blob/master/`|`/refs/heads/master/`<br/>the `/refs/heads/` part is unnecessary|
+|File path|`Create-Shortcut.ps1`|same|
+
+
+On Ubuntu, create or edit the desktop launcher `mermaid-local.desktop`:
+
+```text
+[Desktop Entry]
+Version=1.0
+Name=Mermaid Local
+GenericName=Mermaid Local on Web Browser
+Comment=Render the Mermaid Content
+Exec=/usr/bin/google-chrome-stable --user-data-dir=/tmp/chrome-file-test --allow-file-access-from-files file://[PROJECT_DIR]/dist/index.html
+Terminal=false
+Icon=[PROJECT_DIR]/icons8-workflow-80.png
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml_xml;image/webp;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;
+Actions=new-window;
+
+Name[en_US]=Mermaid Local
+
+[Desktop Action new-window]
+Name=New Window
+Exec=/usr/bin/google-chrome-stable --user-data-dir=/tmp/chrome-file-test --allow-file-access-from-files file://[PROJECT_DIR]/dist/index.html
+
+```
+```sh
+sed -i "s|\[PROJECT_DIR\]|$(pwd)|g" mermaid-local.desktop
+```
+![capture launcher browser](screenshots/capture-launched-browser-linux.png)
+
+![capture launcher browser](screenshots/capture-launched-browser-windows.png)
+
+
+> NOTE: in the very first launch one will have to confirm few Chrome welcome dialogs.
+
+
+
+### Local File (Older - May No Longer Be Relevant)
 
 Cannot open in the browser via `file://` when using the real DOS Drive letters:
 
