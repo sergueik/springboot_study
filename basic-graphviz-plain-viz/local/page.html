@@ -290,38 +290,45 @@ digraph git_basics {
   </div>
 
 <script>
-let viz = null;
+
+let vizPromise = Viz.instance();
 
 const adjust = function(svg) {
 
-  // Make SVG responsive
-  svg.removeAttribute('width');
-  svg.removeAttribute('height');
-  svg.style.width = '150%';
-  svg.style.height = 'auto';
+    // Make SVG responsive
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.style.width = '150%';
+    svg.style.height = 'auto';
 
-  // Optional: set viewBox if missing
-  if (!svg.getAttribute('viewBox')) {
-    const width = svg.viewBox.baseVal.width || 1600;
-    const height = svg.viewBox.baseVal.height || 1200;
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  }
-}
+    // Optional: set viewBox if missing
+    if (!svg.getAttribute('viewBox')) {
+        const width = svg.viewBox.baseVal.width || 1600;
+        const height = svg.viewBox.baseVal.height || 1200;
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    }
+
+    return svg;
+};
 
 function renderDot() {
-  Viz.instance().then(function(instance) {
-      viz = instance;
-      const dot = document.getElementById('dotInput').value;
 
-      const svg = viz.renderSVGElement(dot);
-      adjust(svg);
-      const output = document.getElementById('output');
-      output.innerHTML = '';
-      output.appendChild(svg);
-  }).catch(function(error) {
-      console.error(error);
-  });
+    const dot = document.getElementById('dotInput').value;
+
+    vizPromise.then(function(viz) {
+
+        const svg = viz.renderSVGElement(dot);
+
+        const output = document.getElementById('output');
+        output.innerHTML = '';
+        output.appendChild(adjust(svg));
+
+    }).catch(function(error) {
+        console.error(error);
+        document.getElementById('output').innerText = error.message;
+    });
 }
+
 /*
  * Round SVG viewBox coordinates and dimensions to integers.
  */
@@ -357,11 +364,19 @@ window.exportSvg = async function() {
 
     const svg = sourceSvg.cloneNode(true);
 
+    console.log({
+      width: svg.getAttribute('width'),
+      height: svg.getAttribute('height'),
+      viewBox: svg.getAttribute('viewBox'),
+      bbox: svg.getBBox(),
+      rect: svg.getBoundingClientRect()
+    });
+
     const data = svg.outerHTML;
 
     normalizeSvgViewBoxToIntegers(svg);
 
-    await svgExport.downloadSvg( svg, 'Graphviz diagram');
+    await svgExport.downloadSvg( svg, 'Graphviz diagram', { width: svg.viewBox.baseVal.width, height: svg.viewBox.baseVal.height });
 };
 
 window.onload = renderDot;

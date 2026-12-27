@@ -202,6 +202,15 @@ query the formats present in the media
 ```sh
 yt-dlp -x --list-formats --no-playlist --audio-quality 320K "$URL"
 ```
+> NOTE if the url contains both `watch` and `list` args keep the first only:
+```
+URL='https://www.youtube.com/watch?v=pGWtmyIHAxw'
+```
+not 
+
+```
+URL='https://www.youtube.com/watch?v=pGWtmyIHAxw&list=RDpGWtmyIHAxw'
+```
 ```text
 sb2 mhtml 48x27        0    │                 mhtml │ images                               storyboard
 sb1 mhtml 45x45        1    │                 mhtml │ images                               storyboard
@@ -226,7 +235,8 @@ sb0 mhtml 90x90        1    │                 mhtml │ images                
 308 webm  1440x1440   60    │    7.10MiB 235k https │ vp9         235k video only          1440p60, webm_dash
 315 webm  1920x1920   60    │   10.77MiB 357k https │ vp9         357k video only          2160p60, webm_dash
 ```
-update the ofiginal upload command. Also replace audio-qualiity argument to fetch the original audio
+> NOTE: ERROR: [youtube] pGWtmyIHAxw: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+update the original upload command. Also replace audio-qualiity argument to fetch the original audio
 ```
 yt-dlp -x --audio-format m4a --no-playlist -f bestaudio "$URL"
 ```
