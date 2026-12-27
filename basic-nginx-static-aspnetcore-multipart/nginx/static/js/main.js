@@ -17,25 +17,50 @@ String.prototype.format = function() {
     formatted = formatted.replace("{" + arg + "}", arguments[arg]);
   }
   return formatted;
+
 };
+
+// reserved for later use
+/*
+const matches1 = function (bytes, signature) {
+  return bytes.length >= signature.data.length &&  signature.data.every((value, index) =>  bytes[index] === value );
+}
+*/
+// reserved for later use
+/*
+const matches2 = (bytes, signature) => bytes.length >= signature.data.length && signature.data.every((value, index) => bytes[index] === value );
+*/
 
 async function detectFile(file) {
   const buffer = await file.slice(0, 8).arrayBuffer();
   const bytes = new Uint8Array(buffer);
+  // NOTE: functional javascript needs right method pickup
 
-  // Access MDB / ACCDB
-  if (bytes[0] === 0x00 && bytes[1] === 0x01 && bytes[2] === 0x00 && bytes[3] === 0x00) 
-    return 'access';
+  const signatures = [
+    { name: 'access', data: [0x00, 0x01, 0x00, 0x00] },
+    { name: 'zip', data: [0x50, 0x4B, 0x03, 0x04] },
+    { name: 'ole', data: [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1] }];
 
-  // ZIP-based Office Open XML formats
-  // https://www.microsoft.com/en-us/download/details.aspx?id=30792
-  if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) 
-    return 'zip';
+  const match = signatures.sort((a, b) => a.name.localeCompare(b.name) || b.data.length - a.data.length ).find((obj) => {
 
-  return '';
+    if (bytes.length < obj.data.length)
+      return false;
+
+    for (let cnt = 0; cnt < obj.data.length; cnt++) {
+      if (bytes[cnt] !== obj.data[cnt])
+        return false;
+    }
+
+    return true;
+  });
+
+  const kind = match ? match.name : null;
+
+  console.log(file + ' is ' + kind);
+  return kind;
 }
 
-// javascript lacks built-in syntax to enforce parameter types 
+// javascript lacks built-in syntax to enforce parameter types
 function showResults( results ){
   Object.entries(results || new Map() ).forEach(([target, data]) => {
   try {
@@ -45,7 +70,7 @@ function showResults( results ){
     if (null === dataElement) {
       console.log ('could not find element');
       return;
-    } 
+    }
     dataElement.classList.remove('hidden');
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
     const indent = 2;
@@ -54,11 +79,11 @@ function showResults( results ){
     console.log('error: ' + error);
     return;
   }
-  });  
+  });
 }
 function showLogs( logs ){
   let dataElement = document.querySelector('div#logs');
-  // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList 
+  // https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
   dataElement.classList.remove('hidden');
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
   const indent = 2
@@ -68,7 +93,7 @@ function showLogs( logs ){
 // the file upload back end typically expects a FormData
 // NOTE: syntax error would lead to console output being lost
 async function uploadMultipleFiles(files = []) {
- 
+
   const checkedBoxes = document.querySelectorAll('#extractFieldset input[type="checkbox"]:checked');
 
   const selectedValues = Array.from(checkedBoxes).map(checkbox => checkbox.value);
@@ -76,7 +101,7 @@ async function uploadMultipleFiles(files = []) {
   if (selectedValues == null ){
     console.log('no selected values');
     return;
-  }	  
+  }	
 
   let uploadUrl = document.querySelector('#uploadFormEnpoint');
   if (uploadUrl == null || uploadUrl == '' )
@@ -97,12 +122,12 @@ async function uploadMultipleFiles(files = []) {
   for (let file of files) {
     formData.append('file', file);
     var detected = await detectFile(file);
-    if (detected == selectedValue || (selectedValue=='excel' && detected == 'zip'))
+    if (detected == selectedValue || (selectedValue == 'excel' && detected == 'zip'))
       console.log('adding file: ' + file.name + '(' + detected + ')');
     else {
       console.log('mismatch detected: ' + detected );
       return;
-    }    
+    }
   }
   var xhr = new XMLHttpRequest();
   console.log('posting to: ' + uploadUrl);
@@ -121,7 +146,7 @@ async function uploadMultipleFiles(files = []) {
     try {
       var obj = JSON.parse(content);
       showResults(obj.results);
-      showLogs(obj.logs);    
+      showLogs(obj.logs);
       multipleFileUploadSuccess.innerHTML = obj.status;
     } catch (error) {
       console.log('error: ' + error);
@@ -149,15 +174,15 @@ multipleUploadForm.addEventListener('submit', async function(event) {
 
 window.addEventListener('load', function(event) {
   var xhr = new XMLHttpRequest();
-  
+
   var debug = new RegExp('true', 'i').test(document.querySelector('#debug').textContent);
-  
+
   console.log('debug: '+ debug);
   var inputElement = document.querySelector('#input');
-  if (debug) { 
+  if (debug) {
     inputElement.classList.remove('hidden');
   } else {
     inputElement.classList.remove('hidden');
     inputElement.classList.add('hidden');
-  }  
+  }
 });
