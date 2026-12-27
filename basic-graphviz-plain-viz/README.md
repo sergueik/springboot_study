@@ -2,7 +2,7 @@
 
 __Copilot__ and equivalent __AI__ prone to produce voluminous [Mermaid](https://en.wikipedia.org/wiki/Mermaid_(software)) or [Graphviz](https://graphviz.org/Gallery) [DOT](https://en.wikipedia.org/wiki/DOT_(graph_description_language)) *flowchart-like* markdown that is technically correct but mentally expensive to parse.
 This lightweight __DOT__ renderer is for air-gapped and constrained environments
-for machine-generated flow descriptions
+for machine-generated flow descriptions. Confirm by trying the samples from [graphviz gallery](https://graphviz.org/gallery/)
 
 An AI asissted engineer can:
 
@@ -63,9 +63,10 @@ mvn -DskipTests spring-boot:run
 start /c/Program\ Files/Google/Chrome/Application/chrome.exe http://localhost:7070/application
 ```
 ![Render Static](screenshots/capture-static.png)
+
 #### Updating to Latest (Optional)
 
-store fikes locally. Replace URL with your enterprise artifactory or CDN
+store files locally. Replace URL with your enterprise artifactory or CDN
 
 ```sh
 curl -skLO https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.js 

@@ -239,6 +239,10 @@ shows(truncated):
 2026-08-12 09:31:55.758 DEBUG 31504 --- [nio-7070-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to example.controller.HomeController#index(Model)
 
 ```
+### Latest
+
+The `full.render.js` has been a worker/renderer bundle from the legacy `viz.js` `2.1.2` package (published in 2018) and is no longer distributed as a separate file in modern releases.
+The project moved to the scoped package `@viz-js/viz`, where the latest version is `3.32.0` (released December 2026)
 
 ### See Also
 
