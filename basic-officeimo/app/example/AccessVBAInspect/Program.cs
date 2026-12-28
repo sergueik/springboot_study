@@ -34,6 +34,12 @@ namespace AccessVBAInspect {
             var exitCode = 0;
             foreach (FileInfo file in files) {
                 try {
+                    FileTypeDetector fileTypeDetector = new FileTypeDetector(file.FullName);
+                    if (fileTypeDetector.Detect().IndexOf("access", StringComparison.OrdinalIgnoreCase) < 0) { 
+                        logs.Add(String.Format("Source file {0} not access database", file.FullName));
+                        exitCode = 1;
+                        continue;
+                    }
                     using (AccessDocument source = AccessDocument.Load(file.FullName, new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly })) {
                         if (source is null) {
                             logs.Add(String.Format("Source file {0} not read", file.FullName));

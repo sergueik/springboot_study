@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using ICSharpCode.SharpZipLib.Core;
 using ICSharpCode.SharpZipLib.Zip;
 using System.IO.Compression;
 using System.Collections.Generic;
@@ -45,18 +44,17 @@ namespace Utils {
 
 		public string Detect() {
 			string result = null;
-			foreach (FileHeader header in knownHeaders)
-				if (header.Matches(bytes)) {
-					result = header.Name;
-					break;
-				}
+			Func<FileHeader, bool> predicate =  delegate(FileHeader h) { return h.Matches(bytes); };
+			FileHeader header = knownHeaders.FirstOrDefault(predicate);
+			// FileHeader header =  knownHeaders.FirstOrDefault((FileHeader o)=> o.Matches(bytes));
+			result = header == null ? null : header.Name;
 			var entries = new List<string>();
 			
 			if ("ZIP".Equals(result)) {
 				entries.AddRange(viewZip(filename));
 			}
 			foreach( KeyValuePair<string, string[]> entry in knownEntries)
-				if ( entry.Value.All(v => entries.Contains(v)))
+				if ( entry.Value.All(entries.Contains))
 					result = entry.Key;
 			
 			return result ?? "unknown";
