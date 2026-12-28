@@ -11,7 +11,7 @@ An AI asissted engineer can:
 * inspect loops, fanout, dead ends
 * reason visually
 
-do it even on isolated systems without exposing the subject infomation to official __Graphviz__ [Playground](https://magjac.com/graphviz-visual-editor) 
+do it even on isolated systems without exposing the subject infomation to official __Graphviz__ [Playground](https://magjac.com/graphviz-visual-editor)
 
 * zero external dependencies
 * no web fonts
@@ -32,15 +32,15 @@ or with full path in URI form e.g.
 "c:\Program Files\Google\Chrome\Application\chrome.exe" file:///c:/developer/sergueik/springboot_study/basic-graphviz-plain-viz/local/page.html
 ```
 ![Launch](screenshots/capture-launch.png)
-> NOTE: 
+> NOTE:
 Double-click index.html from:
-  
+
   * Windows __Explorer__
   * __Finder__
   * __Thunar__
   * __Dolphin__
   * __Nautilus__
-  
+
 …and it *works*
 
 >NOTE it will be rendere entirely locally
@@ -69,7 +69,7 @@ start /c/Program\ Files/Google/Chrome/Application/chrome.exe http://localhost:70
 store files locally. Replace URL with your enterprise artifactory or CDN
 
 ```sh
-curl -skLO https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.js 
+curl -skLO https://cdn.jsdelivr.net/npm/viz.js@2.1.2/viz.js
 curl -skLO https://cdn.jsdelivr.net/npm/viz.js@2.1.2/full.render.js
 ```
 
@@ -92,7 +92,7 @@ Heavyweight, terse, gesture-driven, obscure Cascading Menu–ToolBar–Dialog–
 
 - Visual Studio (classic and modern pseudo-light VS Code)
 - IntelliJ
-- Eclipse  
+- Eclipse
 
 are rapidly losing cultural dominance to tools that are more **text-centric, composable, and scriptable**.
 
@@ -102,16 +102,16 @@ are rapidly losing cultural dominance to tools that are more **text-centric, com
 
 Over time, these IDEs became:
 
-- Discoverable (users develop click-around muscle memory)  
-- Bloated and mentally expensive  
-- Feature-evolving proprietary project formats  
-- Praised for mouse-centric workflows  
+- Discoverable (users develop click-around muscle memory)
+- Bloated and mentally expensive
+- Feature-evolving proprietary project formats
+- Praised for mouse-centric workflows
 
 As a result, developers end up wasting cycles on:
 
-- *Where* something lives in the UI  
-- How to apply trivial command options through IDE’s Tools → Options → Preferences dialog chains  
-- Instead of *what* the operation actually is  
+- *Where* something lives in the UI
+- How to apply trivial command options through IDE’s Tools → Options → Preferences dialog chains
+- Instead of *what* the operation actually is
 
 This is **IDE choreography** rather than domain knowledge.
 
@@ -119,26 +119,26 @@ This is **IDE choreography** rather than domain knowledge.
 
 ### Mouse-Driven Workflows Fail When Tasks Are:
 
-- Repetitive  
-- To be documented  
-- To be reproduced  
-- To be automated  
-- To engage under CI/CD pipelines  
+- Repetitive
+- To be documented
+- To be reproduced
+- To be automated
+- To engage under CI/CD pipelines
 
-You cannot adequately record actions like “click here, then drag that, then press this button.”  
+You cannot adequately record actions like “click here, then drag that, then press this button.”
 
-**Anti-Champions:** Visual Studio (classic flavor), IntelliJ, XCode  
-**Subtle Twist:** 100% DIY = Visual Studio Code  
+**Anti-Champions:** Visual Studio (classic flavor), IntelliJ, XCode
+**Subtle Twist:** 100% DIY = Visual Studio Code
 
 > **Note:** VS Code claims to be not really a “heavy IDE,” but a sophisticated text editor with plugins and a command palette.
 
 Key differences:
 
-- Keyboard-first  
-- Command-driven (`Ctrl+Shift+P`)  
-- JSON configuration with no hidden option  
-- Deeply integrates terminal  
-- UI treated as **optional sugar**, not mandatory ritual  
+- Keyboard-first
+- Command-driven (`Ctrl+Shift+P`)
+- JSON configuration with no hidden option
+- Deeply integrates terminal
+- UI treated as **optional sugar**, not mandatory ritual
 
 ---
 
@@ -146,12 +146,12 @@ Key differences:
 
 AutoCAD (and similar CAD tools) became infamous for:
 
-- Cryptic gestures  
-- Icon forests  
-- Ancient commands mixed with modern UI  
-- Ultra-steep learning curves  
+- Cryptic gestures
+- Icon forests
+- Ancient commands mixed with modern UI
+- Ultra-steep learning curves
 
-Professionals often discover **command mode inside AutoCAD** as a faster and more reliable workflow.  
+Professionals often discover **command mode inside AutoCAD** as a faster and more reliable workflow.
 
 ---
 
@@ -159,43 +159,43 @@ Professionals often discover **command mode inside AutoCAD** as a faster and mor
 
 Heavy IDEs are **not dying soon enough to relax**, but are becoming:
 
-- Secondary  
-- Optional  
-- Front-ends to CLI tools  
-- Code browsers more than code drivers  
+- Secondary
+- Optional
+- Front-ends to CLI tools
+- Code browsers more than code drivers
 
 Classic IDEs (IntelliJ, Eclipse, Visual Studio heavy mode) assume:
 
-1. Open one project  
-2. Load all metadata  
-3. Index everything  
-4. Build one universe  
+1. Open one project
+2. Load all metadata
+3. Index everything
+4. Build one universe
 
 In contrast, **text-based / lightweight tools** scale horizontally and allow:
 
-- Side-by-side reasoning  
-- Mental comparison  
-- Experimentation  
-- Branch archaeology  
-- Fast switching  
+- Side-by-side reasoning
+- Mental comparison
+- Experimentation
+- Branch archaeology
+- Fast switching
 
 ---
 
 ### IDE Features Are Valuable — When Freed from Monoliths
 
-IDE features like pretty-print, auto-indent, and structured editing are valuable — but only when they **don’t imprison the workflow inside a single heavy project universe**.  
+IDE features like pretty-print, auto-indent, and structured editing are valuable — but only when they **don’t imprison the workflow inside a single heavy project universe**.
 
 Nobody seriously wants to go back to:
 
-- Manual indentation  
-- Raw Notepad editing  
-- Visually broken code  
+- Manual indentation
+- Raw Notepad editing
+- Visually broken code
 
 Code is better understood when **pretty-printed**. This feature is a **core productivity tool**, but one also needs:
 
-- Multiple independent IDE instances  
-- Ability to open the **same project or even the same file in several instances**  
-- Syntax highlighting, auto-indent, refactoring help, pretty-print — **without ceremony**  
+- Multiple independent IDE instances
+- Ability to open the **same project or even the same file in several instances**
+- Syntax highlighting, auto-indent, refactoring help, pretty-print — **without ceremony**
 
 Using the **Windows or macOS clipboard** across IDE instances is often all that’s needed to adapt existing working code into a new context.
 
@@ -205,16 +205,16 @@ Using the **Windows or macOS clipboard** across IDE instances is often all that�
 
 VS Code can run multiple windows, but it **quietly enforces a single-project ownership model** when trying to open the same project twice. Instead of giving two independent instances, it often:
 
-- Redirects the second launch to the already-open window  
-- Reuses the same workspace state  
-- Blocks the attempt entirely depending on settings and platform  
+- Redirects the second launch to the already-open window
+- Reuses the same workspace state
+- Blocks the attempt entirely depending on settings and platform
 
-Learning how to brute-force VS Code behavior changes is **extremely complex**.  
+Learning how to brute-force VS Code behavior changes is **extremely complex**.
 
 > So while VS Code looks lightweight, it still inherits a **core assumption from heavy IDEs**: one project = one authoritative workspace.
 
 
-#### 
+####
 
 Spring in general already feels closer to the age of steam engines than modern lightweight machinery: immense utility, formidable complexity, and an alarming number of moving parts.
 
@@ -234,10 +234,10 @@ One may imagine that when Leonardo da Vinci was asked to solve the difficult pro
 *You can use Spring*.
 
 
-Legend says that when  [Leonardo da Vinci](https://en.wikipedia.org/wiki/Leonardo_da_Vinci) was asked how to fire a 15th-century innovated [MatchLock](https://en.wikipedia.org/wiki/Matchlock) pistol - a decisive improvement over the older [Hand Cannon](https://en.wikipedia.org/wiki/Hand_cannon) - with *one hand* - 
+Legend says that when  [Leonardo da Vinci](https://en.wikipedia.org/wiki/Leonardo_da_Vinci) was asked how to fire a 15th-century innovated [MatchLock](https://en.wikipedia.org/wiki/Matchlock) pistol - a decisive improvement over the older [Hand Cannon](https://en.wikipedia.org/wiki/Hand_cannon) - with *one hand* -
 , he studied the matter long and hard then allegedly summarizes the solution in one line:
 
-* *"Use Spring"* 
+* *"Use Spring"*
 
 Five centuries later, software engineers are still recovering from that architectural decision.
 ```dot
@@ -376,7 +376,7 @@ while the original object size is:
 ```
 one needs to zoom in and magnify to at least 160% before the exported SVG becomes fully visible (every zoom in reduced truncation):
 
-The Browser console log shows: 
+The Browser console log shows:
 
 ```text
 [ZOOM] after applyZoom scale=1.6000000000000005 cssTransform="scale(1.6)" viewBox="0.00 0.00 530.54 216.37" viewBox=0,0,530.5399780273438,216.3699951171875 rect=306.57,84.00,1908.34x778.27
@@ -384,7 +384,7 @@ page.html:255 original: 0.00 0.00 530.54 216.37 normalized: 0 0 531 216
 ```
 
  - fully visible
- 
+
 <kbd>
   <img src="screenshots/svg_visible.png" alt="svg exported at 160% zoom -  fully visible">
 </kbd>
@@ -392,11 +392,11 @@ page.html:255 original: 0.00 0.00 530.54 216.37 normalized: 0 0 531 216
 The exported SVG raw XML header fragment shows:
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 530.544921875 292.8571472167969" style="transform: scale(1.6); transform-origin: 0px 0px;" width="530.544921875" height="292.8571472167969" preserveAspectRatio="none"> 
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 530.544921875 292.8571472167969" style="transform: scale(1.6); transform-origin: 0px 0px;" width="530.544921875" height="292.8571472167969" preserveAspectRatio="none">
 ```
- 
- 
-If one zooms back to a `100%`, and exports, the Browser console log: 
+
+
+If one zooms back to a `100%`, and exports, the Browser console log:
 ``` text
  [ZOOM] after applyZoom scale=1 cssTransform="scale(1)" viewBox="0.00 0.00 530.54 216.37" viewBox=0,0,530.5399780273438,216.3699951171875 rect=306.57,84.00,1215.00x495.51
 ```
@@ -407,8 +407,8 @@ NOTE: the SVG is truncated severily
 </kbd>
 
 The exported svg raw XML - note the height change.
- 
-```xml 
+
+```xml
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 530.544921875 183.0357208251953" style="transform: scale(1); transform-origin: 0px 0px;" width="530.544921875" height="183.0357208251953" preserveAspectRatio="none">
 ```
 
@@ -451,12 +451,82 @@ curl -skLo viz.js https://github.com/mdaines/viz-js/releases/download/release-vi
 Viz.js 3.27.0
 ```
 
+### NPM packages as Maven dependencies
+
+```sh
+mvn generate-resources
+```
+> NOTE: `viz.js` and `viz-global.js` are two different JavaScript distribution formats, not merely two differently minified versions of the same file
+
+The differences are substantial:
+Notably, the
+- Supports browser global, AMD and CommonJS environments.
+- Exposes Viz globally.
+- Can be loaded using an ordinary script element.
+while
+- Uses native JavaScript module exports.
+- Uses import.meta.url to locate resources relative to the module.
+- Requires module-aware loading.
+
+> When I'm playing it and I stop at a certain point...  you're going to think I've forgotten the music.
+> But I didn't forget the music.
+> There's just no music written for that part.
+
+
+### Background
+
+__ESM__ (__ECMAScript Modules__) is the official, modern JavaScript standard (import/export),
+while
+__UMD__ (__Universal Module Definition__) is an older wrapper pattern designed to make a single script work across legacy environments (browsers, Node.js, and AMD loaders)
+
+
+#### Key Differences
+
+
+|Feature|UMD|ES/ESM|
+|-------|----------------------------------|-----------------------|
+|Syntax|Wrapped in an `if/else` factory function checking for `define`, `module.exports`, or `window`|Standard `import` and `export` keywords|
+|How to Load in HTML|`<script src="lib.umd.js"></script>` (attaches to global window)|`<script type="module" src="lib.js"></script>`|
+|Tree-Shaking|_No_ (evaluated dynamically at runtime)|_Yes_ (statically analyzed, so bundlers drop unused code)|
+|Primary Purpose|Backwards-compatible fallback for older browsers, CDNs, and legacy `node.js`|Modern web apps, frameworks, and newer `node.js` projects|
+
+__UMD__ wraps subject code in environment checks so it runs anywhere, often exposing a global variable if no module loader is found:
+
+```javascript
+(function (root, factory) {
+  if (typeof define === 'function' && define.amd) {
+    define([], factory); // AMD (RequireJS)
+  } else if (typeof exports === 'object') {
+    module.exports = factory(); // CommonJS (Node.js)
+  } else {
+    root.MyLib = factory(); // Browser global (window.MyLib)
+  }
+}(this, function () {
+  return { hello: () => console.log('Hi') };
+}));
+
+
+```
+
+on the contrary
+__ESM__ uses clean, *native* JavaScript syntax without boilerplate wrappers:
+
+
+Exporting `myLib.js`
+```javascript
+export const hello = () => console.log('Hi');
+```
+Importing `app.js`:
+```javascript
+import { hello } from './myLib.js';
+```
 
 ### See Also
- 
+
   * [graphviz Node Shapes](https://graphviz.org/doc/info/shapes.html)
   * [forum discussion](https://qna.habr.com/q/734991)(in Russian)
-  * [sharonchoong/svg-exportJS](https://github.com/sharonchoong/svg-exportJS)  
+  * [sharonchoong/svg-exportJS](https://github.com/sharonchoong/svg-exportJS)
+  * [NPM packages as Maven dependencies](https://mvnpm.org/)
 ---
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)
