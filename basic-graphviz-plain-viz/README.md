@@ -425,6 +425,33 @@ and raw XML is:
 
 NOTE: the PNG images are truncated too, but in a different way - e.g. the png counterpart of the 160% scaled SVG (which export appears non not damaged) - is shaven badly.
 
+### Latest
+use the github link shown on `https://viz-js.com/`:
+
+```sh
+curl -skLo viz.js https://github.com/mdaines/viz-js/releases/download/release-viz-3.32.0/viz-global.js
+
+```
+```sh
+ head -2 viz.js
+```
+```text
+/*!
+Viz.js 3.32.0
+```
+```sh
+
+
+curl -skLo viz.js https://github.com/mdaines/viz-js/releases/download/release-viz-3.27.0/viz-global.js
+```
+```sh
+ head -2 viz.js
+```
+```text/*!
+Viz.js 3.27.0
+```
+
+
 ### See Also
  
   * [graphviz Node Shapes](https://graphviz.org/doc/info/shapes.html)
