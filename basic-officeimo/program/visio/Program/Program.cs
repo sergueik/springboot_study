@@ -63,6 +63,13 @@ namespace Program {
 				selectedPage = parseArgs.GetMacro("page");
 			if (parseArgs.GetMacro("shape") != String.Empty)
 				selectedShape = parseArgs.GetMacro("shape");
+
+          	var fileTypeDetector = new FileTypeDetector(inputfile);
+            if (fileTypeDetector.Detect().IndexOf("visio", StringComparison.OrdinalIgnoreCase) < 0) { 
+                Logger.Log(String.Format("Source file {0} not a supported version of visio", inputfile ));
+				Environment.Exit(1);
+            }
+			
 			if (selectedPage != String.Empty && dump) {
 				// .vsdx package uses OPC relationships. Each page XML can have a corresponding relationship file:
 				//		visio/pages/pageN.xml

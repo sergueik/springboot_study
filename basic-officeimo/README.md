@@ -106,7 +106,7 @@ Dockerfile1--> Container1
 Dockerfile1 --- Wine
 
 Dockerfile2 -- " build"--> Dockerfile2 --"publish"--> Container2
-Dockerfile2 ---- VS_dotnet 
+Dockerfile2 ---- VS_dotnet
 
 end
 
@@ -142,7 +142,7 @@ Dockerfile1--> Container1
 Dockerfile1 --- Wine
 
 Dockerfile2 -- " build"--> Dockerfile2 --"publish"--> Container2
-Dockerfile2 ---- VS_dotnet 
+Dockerfile2 ---- VS_dotnet
 
 end
 
@@ -696,6 +696,26 @@ or run Program version:
 ```cmd
 cd program\Program\bin\Debug
 copy %USERPROFILE%\Data\Access_Example_VBA.accdb .
+```
+```cmd
+AccessVBAInspect.exe
+```
+```text
+Missing argument: extract
+Usage: AccessVBAInspect -extract=[Modules] -inputfile=<filename>
+```
+```cmd
+AccessVBAInspect.exe -inputfile=AccessVBAInspect.pdb -extract=Modules
+```
+```text
+Source file AccessVBAInspect.pdb not access database
+```
+> NOTE: earlier versions:
+
+```
+Unhandled Exception: System.IO.InvalidDataException: Not a recognized Access database header.
+```
+```cmd
 .\AccessVBAInspect.exe -inputfile=Access_Example_VBA.accdb -extract=Forms,Modules,Queries 2> result.txt
 ```
 ```text
@@ -747,7 +767,7 @@ Forms/8/BlobDelta: 0 bytes
 
 • Northwind Traders (Northwind.MDB). You can download the classic Microsoft Access 97/2000 .mdb version directly from the GitHub SQLProvider repository. It includes populated tables, relational queries, forms, reports, startup macros, and VBA code modules. NOTE: `Northwind.MDB`  is too big to store a local copy
 
-• Microsoft Access Examples Repository. The Access-projects GitHub repository provides downloadable sample files specifically built to demonstrate VBA modules, DDL/select queries, AutoKeys macros, custom ribbons, and forms. NOTE:  the playground file `Access_Example_VBA.accdb` 
+• Microsoft Access Examples Repository. The Access-projects GitHub repository provides downloadable sample files specifically built to demonstrate VBA modules, DDL/select queries, AutoKeys macros, custom ribbons, and forms. NOTE:  the playground file `Access_Example_VBA.accdb`
 is AccessDB, and also over 3 MB big - presumably contains a lot of data.
 
 
@@ -1828,7 +1848,7 @@ then scan the `build.log` for
 |`CommandLineArguments`|
 |`Task "Csc"`|
 
-to find compiler 
+to find compiler
 
 ```sh
 dotnet --info
@@ -1871,13 +1891,13 @@ wc csc.log
 ```
 ```text
     1   299 28999 csc.log
-```    
+```
 in its initial version it is not very useful:
 ```
 /usr/share/dotnet/dotnet exec "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll" \
 /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /errorreport:prompt /warn:8 \
 /define:TRACE;DEBUG;NET;NET8_0;NETCOREAPP;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER \
-/highentropyva+ /nullable:enable \  
+/highentropyva+ /nullable:enable \
 /reference:/root/.nuget/packages/anglesharp.css/1.1.3/lib/net8.0/AngleSharp.Css.dll \
 /reference:/root/.nuget/packages/anglesharp/1.8.3/lib/net8.0/AngleSharp.dll \
 /reference:/root/.nuget/packages/dbaclientx.dbf/1.0.12/lib/net8.0/DbaClientX.Dbf.dll \
@@ -2161,7 +2181,7 @@ in its initial version it is not very useful:
 Program.cs \
 obj/Debug/net8.0/AccessVBAInspect.GlobalUsings.g.cs \
 "obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" \
-obj/Debug/net8.0/AccessVBAInspect.AssemblyInfo.cs 
+obj/Debug/net8.0/AccessVBAInspect.AssemblyInfo.cs
 /warnaserror+:NU1605,SYSLIB0011
 ```
 ### Reasoning
@@ -2391,7 +2411,7 @@ docker run --rm --name $IMAGE -it -w /data -v ${WORKDIR}:/data $IMAGE sh
 ```
 
 in the container experiment construct a command to build `AccessVB` with resonably small number of dependencies
-by copying the relevant ones locally (to be able to kepe the commanline short) 
+by copying the relevant ones locally (to be able to kepe the commanline short)
 ```sh
  cp /usr/share/dotnet/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/mscorlib.dll  .
  cp /root/.nuget/packages/officeimo.access/3.6.2/lib/net8.0/OfficeIMO.Access.dll  .
@@ -2507,8 +2527,8 @@ Arguments:
   <files>  files to examine
 
 Options:
-  --extract <extract>  Content to extract. Specify additional content by 
-                       repetition. Accepted values: 
+  --extract <extract>  Content to extract. Specify additional content by
+                       repetition. Accepted values:
                        Modules,Forms,Queries,References
   -?, -h, --help       Show help and usage information
   --version            Show version information
@@ -2835,8 +2855,8 @@ flowchart TB
 ```
 
 
-The current official documentation lists the following shapes and aliases. 
-This is a much better catalog for a general-purpose converter. 
+The current official documentation lists the following shapes and aliases.
+This is a much better catalog for a general-purpose converter.
 
 
 
@@ -2954,7 +2974,7 @@ Id: 13 From: "Process.7" To: "Start/End.8"   EndArrow: 4
 Id: 14 From: "Process" To: "Start/End.8"   EndArrow: 4
 Id: 15 From: "Decision" To: "Process" Label: "Yes"  EndArrow: 4
 ```
-the following Mermaid is not manually transcribed from the Visio screenshot. 
+the following Mermaid is not manually transcribed from the Visio screenshot.
 It is a graph representation reconstructed from the structural information exposed by OfficeIMO.Visio.
 
 ```code
@@ -3298,7 +3318,7 @@ export IMAGE=test-visio
 docker run --rm --name $IMAGE -it -w /data -v $(pwd):/data $IMAGE example3.vsdx --dump --page "Page-1" 2>&1| tee result.xml
 ```
 
-`result.xml` (truncated): 
+`result.xml` (truncated):
 
 ```xml
 <PageContents xmlns="http://schemas.microsoft.com/office/visio/2012/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xml:space="preserve">
@@ -3715,7 +3735,7 @@ And several interesting interactions:
 7. Update transaction status.
 8. Notify the customer.
 
-Sample Visio Sequence Diagram: Download a ready-to-edit .vsdx sequence diagram file `ALL SEQUENCE DIAGRAM 1.0.vsdx` 
+Sample Visio Sequence Diagram: Download a ready-to-edit .vsdx sequence diagram file `ALL SEQUENCE DIAGRAM 1.0.vsdx`
 directly from the [NguyenVietToan/introduction-to-software-technology](https://github.com/NguyenVietToan/introduction-to-software-technology/blob/master/ALL%20SEQUENCE%20DIAGRAM%201.0.vsdx repository.
 ![capture visio sequence 1](screenshots/capture-visio-sequence1.png)
 
@@ -3760,7 +3780,7 @@ VisioMermaidGen.exe -inputfile=sequence.vsdx  -page="Page-1" -dump 2>&1 1>nul| t
 ```
 
 ```powershell
-$x = [xml](get-content -raw a.xml) 
+$x = [xml](get-content -raw a.xml)
 $x.PageContents.Connects.Connect|select-object -first 1|select-object -expandproperty outerxml
 ```
 ```xml
@@ -3802,7 +3822,7 @@ $x.PageContents.Connects.Connect|select-object -first 1|select-object -expandpro
 <Connect FromSheet="12" FromCell="EndX" FromPart="12" ToSheet="6" ToCell="Connections.X5" ToPart="104" xmlns="http://schemas.microsoft.com/office/visio/2012/main" />
 ```
 ```powershell
-Add-Type -Path '.\OfficeIMO.Visio.dll'  
+Add-Type -Path '.\OfficeIMO.Visio.dll'
 [OfficeIMO.Visio.VisioShape].GetProperties()|Select-Object Name, PropertyType
 ```
 ```text
@@ -4148,6 +4168,9 @@ And if __Brendan Eich__ had been there...
   * [Microsoft Access Examples](https://github.com/Access-projects/Access-examples) - examples of VBA, queries, macros, forms, reports and ribbon XML in an Microsoft Access database file
   * former [VBA support on Microsoft Q&A](https://github.com/OfficeDev/VBA-content) (NOTE: Sorry, in the browser, github by defult truncates the `access/VBA/access-VBA/articles` [directory](https://github.com/OfficeDev/VBA-content/tree/master/VBA/Access-VBA/articles) listing to 1,000 files. 3,735 entries were omitted from the directory)
   * new [location](https://github.com/MicrosoftDocs/VBA-Docs)
+  * [upload files in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads) - covers `CopyToAsunc` etc.
+  * [ASP.NET Core fundamentals overview](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-11.0&viewFallbackFrom=aspnetcore-8.0)
+
 ----
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)

@@ -75,6 +75,13 @@ namespace Program {
 				Logger.Log("Missing argument: inputfile");
 				Environment.Exit(1);
 			}
+			
+            var fileTypeDetector = new FileTypeDetector(inputfile);
+            if (fileTypeDetector.Detect().IndexOf("access", StringComparison.OrdinalIgnoreCase) < 0) { 
+                Logger.Log(String.Format("Source file {0} not access database", inputfile ));
+				Environment.Exit(1);
+            }
+
 			foreach (ExtractionTarget target in targets )
 				results.Add(target.ToString(), new List<string>());
 			AccessDocument source = AccessDocument.Load(inputfile, new AccessLoadOptions { AccessMode = DocumentAccessMode.ReadOnly });
