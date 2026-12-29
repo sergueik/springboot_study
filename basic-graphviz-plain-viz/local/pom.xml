@@ -4,7 +4,7 @@
   <groupId>example</groupId>
   <artifactId>local-graphviz</artifactId>
   <name>${project.groupId}:${project.artifactId}</name>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.2.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <description/>
   <properties>
@@ -13,7 +13,6 @@
     <maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
   </properties>
   <dependencies>
-    <!-- Source: https://mvnrepository.com/artifact/org.mvnpm.at.viz-js/viz -->
     <dependency>
       <groupId>org.mvnpm.at.viz-js</groupId>
       <artifactId>viz</artifactId>
@@ -60,8 +59,17 @@
               <goal>run</goal>
             </goals>
             <configuration>
-              <target>
-                <copy file="${project.build.directory}/META-INF/resources/_static/at/viz-js/viz/${viz.version}/dist/viz-global.js" tofile="${project.build.sourceDirectory}/../../../viz.js"/>
+              <target name="overwrite">
+                <property name="source_file" value="viz-global.js"/>
+                <property name="target_file" value="viz.js"/>
+                <echo message="Copy UM script ${source_file} to ${target_file}"/>
+                <copy file="${project.build.directory}/META-INF/resources/_static/at/viz-js/viz/${viz.version}/dist/${source_file}" tofile="${project.basedir}/${target_file}"/>
+                <property name="vizVersion" value="${viz.version}"/>
+                <echo message="replacing __VIZ_VERSION__ with ${vizVersion}"/>
+                <replace dir="${project.basedir}" value="${vizVersion}">
+                  <include name="page.html"/>
+                  <replacetoken><![CDATA[__VIZ_VERSION__]]></replacetoken>
+                </replace>
               </target>
             </configuration>
           </execution>

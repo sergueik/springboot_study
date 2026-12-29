@@ -138,7 +138,10 @@ function logSvgState(prefix, svg) {
 
 </head>
  <div class="app-shell">
-    <div class="titlebar">Ultra Basic DOT Renderer</div>
+    <div class="titlebar">Ultra Basic DOT Renderer
+    <span id="graphvizVersion" style="float:right;"> </span>
+    <span id="vizVersion" style="float:right;">__VIZ_VERSION__ &nbsp;|&nbsp;</span>
+    </div>
 
     <div class="split">
       <div class="pane-input">
@@ -192,7 +195,13 @@ DOT Renderer", shape=invhouse ]
 <script>
 
 let vizPromise = Viz.instance();
+const showVersion = async function() {
+const viz = await vizPromise;
+let graphvizVersion = (viz.graphvizVersion || "unknown");
+console.log( 'graphviz version=' + graphvizVersion);
+document.getElementById("graphvizVersion").textContent = graphvizVersion;
 
+}
 const adjust = function(svg) {
 
     // Make SVG responsive
@@ -279,7 +288,9 @@ window.exportSvg = async function() {
     await svgExport.downloadSvg( svg, 'Graphviz diagram', { width: svg.viewBox.baseVal.width, height: svg.viewBox.baseVal.height });
 };
 
-window.onload = renderDot;
+window.addEventListener("load", renderDot);
+window.addEventListener("load", showVersion);
+
 </script>
 </body>
 </html>
