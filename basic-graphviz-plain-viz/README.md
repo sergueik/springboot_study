@@ -4,6 +4,39 @@ __Copilot__ and equivalent __AI__ prone to produce voluminous [Mermaid](https://
 This lightweight __DOT__ renderer is for air-gapped and constrained environments
 for machine-generated flow descriptions. Confirm by trying the samples from [graphviz gallery](https://graphviz.org/gallery/)
 
+```graphviz
+
+digraph graphviz {
+fontname="Helvetica,Arial,sans-serif"
+node [fontname="Helvetica,Arial,sans-serif"]
+edge [fontname="Helvetica,Arial,sans-serif"]
+rankdir="TB"
+node [fontsize=10, shape=box, height=0.25]
+edge [fontsize=10]
+"J1" [label="viz.js
+(distribution)", shape=box3d]
+"viz2" [label="viz-global.js
+(distribution)", shape=box3d]
+"J3" [label="viz.js
+(application)", shape=box3d]
+"P" [label = "page.html"]
+"J3" -> "P" [label=" &lt;script&gt; "]
+"J" [label="jar", shape=folder]
+"J1" -> "J" [arrowhead=none, style=dotted]
+"viz2" -> "J" [arrowhead=none]
+"J" -> "J3"[ label = "maven" ]
+"P" -> "B" [label="file:///..."]
+"B" [label="Browser", shape=component]
+"A" [label="Ultra Basic
+DOT Renderer", shape=invhouse ]
+"G" [label="Dot Content", shape=parallelogram]
+"G" -> "A" [style=dotted]
+"B" -> "A" [label="renders DOT"]
+}
+
+```
+![Build Flow](screenshots/graphviz-flow.png)
+
 An AI asissted engineer can:
 
 * copy/paste/render Mermaid/DOT-like structures
@@ -526,7 +559,11 @@ import { hello } from './myLib.js';
   * [graphviz Node Shapes](https://graphviz.org/doc/info/shapes.html)
   * [forum discussion](https://qna.habr.com/q/734991)(in Russian)
   * [sharonchoong/svg-exportJS](https://github.com/sharonchoong/svg-exportJS)
+  * [gallery](https://graphviz.org/gallery/)
   * [NPM packages as Maven dependencies](https://mvnpm.org/)
 ---
 ### Author
 [Serguei Kouzmine](kouzmine_serguei@yahoo.com)
+
+
+Ultra Basic<br/>DOT Renderer
