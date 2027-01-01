@@ -332,7 +332,7 @@ external-secrets        external-secrets        1               2027-01-01 00:16
 vault                   default                 1               2027-01-01 00:51:47.4246436 -0500 EST   deployed        vault-0.35.0            2.2.2
 ```
 
-```
+```cmd
 minikube.exe kubectl -- get crd externalsecrets.external-secrets.io -o yaml
 ```
 ```YAML
@@ -1893,7 +1893,6 @@ pod/secret-reader-pod created
 ```
 
 ```cmd
-
 minikube.exe kubectl -- logs secret-reader-pod
 ```
 ```text
@@ -1906,7 +1905,16 @@ STEP 4: finished reading
 ```
 ### Next Step
 
-rotating the Kubernetes Secret while the pod remains running - WIP.
+rotating the Kubernetes Secret using Vault UI while the pod remains running 
+
+![Capture Edit Secret](screenshots/capture-vault-ui-edit.png)
+
+```cmd
+minikube.exe kubectl -- exec  secret-reader-pod -- cat /etc/secrets/DB_PASSWORD
+```
+```text
+supersecrer456
+```
 
 ### Background
  
