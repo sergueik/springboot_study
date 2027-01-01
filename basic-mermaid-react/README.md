@@ -529,6 +529,11 @@ $source =  (Get-Item -Path $key).GetValue('') -replace ' *--.*', ''
 |Branch|`/blob/master/`|`/refs/heads/master/`<br/>the `/refs/heads/` part is unnecessary|
 |File path|`Create-Shortcut.ps1`|same|
 
+Alternatively, 
+```powershell
+set-ExecutionPolicy -scope CurrentUser -executionpolicy RemoteSigned
+```
+this operartion does not require elevated
 
 On Ubuntu, create or edit the desktop launcher `mermaid-local.desktop`:
 
