@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-reader-pod
+  namespace: default
+spec:
+  containers:
+    - name: test-container
+      image: busybox
+      command: ["/bin/sh", "-c", "echo My password is: $MY_APP_PASSWORD && sleep 3600"]
+      env:
+        - name: MY_APP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: myapp-k8s-secret
+              key: DB_PASSWORD
+
