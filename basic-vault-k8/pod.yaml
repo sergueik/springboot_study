@@ -12,8 +12,13 @@ spec:
         - /bin/sh
         - -c
         - |
-          echo "My password is:"
+          echo "STEP 1: shell started"
+          echo "STEP 2: checking file"
+          ls -l /etc/secrets/DB_PASSWORD
+          echo "STEP 3: reading file"
           cat /etc/secrets/DB_PASSWORD
+          echo
+          echo "STEP 4: finished reading"
           sleep 3600
       volumeMounts:
         - name: app-secrets

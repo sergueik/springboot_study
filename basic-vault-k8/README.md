@@ -1849,6 +1849,65 @@ lrwxrwxrwx    1 root     root            18 Jan  1 14:18 DB_PASSWORD -> ..data/D
 Reading password:
 supersecret123FINISHED
 ```
+change the sick pod spec once again
+
+```diff
+--- a/basic-vault-k8/pod.yaml
++++ b/basic-vault-k8/pod.yaml
+@@ -12,8 +12,13 @@ spec:
+         - /bin/sh
+         - -c
+         - |
+-          echo "My password is:"
++          echo "STEP 1: shell started"
++          echo "STEP 2: checking file"
++          ls -l /etc/secrets/DB_PASSWORD
++          echo "STEP 3: reading file"
+           cat /etc/secrets/DB_PASSWORD
++          echo
++          echo "STEP 4: finished reading"
+           sleep 3600
+       volumeMounts:
+         - name: app-secrets
+```
+
+it appears the issue is no longer observed:
+
+
+
+```cmd
+minikube.exe kubectl -- delete pod secret-reader-pod
+```
+```text
+pod "secret-reader-pod" deleted from default namespace
+
+```
+
+```cmd
+
+minikube.exe kubectl -- apply -f pod.yaml
+```
+```text
+pod/secret-reader-pod created
+
+```
+
+```cmd
+
+minikube.exe kubectl -- logs secret-reader-pod
+```
+```text
+STEP 1: shell started
+STEP 2: checking file
+lrwxrwxrwx    1 root     root            18 Jan  1 14:29 /etc/secrets/DB_PASSWORD -> ..data/DB_PASSWORD
+STEP 3: reading file
+supersecret123
+STEP 4: finished reading
+```
+### Next Step
+
+rotating the Kubernetes Secret while the pod remains running - WIP.
+
 ### Background
  
 |CRD|Resource|
