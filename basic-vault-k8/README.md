@@ -189,3 +189,1305 @@ minikube.exe kubectl -- apply -f secretstore.yaml
 error: resource mapping not found for name: "vault-backend" namespace: "default" from "secretstore.yaml": no matches for kind "SecretStore" in version "external-secrets.io/v1beta1"
 ensure CRDs are installed first
 ```
+
+```cmd
+minikube.exe kubectl -- apply -f externalsecret.yaml
+```
+
+```text
+error: resource mapping not found for name: "myapp-external-secret" namespace: "default" from "externalsecret.yaml": no matches for kind "ExternalSecret" in version "external-secrets.io/v1beta1"
+ensure CRDs are installed first
+```
+
+#### Troubleshooting
+
+
+```cmd
+minikube.exe kubectl -- get crd
+```
+
+```text
+NAME                                                                          SCOPE        VERSIONS            CREATED AT
+acraccesstokens.generators.external-secrets.io                                Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+beyondtrustworkloadcredentialsdynamicsecrets.generators.external-secrets.io   Namespaced   v1alpha1(storage)   2027-01-01T05:16:36Z
+cloudsmithaccesstokens.generators.external-secrets.io                         Namespaced   v1alpha1(storage)   2027-01-01T05:16:36Z
+clusterexternalsecrets.external-secrets.io                                    Cluster      v1(storage)         2027-01-01T05:16:35Z
+clustergenerators.generators.external-secrets.io                              Cluster      v1alpha1(storage)   2027-01-01T05:16:36Z
+clusterpushsecrets.external-secrets.io                                        Cluster      v1alpha1(storage)   2027-01-01T05:16:36Z
+clustersecretstores.external-secrets.io                                       Cluster      v1(storage)         2027-01-01T05:16:36Z
+ecrauthorizationtokens.generators.external-secrets.io                         Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+externalsecrets.external-secrets.io                                           Namespaced   v1(storage)         2027-01-01T05:16:35Z
+fakes.generators.external-secrets.io                                          Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+gcraccesstokens.generators.external-secrets.io                                Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+generatorstates.generators.external-secrets.io                                Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+githubaccesstokens.generators.external-secrets.io                             Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+gitlabdeploytokens.generators.external-secrets.io                             Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+grafanas.generators.external-secrets.io                                       Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+mfas.generators.external-secrets.io                                           Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+passwords.generators.external-secrets.io                                      Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+pushsecrets.external-secrets.io                                               Namespaced   v1alpha1(storage)   2027-01-01T05:16:36Z
+quayaccesstokens.generators.external-secrets.io                               Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+secretstores.external-secrets.io                                              Namespaced   v1(storage)         2027-01-01T05:16:36Z
+sshkeys.generators.external-secrets.io                                        Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+stssessiontokens.generators.external-secrets.io                               Namespaced   v1alpha1(storage)   2027-01-01T05:16:36Z
+uuids.generators.external-secrets.io                                          Namespaced   v1alpha1(storage)   2027-01-01T05:16:36Z
+vaultdynamicsecrets.generators.external-secrets.io                            Namespaced   v1alpha1(storage)   2027-01-01T05:16:36Z
+webhooks.generators.external-secrets.io                                       Namespaced   v1alpha1(storage)   2027-01-01T05:16:35Z
+
+```
+
+apparently
+```cmd
+minikube.exe kubectl -- get crd  externalsecrets.external-secrets.io secretstores.external-secrets.io  clustersecretstores.external-secrets.io
+```
+
+```text
+NAME                                  SCOPE        VERSIONS      CREATED AT
+externalsecrets.external-secrets.io   Namespaced   v1(storage)   2027-01-01T05:16:35Z
+NAME                               SCOPE        VERSIONS      CREATED AT
+secretstores.external-secrets.io   Namespaced   v1(storage)   2027-01-01T05:16:36Z
+NAME                                      SCOPE     VERSIONS      CREATED AT
+clustersecretstores.external-secrets.io   Cluster   v1(storage)   2027-01-01T05:16:36Z
+```
+
+```cmd
+findstr.exe "external-secrets.io" *yaml
+```
+```text
+externalsecret.yaml:apiVersion: external-secrets.io/v1beta1
+secretstore.yaml:apiVersion: external-secrets.io/v1beta1
+```
+
+
+
+```cmd
+minikube.exe kubectl -- api-resources --api-group=external-secrets.io
+```
+```text
+NAME                     SHORTNAMES   APIVERSION                     NAMESPACED   KIND
+clusterexternalsecrets   ces          external-secrets.io/v1         false        ClusterExternalSecret
+clusterpushsecrets                    external-secrets.io/v1alpha1   false        ClusterPushSecret
+clustersecretstores      css          external-secrets.io/v1         false        ClusterSecretStore
+externalsecrets          es           external-secrets.io/v1         true         ExternalSecret
+pushsecrets              ps           external-secrets.io/v1alpha1   true         PushSecret
+secretstores             ss           external-secrets.io/v1         true         SecretStore
+```
+
+```cmd
+helm.exe get values external-secrets -n external-secrets
+```
+```text
+USER-SUPPLIED VALUES:
+null
+```
+
+
+fix the version 
+```diff
+--- a/basic-vault-k8/secretstore.yaml
++++ b/basic-vault-k8/secretstore.yaml
+@@ -1,4 +1,5 @@
+-apiVersion: external-secrets.io/v1beta1
++---
++apiVersion: external-secrets.io/v1
+ kind: SecretStore
+ metadata:
+   name: vault-backend
+```
+```diff
+--- a/basic-vault-k8/externalsecret.yaml
++++ b/basic-vault-k8/externalsecret.yaml
+@@ -1,4 +1,5 @@
+-apiVersion: external-secrets.io/v1beta1
++---
++apiVersion: external-secrets.io/v1
+ kind: ExternalSecret
+ metadata:
+   name: myapp-external-secret
+```
+and retry
+
+```cmd
+minikube.exe kubectl -- apply -f secretstore.yaml
+```
+```text
+secretstore.external-secrets.io/vault-backend created
+```
+```cmd
+minikube.exe kubectl -- apply -f externalsecret.yaml
+```
+```text
+externalsecret.external-secrets.io/myapp-external-secret created
+```
+
+To fully inventory resources installed by helm, run
+
+```cmd
+helm.exe list -A
+```
+```text
+
+NAME                    NAMESPACE               REVISION        UPDATED                                 STATUS          CHART                   APP VERSION
+external-secrets        external-secrets        1               2027-01-01 00:16:34.7882975 -0500 EST   deployed        external-secrets-3.0.0  v3.0.0
+vault                   default                 1               2027-01-01 00:51:47.4246436 -0500 EST   deployed        vault-0.35.0            2.2.2
+```
+
+```
+minikube.exe kubectl -- get crd externalsecrets.external-secrets.io -o yaml
+```
+```YAML
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+    meta.helm.sh/release-name: external-secrets
+    meta.helm.sh/release-namespace: external-secrets
+  creationTimestamp: "2027-01-01T05:16:35Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    external-secrets.io/component: controller
+  name: externalsecrets.external-secrets.io
+  resourceVersion: "60780"
+  uid: 4bc2b02b-ad4a-4cfb-a437-f396f391dc0a
+spec:
+  conversion:
+    strategy: None
+  group: external-secrets.io
+  names:
+    categories:
+    - external-secrets
+    kind: ExternalSecret
+    listKind: ExternalSecretList
+    plural: externalsecrets
+    shortNames:
+    - es
+    singular: externalsecret
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.secretStoreRef.kind
+      name: StoreType
+      type: string
+    - jsonPath: .spec.secretStoreRef.name
+      name: Store
+      type: string
+    - jsonPath: .spec.refreshInterval
+      name: Refresh Interval
+      type: string
+    - jsonPath: .status.conditions[?(@.type=="Ready")].reason
+      name: Status
+      type: string
+    - jsonPath: .status.conditions[?(@.type=="Ready")].status
+      name: Ready
+      type: string
+    - jsonPath: .status.refreshTime
+      name: Last Sync
+      type: date
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          ExternalSecret is the Schema for the external-secrets API.
+          It defines how to fetch data from external APIs and make it available as Kubernetes Secrets.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ExternalSecretSpec defines the desired state of ExternalSecret.
+            properties:
+              data:
+                description: Data defines the connection between the Kubernetes Secret
+                  keys and the Provider data
+                items:
+                  description: ExternalSecretData defines the connection between the
+                    Kubernetes Secret key (spec.data.<key>) and the Provider data.
+                  properties:
+                    remoteRef:
+                      description: |-
+                        RemoteRef points to the remote secret and defines
+                        which secret (version/property/..) to fetch.
+                      properties:
+                        conversionStrategy:
+                          description: Used to define a conversion Strategy. Defaults
+                            to Default when omitted.
+                          enum:
+                          - Default
+                          - Unicode
+                          type: string
+                        decodingStrategy:
+                          description: Used to define a decoding Strategy. Defaults
+                            to None when omitted.
+                          enum:
+                          - Auto
+                          - Base64
+                          - Base64URL
+                          - None
+                          type: string
+                        key:
+                          description: Key is the key used in the Provider, mandatory
+                          type: string
+                        metadataPolicy:
+                          description: Policy for fetching tags/labels from provider
+                            secrets, possible options are Fetch, None. Defaults to
+                            None
+                          enum:
+                          - None
+                          - Fetch
+                          type: string
+                        nullBytePolicy:
+                          description: Controls how ESO handles fetched secret data
+                            containing NUL bytes for this source.
+                          enum:
+                          - Ignore
+                          - Fail
+                          type: string
+                        property:
+                          description: Used to select a specific property of the Provider
+                            value (if a map), if supported
+                          type: string
+                        version:
+                          description: Used to select a specific version of the Provider
+                            value, if supported
+                          type: string
+                      required:
+                      - key
+                      type: object
+                    secretKey:
+                      description: The key in the Kubernetes Secret to store the value.
+                      maxLength: 253
+                      minLength: 1
+                      pattern: ^[-._a-zA-Z0-9]+$
+                      type: string
+                    sourceRef:
+                      description: |-
+                        SourceRef allows you to override the source
+                        from which the value will be pulled.
+                      maxProperties: 1
+                      minProperties: 1
+                      properties:
+                        generatorRef:
+                          description: |-
+                            GeneratorRef points to a generator custom resource.
+
+                            Deprecated: The generatorRef is not implemented in .data[].
+                            this will be removed with v1.
+                          properties:
+                            apiVersion:
+                              default: generators.external-secrets.io/v1alpha1
+                              description: Specify the apiVersion of the generator
+                                resource
+                              type: string
+                            kind:
+                              description: Specify the Kind of the generator resource
+                              enum:
+                              - ACRAccessToken
+                              - BeyondtrustWorkloadCredentialsDynamicSecret
+                              - ClusterGenerator
+                              - CloudsmithAccessToken
+                              - ECRAuthorizationToken
+                              - Fake
+                              - GCRAccessToken
+                              - GithubAccessToken
+                              - GitlabDeployToken
+                              - QuayAccessToken
+                              - Password
+                              - SSHKey
+                              - STSSessionToken
+                              - UUID
+                              - VaultDynamicSecret
+                              - Webhook
+                              - Grafana
+                              - MFA
+                              type: string
+                            name:
+                              description: Specify the name of the generator resource
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                              type: string
+                          required:
+                          - kind
+                          - name
+                          type: object
+                        storeRef:
+                          description: SecretStoreRef defines which SecretStore to
+                            fetch the ExternalSecret data.
+                          properties:
+                            kind:
+                              description: |-
+                                Kind of the SecretStore resource (SecretStore or ClusterSecretStore)
+                                Defaults to `SecretStore`
+                              enum:
+                              - SecretStore
+                              - ClusterSecretStore
+                              type: string
+                            name:
+                              description: Name of the SecretStore resource
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                              type: string
+                          type: object
+                      type: object
+                  required:
+                  - remoteRef
+                  - secretKey
+                  type: object
+                type: array
+              dataFrom:
+                description: |-
+                  DataFrom is used to fetch all properties from a specific Provider data
+                  If multiple entries are specified, the Secret keys are merged in the specified order
+                items:
+                  description: |-
+                    ExternalSecretDataFromRemoteRef defines the connection between the Kubernetes Secret keys and the Provider data
+                    when using DataFrom to fetch multiple values from a Provider.
+                  properties:
+                    extract:
+                      description: |-
+                        Used to extract multiple key/value pairs from one secret
+                        Note: Extract does not support sourceRef.Generator or sourceRef.GeneratorRef.
+                      properties:
+                        conversionStrategy:
+                          description: Used to define a conversion Strategy. Defaults
+                            to Default when omitted.
+                          enum:
+                          - Default
+                          - Unicode
+                          type: string
+                        decodingStrategy:
+                          description: Used to define a decoding Strategy. Defaults
+                            to None when omitted.
+                          enum:
+                          - Auto
+                          - Base64
+                          - Base64URL
+                          - None
+                          type: string
+                        key:
+                          description: Key is the key used in the Provider, mandatory
+                          type: string
+                        metadataPolicy:
+                          description: Policy for fetching tags/labels from provider
+                            secrets, possible options are Fetch, None. Defaults to
+                            None
+                          enum:
+                          - None
+                          - Fetch
+                          type: string
+                        nullBytePolicy:
+                          description: Controls how ESO handles fetched secret data
+                            containing NUL bytes for this source.
+                          enum:
+                          - Ignore
+                          - Fail
+                          type: string
+                        property:
+                          description: Used to select a specific property of the Provider
+                            value (if a map), if supported
+                          type: string
+                        version:
+                          description: Used to select a specific version of the Provider
+                            value, if supported
+                          type: string
+                      required:
+                      - key
+                      type: object
+                    find:
+                      description: |-
+                        Used to find secrets based on tags or regular expressions
+                        Note: Find does not support sourceRef.Generator or sourceRef.GeneratorRef.
+                      properties:
+                        conversionStrategy:
+                          description: Used to define a conversion Strategy. Defaults
+                            to Default when omitted.
+                          enum:
+                          - Default
+                          - Unicode
+                          type: string
+                        decodingStrategy:
+                          description: Used to define a decoding Strategy. Defaults
+                            to None when omitted.
+                          enum:
+                          - Auto
+                          - Base64
+                          - Base64URL
+                          - None
+                          type: string
+                        name:
+                          description: Finds secrets based on the name.
+                          properties:
+                            regexp:
+                              description: Finds secrets base
+                              type: string
+                          type: object
+                        nullBytePolicy:
+                          description: Controls how ESO handles fetched secret data
+                            containing NUL bytes for this find source.
+                          enum:
+                          - Ignore
+                          - Fail
+                          type: string
+                        path:
+                          description: A root path to start the find operations.
+                          type: string
+                        tags:
+                          additionalProperties:
+                            type: string
+                          description: Find secrets based on tags.
+                          type: object
+                      type: object
+                    rewrite:
+                      description: |-
+                        Used to rewrite secret Keys after getting them from the secret Provider
+                        Multiple Rewrite operations can be provided. They are applied in a layered order (first to last)
+                      items:
+                        description: ExternalSecretRewrite defines how to rewrite
+                          secret data values before they are written to the Secret.
+                        maxProperties: 1
+                        minProperties: 1
+                        properties:
+                          merge:
+                            description: |-
+                              Used to merge key/values in one single Secret
+                              The resulting key will contain all values from the specified secrets
+                            properties:
+                              conflictPolicy:
+                                default: Error
+                                description: Used to define the policy to use in conflict
+                                  resolution.
+                                enum:
+                                - Ignore
+                                - Error
+                                type: string
+                              into:
+                                default: ""
+                                description: |-
+                                  Used to define the target key of the merge operation.
+                                  Required if strategy is JSON. Ignored otherwise.
+                                type: string
+                              priority:
+                                description: Used to define key priority in conflict
+                                  resolution.
+                                items:
+                                  type: string
+                                type: array
+                              priorityPolicy:
+                                default: Strict
+                                description: Used to define the policy when a key
+                                  in the priority list does not exist in the input.
+                                enum:
+                                - IgnoreNotFound
+                                - Strict
+                                type: string
+                              strategy:
+                                default: Extract
+                                description: Used to define the strategy to use in
+                                  the merge operation.
+                                enum:
+                                - Extract
+                                - JSON
+                                type: string
+                            type: object
+                          regexp:
+                            description: |-
+                              Used to rewrite with regular expressions.
+                              The resulting key will be the output of a regexp.ReplaceAll operation.
+                            properties:
+                              source:
+                                description: Used to define the regular expression
+                                  of a re.Compiler.
+                                type: string
+                              target:
+                                description: Used to define the target pattern of
+                                  a ReplaceAll operation.
+                                type: string
+                            required:
+                            - source
+                            - target
+                            type: object
+                          transform:
+                            description: |-
+                              Used to apply string transformation on the secrets.
+                              The resulting key will be the output of the template applied by the operation.
+                            properties:
+                              template:
+                                description: |-
+                                  Used to define the template to apply on the secret name.
+                                  `.value ` will specify the secret name in the template.
+                                type: string
+                            required:
+                            - template
+                            type: object
+                        type: object
+                      type: array
+                    sourceRef:
+                      description: |-
+                        SourceRef points to a store or generator
+                        which contains secret values ready to use.
+                        Use this in combination with Extract or Find pull values out of
+                        a specific SecretStore.
+                        When sourceRef points to a generator Extract or Find is not supported.
+                        The generator returns a static map of values
+                      maxProperties: 1
+                      minProperties: 1
+                      properties:
+                        generatorRef:
+                          description: GeneratorRef points to a generator custom resource.
+                          properties:
+                            apiVersion:
+                              default: generators.external-secrets.io/v1alpha1
+                              description: Specify the apiVersion of the generator
+                                resource
+                              type: string
+                            kind:
+                              description: Specify the Kind of the generator resource
+                              enum:
+                              - ACRAccessToken
+                              - BeyondtrustWorkloadCredentialsDynamicSecret
+                              - ClusterGenerator
+                              - CloudsmithAccessToken
+                              - ECRAuthorizationToken
+                              - Fake
+                              - GCRAccessToken
+                              - GithubAccessToken
+                              - GitlabDeployToken
+                              - QuayAccessToken
+                              - Password
+                              - SSHKey
+                              - STSSessionToken
+                              - UUID
+                              - VaultDynamicSecret
+                              - Webhook
+                              - Grafana
+                              - MFA
+                              type: string
+                            name:
+                              description: Specify the name of the generator resource
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                              type: string
+                          required:
+                          - kind
+                          - name
+                          type: object
+                        storeRef:
+                          description: SecretStoreRef defines which SecretStore to
+                            fetch the ExternalSecret data.
+                          properties:
+                            kind:
+                              description: |-
+                                Kind of the SecretStore resource (SecretStore or ClusterSecretStore)
+                                Defaults to `SecretStore`
+                              enum:
+                              - SecretStore
+                              - ClusterSecretStore
+                              type: string
+                            name:
+                              description: Name of the SecretStore resource
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                              type: string
+                          type: object
+                      type: object
+                  type: object
+                type: array
+              refreshInterval:
+                default: 1h0m0s
+                description: |-
+                  RefreshInterval is the amount of time before the values are read again from the SecretStore provider,
+                  specified as Golang Duration strings.
+                  Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h"
+                  Example values: "1h0m0s", "2h30m0s", "10m0s"
+                  May be set to "0s" to fetch and create it once. Defaults to 1h0m0s.
+                type: string
+              refreshPolicy:
+                description: |-
+                  RefreshPolicy determines how the ExternalSecret should be refreshed:
+                  - CreatedOnce: Creates the Secret only if it does not exist and does not update it thereafter
+                  - Periodic: Synchronizes the Secret from the external source at regular intervals specified by refreshInterval.
+                    No periodic updates occur if refreshInterval is 0.
+                  - OnChange: Only synchronizes the Secret when the ExternalSecret's metadata or specification changes
+                enum:
+                - CreatedOnce
+                - Periodic
+                - OnChange
+                type: string
+              secretStoreRef:
+                description: SecretStoreRef defines which SecretStore to fetch the
+                  ExternalSecret data.
+                properties:
+                  kind:
+                    description: |-
+                      Kind of the SecretStore resource (SecretStore or ClusterSecretStore)
+                      Defaults to `SecretStore`
+                    enum:
+                    - SecretStore
+                    - ClusterSecretStore
+                    type: string
+                  name:
+                    description: Name of the SecretStore resource
+                    maxLength: 253
+                    minLength: 1
+                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                    type: string
+                type: object
+              syncWindows:
+                description: |-
+                  SyncWindows optionally restricts when periodic refreshes may occur.
+                  Evaluated in UTC, only for Periodic refresh policy (or when refreshPolicy is unset).
+                properties:
+                  kind:
+                    description: |-
+                      Kind applies to every window in the list.
+                      "allow" -- syncs are permitted only while at least one window is active;
+                                 all other times are blocked.
+                      "deny"  -- syncs are blocked while any window is active;
+                                 all other times are permitted.
+                    enum:
+                    - allow
+                    - deny
+                    type: string
+                  windows:
+                    description: Windows is the list of schedule+duration pairs.
+                    items:
+                      description: |-
+                        ExternalSecretSyncWindowEntry defines a single cron-schedule + duration pair
+                        within a SyncWindows block.
+                      properties:
+                        duration:
+                          description: |-
+                            Duration specifies how long the window stays open after each Schedule
+                            firing. Example: "8h".
+                          type: string
+                        schedule:
+                          description: |-
+                            Schedule is a standard 5-field cron expression evaluated in UTC, or a
+                            named shorthand such as @daily or @every 1h. It marks the start time of
+                            each window occurrence.
+                            Example: "0 22 * * 1-5" opens a window every weekday at 22:00 UTC.
+                          minLength: 1
+                          pattern: ^(@(annually|yearly|monthly|weekly|daily|midnight|hourly)|@every
+                            [^\s]+.*|[^\s]+( [^\s]+){4})$
+                          type: string
+                      required:
+                      - duration
+                      - schedule
+                      type: object
+                    minItems: 1
+                    type: array
+                required:
+                - kind
+                - windows
+                type: object
+              target:
+                default:
+                  creationPolicy: Owner
+                  deletionPolicy: Retain
+                description: |-
+                  ExternalSecretTarget defines the Kubernetes Secret to be created,
+                  there can be only one target per ExternalSecret.
+                properties:
+                  creationPolicy:
+                    default: Owner
+                    description: |-
+                      CreationPolicy defines rules on how to create the resulting Secret.
+                      Defaults to "Owner"
+                    enum:
+                    - Owner
+                    - Orphan
+                    - Merge
+                    - None
+                    - CreateOrMerge
+                    type: string
+                  deletionPolicy:
+                    default: Retain
+                    description: |-
+                      DeletionPolicy defines rules on how to delete the resulting Secret.
+                      Defaults to "Retain"
+                    enum:
+                    - Delete
+                    - Merge
+                    - Retain
+                    type: string
+                  immutable:
+                    description: Immutable defines if the final secret will be immutable
+                    type: boolean
+                  manifest:
+                    description: |-
+                      Manifest defines a custom Kubernetes resource to create instead of a Secret.
+                      When specified, ExternalSecret will create the resource type defined here
+                      (e.g., ConfigMap, Custom Resource) instead of a Secret.
+                      Warning: Using Generic target. Make sure access policies and encryption are properly configured.
+                    properties:
+                      apiVersion:
+                        description: APIVersion of the target resource (e.g., "v1"
+                          for ConfigMap, "argoproj.io/v1alpha1" for ArgoCD Application)
+                        minLength: 1
+                        type: string
+                      kind:
+                        description: Kind of the target resource (e.g., "ConfigMap",
+                          "Application")
+                        minLength: 1
+                        type: string
+                    required:
+                    - apiVersion
+                    - kind
+                    type: object
+                  name:
+                    description: |-
+                      The name of the Secret resource to be managed.
+                      Defaults to the .metadata.name of the ExternalSecret resource
+                    maxLength: 253
+                    minLength: 1
+                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                    type: string
+                  template:
+                    description: Template defines a blueprint for the created Secret
+                      resource.
+                    properties:
+                      data:
+                        additionalProperties:
+                          type: string
+                        type: object
+                      engineVersion:
+                        default: v2
+                        description: |-
+                          EngineVersion specifies the template engine version
+                          that should be used to compile/execute the
+                          template specified in .data and .templateFrom[].
+                        enum:
+                        - v2
+                        type: string
+                      mergePolicy:
+                        default: Replace
+                        description: TemplateMergePolicy defines how the rendered
+                          template should be merged with the existing Secret data.
+                        enum:
+                        - Replace
+                        - Merge
+                        type: string
+                      metadata:
+                        description: ExternalSecretTemplateMetadata defines metadata
+                          fields for the Secret blueprint.
+                        properties:
+                          annotations:
+                            additionalProperties:
+                              type: string
+                            type: object
+                          finalizers:
+                            items:
+                              type: string
+                            type: array
+                          labels:
+                            additionalProperties:
+                              type: string
+                            type: object
+                        type: object
+                      templateFrom:
+                        items:
+                          description: |-
+                            TemplateFrom specifies a source for templates.
+                            Each item in the list can either reference a ConfigMap or a Secret resource.
+                          properties:
+                            configMap:
+                              description: TemplateRef specifies a reference to either
+                                a ConfigMap or a Secret resource.
+                              properties:
+                                items:
+                                  description: A list of keys in the ConfigMap/Secret
+                                    to use as templates for Secret data
+                                  items:
+                                    description: TemplateRefItem specifies a key in
+                                      the ConfigMap/Secret to use as a template for
+                                      Secret data.
+                                    properties:
+                                      key:
+                                        description: A key in the ConfigMap/Secret
+                                        maxLength: 253
+                                        minLength: 1
+                                        pattern: ^[-._a-zA-Z0-9]+$
+                                        type: string
+                                      templateAs:
+                                        default: Values
+                                        description: TemplateScope specifies how the
+                                          template keys should be interpreted.
+                                        enum:
+                                        - Values
+                                        - KeysAndValues
+                                        type: string
+                                    required:
+                                    - key
+                                    type: object
+                                  type: array
+                                name:
+                                  description: The name of the ConfigMap/Secret resource
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                              required:
+                              - items
+                              - name
+                              type: object
+                            literal:
+                              type: string
+                            secret:
+                              description: TemplateRef specifies a reference to either
+                                a ConfigMap or a Secret resource.
+                              properties:
+                                items:
+                                  description: A list of keys in the ConfigMap/Secret
+                                    to use as templates for Secret data
+                                  items:
+                                    description: TemplateRefItem specifies a key in
+                                      the ConfigMap/Secret to use as a template for
+                                      Secret data.
+                                    properties:
+                                      key:
+                                        description: A key in the ConfigMap/Secret
+                                        maxLength: 253
+                                        minLength: 1
+                                        pattern: ^[-._a-zA-Z0-9]+$
+                                        type: string
+                                      templateAs:
+                                        default: Values
+                                        description: TemplateScope specifies how the
+                                          template keys should be interpreted.
+                                        enum:
+                                        - Values
+                                        - KeysAndValues
+                                        type: string
+                                    required:
+                                    - key
+                                    type: object
+                                  type: array
+                                name:
+                                  description: The name of the ConfigMap/Secret resource
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                              required:
+                              - items
+                              - name
+                              type: object
+                            target:
+                              default: Data
+                              description: |-
+                                Target specifies where to place the template result.
+                                For Secret resources the accepted values are empty, "Data", "Annotations" and "Labels";
+                                any other value is rejected because it would allow writes to privileged Secret fields.
+                                For custom resources (when spec.target.manifest is set), this supports
+                                nested paths like "spec.database.config" or "data".
+                              type: string
+                            valuesDecodingStrategy:
+                              description: |-
+                                Used to define a decoding Strategy for the rendered template values.
+                                Defaults to None when omitted.
+                              enum:
+                              - Auto
+                              - Base64
+                              - Base64URL
+                              - None
+                              type: string
+                          type: object
+                        type: array
+                      type:
+                        type: string
+                    type: object
+                type: object
+            type: object
+          status:
+            description: ExternalSecretStatus defines the observed state of ExternalSecret.
+            properties:
+              binding:
+                description: Binding represents a servicebinding.io Provisioned Service
+                  reference to the secret
+                properties:
+                  name:
+                    default: ""
+                    description: |-
+                      Name of the referent.
+                      This field is effectively required, but due to backwards compatibility is
+                      allowed to be empty. Instances of this type with an empty value here are
+                      almost certainly wrong.
+                      More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                    type: string
+                type: object
+                x-kubernetes-map-type: atomic
+              conditions:
+                items:
+                  description: ExternalSecretStatusCondition defines a status condition
+                    of an ExternalSecret resource.
+                  properties:
+                    lastTransitionTime:
+                      format: date-time
+                      type: string
+                    message:
+                      type: string
+                    reason:
+                      type: string
+                    status:
+                      type: string
+                    type:
+                      description: ExternalSecretConditionType defines a value type
+                        for ExternalSecret conditions.
+                      enum:
+                      - Ready
+                      - Deleted
+                      type: string
+                  required:
+                  - status
+                  - type
+                  type: object
+                type: array
+              refreshTime:
+                description: |-
+                  refreshTime is the time and date the external secret was fetched and
+                  the target secret updated
+                format: date-time
+                nullable: true
+                type: string
+              syncedResourceVersion:
+                description: SyncedResourceVersion keeps track of the last synced
+                  version
+                type: string
+            type: object
+        type: object
+    selectableFields:
+    - jsonPath: .spec.secretStoreRef.name
+    - jsonPath: .spec.secretStoreRef.kind
+    - jsonPath: .spec.target.name
+    - jsonPath: .spec.refreshInterval
+    served: true
+    storage: true
+    subresources:
+      status: {}
+status:
+  acceptedNames:
+    categories:
+    - external-secrets
+    kind: ExternalSecret
+    listKind: ExternalSecretList
+    plural: externalsecrets
+    shortNames:
+    - es
+    singular: externalsecret
+  conditions:
+  - lastTransitionTime: "2027-01-01T05:16:36Z"
+    message: no conflicts found
+    reason: NoConflicts
+    status: "True"
+    type: NamesAccepted
+  - lastTransitionTime: "2027-01-01T05:16:36Z"
+    message: the initial names have been accepted
+    reason: InitialNamesAccepted
+    status: "True"
+    type: Established
+  storedVersions:
+  - v1
+```
+```cmd
+minikube.exe kubectl -- get crd externalsecrets.external-secrets.io -o jsonpath="{range .spec.versions[*]}{.name}{' served='}{.served}{' storage='}{.storage}{'\n'}{end}"
+```
+
+```text
+v1 served=true storage=true
+````
+
+
+```cmd
+minikube.exe kubectl -- get secretstore vault-backend
+```
+
+```text
+NAME            AGE   STATUS                  CAPABILITIES   READY
+vault-backend   9m    InvalidProviderConfig                  False
+```
+```cmd
+minikube.exe kubectl -- describe secretstore vault-backend
+```
+```yaml
+Name:         vault-backend
+Namespace:    default
+Labels:       <none>
+Annotations:  <none>
+API Version:  external-secrets.io/v1
+Kind:         SecretStore
+Metadata:
+  Creation Timestamp:  2027-01-01T12:46:56Z
+  Generation:          1
+  Resource Version:    85268
+  UID:                 205630fd-2a23-488c-9e48-4d59737f4e12
+Spec:
+  Provider:
+    Vault:
+      Auth:
+        Token Secret Ref:
+          Key:   token
+          Name:  vault-token
+      Path:      secret
+      Server:    http://cluster.local
+      Version:   v2
+Status:
+  Conditions:
+    Last Transition Time:  2027-01-01T12:47:00Z
+    Message:               unable to validate store
+    Reason:                InvalidProviderConfig
+    Status:                False
+    Type:                  Ready
+    
+```
+```text
+Events:
+  Type     Reason                 Age                    From          Message
+  ----     ------                 ----                   ----          -------
+  Warning  InvalidProviderConfig  2m50s (x9 over 7m10s)  secret-store  unable to validate store
+``` 
+ 
+ what is misconfigured:
+ 
+the appropriate internal address of vault is:
+```yaml
+server: "http://vault.default.svc:8200"
+```
+
+Not:
+```yaml
+server: "http://cluster.local"
+```
+the token does appear to exist:
+
+```cmd
+minikube.exe kubectl -- get secret vault-token
+```
+
+```text
+NAME          TYPE     DATA   AGE
+vault-token   Opaque   1      6h57m
+```
+
+```
+minikube.exe kubectl -- get secret vault-token -o jsonpath="{.data}"
+```
+```json
+{"token":"cm9vdA=="}
+```
+
+```cmd
+minikube.exe kubectl -- get secret vault-token -o jsonpath="{.data}" | jq -r ".token" | tr -d "\r" | base64 -d  -
+```
+```text
+root
+```
+```cmd
+minikube.exe kubectl -- get service/vault
+```
+
+```text 
+NAME    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
+vault   ClusterIP   10.105.141.56   <none>        8200/TCP,8201/TCP   7h13m
+```
+
+
+```cmd
+minikube.exe kubectl -- get endpoints vault
+```
+```text
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME    ENDPOINTS                           AGE
+vault   10.244.0.15:8201,10.244.0.15:8200   7h21m
+```
+
+```cmd
+minikube.exe kubectl -- get secretstore vault-backend
+```
+```text
+NAME            AGE   STATUS                  CAPABILITIES   READY
+vault-backend   27m   InvalidProviderConfig                  False
+```
+
+
+```cmd
+minikube.exe kubectl -- -n external-secrets logs deployment/external-secrets --since=10m
+```
+```text
+{
+  "level": "error",
+  "ts": 1798808988.7996898,
+  "logger": "controllers.SecretStore",
+  "msg": "unable to validate store",
+  "secretstore": {
+    "name": "vault-backend",
+    "namespace": "default"
+  },
+  "error": "could not validate provider: invalid vault credentials: Get \"http://cluster.local/v1/auth/token/lookup-self\": dial tcp: lookup cluster.local on 10.96.0.10:53: no such host",
+  "stacktrace": "github.com/external-secrets/external-secrets/pkg/controllers/secretstore.reconcile
+\t/home/runner/work/external-secrets/external-secrets/pkg/controllers/secretstore/common.go:130
+github.com/external-secrets/external-secrets/pkg/controllers/secretstore.(*StoreReconciler).Reconcile
+\t/home/runner/work/external-secrets/external-secrets/pkg/controllers/secretstore/secretstore_controller.go:76
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+\t/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+\t/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+\t/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+\t/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:315"
+}
+{
+  "level": "error",
+  "ts": 1798808988.823546,
+  "msg": "Reconciler error",
+  "controller": "secretstore",
+  "controllerGroup": "external-secrets.io",
+  "controllerKind": "SecretStore",
+  "SecretStore": {
+    "name": "vault-backend",
+    "namespace": "default"
+  },
+  "namespace": "default",
+  "name": "vault-backend",
+  "reconcileID": "f554e2f8-adff-4b5f-b02b-6c32b4c781fa",
+  "error": "could not validate provider: invalid vault credentials: Get \"http://cluster.local/v1/auth/token/lookup-self\": dial tcp: lookup cluster.local on 10.96.0.10:53: no such host",
+  "stacktrace": "sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:315"
+}
+
+{
+  "level": "error",
+  "ts": 1798809044.6287868,
+  "msg": "Reconciler error",
+  "controller": "externalsecret",
+  "controllerGroup": "external-secrets.io",
+  "controllerKind": "ExternalSecret",
+  "ExternalSecret": {
+    "name": "myapp-external-secret",
+    "namespace": "default"
+  },
+  "namespace": "default",
+  "name": "myapp-external-secret",
+  "reconcileID": "dc2fdb72-7da5-4005-b34a-5bea5bd6f597",
+  "error": "error processing spec.data[0] (key: myapp), err: SecretStore \"vault-backend\" is not ready",
+  "stacktrace": "sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:315"
+}
+```
+
+```cmd
+minikube.exe kubectl -- -n external-secrets logs deployment/external-secrets --since=20m | findstr.exe /i "vault error token secret invalid"
+```
+
+```text
+{
+  "level": "error",
+  "ts": 1798809464.641205,
+  "msg": "Reconciler error",
+  "controller": "externalsecret",
+  "controllerGroup": "external-secrets.io",
+  "controllerKind": "ExternalSecret",
+  "ExternalSecret": {
+    "name": "myapp-external-secret",
+    "namespace": "default"
+  },
+  "namespace": "default",
+  "name": "myapp-external-secret",
+  "reconcileID": "8cda05d1-040c-445e-b7a2-b036803cc6bb",
+  "error": "error processing spec.data[0] (key: myapp), err: SecretStore \"vault-backend\" is not ready",
+  "stacktrace": "sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/home/runner/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.3/pkg/internal/controller/controller.go:315"
+}
+```
+fix the `secretstore.yaml`:
+```diff
+--- a/basic-vault-k8/secretstore.yaml
++++ b/basic-vault-k8/secretstore.yaml
+@@ -1,4 +1,5 @@
+-apiVersion: external-secrets.io/v1beta1
++---
++apiVersion: external-secrets.io/v1
+ kind: SecretStore
+ metadata:
+   name: vault-backend
+@@ -6,11 +7,10 @@ metadata:
+ spec:
+   provider:
+     vault:
+-      server: "http://cluster.local"
++      server: "http://vault.default.svc:8200"
+       path: "secret"
+
+```
+
+reapply
+
+```cmd
+minikube.exe kubectl -- apply -f secretstore.yaml
+```
+```text
+secretstore.external-secrets.io/vault-backend configured
+```
+
+verify
+
+```cmd
+minikube.exe kubectl -- get secretstore vault-backend
+```
+```text
+NAME            AGE   STATUS   CAPABILITIES   READY
+vault-backend   39m   Valid    ReadWrite      True
+```
+
+the deagnostic log entry was:
+```text
+dial tcp: lookup cluster.local on 10.96.0.10:53: no such host
+```
+
+This was a DNS resolution failure, not an invalid root token.
+
+
+### Background
+ 
+|CRD|Resource|
+|---|-------------------|
+|`externalsecrets.external-secrets.io`|ExternalSecret|
+|`secretstores.external-secrets.io`|SecretStore|
+|`clustersecretstores.external-secrets.io`|ClusterSecretStore|
+
+
+
+### See Also
+
+ * [ESO Getting Started and Installation](https://external-secrets.io/latest/introduction/getting-started)
