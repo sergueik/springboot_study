@@ -1478,6 +1478,106 @@ dial tcp: lookup cluster.local on 10.96.0.10:53: no such host
 This was a DNS resolution failure, not an invalid root token.
 
 
+```cmd
+minikube.exe kubectl -- describe externalsecret myapp-external-secret
+```
+```yaml
+Name:         myapp-external-secret
+Namespace:    default
+Labels:       <none>
+Annotations:  <none>
+API Version:  external-secrets.io/v1
+Kind:         ExternalSecret
+Metadata:
+  Creation Timestamp:  2027-01-01T12:48:15Z
+  Finalizers:
+    externalsecrets.external-secrets.io/externalsecret-cleanup
+  Generation:        1
+  Resource Version:  88671
+  UID:               d844261e-f086-454a-a122-8b70f62e1028
+Spec:
+  Data:
+    Remote Ref:
+      Key:           myapp
+      Property:      db_password
+    Secret Key:      DB_PASSWORD
+  Refresh Interval:  15s
+  Secret Store Ref:
+    Kind:  SecretStore
+    Name:  vault-backend
+  Target:
+    Creation Policy:  Owner
+    Deletion Policy:  Retain
+    Name:             myapp-k8s-secret
+Status:
+  Binding:
+    Name:  myapp-k8s-secret
+  Conditions:
+    Last Transition Time:   2027-01-01T13:31:44Z
+    Message:                secret synced
+    Reason:                 SecretSynced
+    Status:                 True
+    Type:                   Ready
+  Refresh Time:             2027-01-01T13:48:15Z
+  Synced Resource Version:  1-cb003deb1f775d47940fe8064cd3e70cddea287d620a74e457678903
+```
+```text
+Events:
+  Type     Reason        Age                 From              Message
+  ----     ------        ----                ----              -------
+  Warning  UpdateFailed  23m (x14 over 60m)  external-secrets  could not get secret data from provider
+  Normal   Created       16m                 external-secrets  secret created
+```
+
+```cmd
+minikube.exe kubectl -- get secret myapp-k8s-secret
+```
+```text
+NAME               TYPE     DATA   AGE
+myapp-k8s-secret   Opaque   1      20m
+```
+
+```cmd
+minikube.exe kubectl -- get secret myapp-k8s-secret -o jsonpath="{.data.DB_PASSWORD}" | base64 -d -
+```
+```text
+supersecret123
+```
+create pod using the same:
+```yaml
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-reader-pod
+  namespace: default
+spec:
+  containers:
+    - name: test-container
+      image: busybox
+      command: ["/bin/sh", "-c", "echo My password is: $MY_APP_PASSWORD && sleep 3600"]
+      env:
+        - name: MY_APP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: myapp-k8s-secret
+              key: DB_PASSWORD
+
+```
+
+```cmd
+minikube.exe kubectl -- apply -f pod.yaml
+```
+```
+pod/secret-reader-pod created
+```
+```cmd
+minikube.exe kubectl -- logs secret-reader-pod
+```
+
+```text
+My password is: supersecret123
+```
 ### Background
  
 |CRD|Resource|
