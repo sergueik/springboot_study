@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secret-reader-debug
+spec:
+  containers:
+    - name: test-container
+      image: busybox
+      command:
+        - /bin/sh
+        - -c
+        - |
+          echo "STARTING"
+          echo "Directory contents:"
+          ls -la /etc/secrets
+          echo "Reading password:"
+          cat /etc/secrets/DB_PASSWORD
+          echo "FINISHED"
+          sleep 3600
+      volumeMounts:
+        - name: app-secrets
+          mountPath: /etc/secrets
+          readOnly: true
+  volumes:
+    - name: app-secrets
+      secret:
+        secretName: myapp-k8s-secret

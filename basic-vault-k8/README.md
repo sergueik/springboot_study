@@ -1578,6 +1578,277 @@ minikube.exe kubectl -- logs secret-reader-pod
 ```text
 My password is: supersecret123
 ```
+to store password in the file change the pod:
+
+```diff
+diff --git a/basic-vault-k8/pod.yaml b/basic-vault-k8/pod.yaml
+index 28e2ff1a..169a6ae6 100644
+--- a/basic-vault-k8/pod.yaml
++++ b/basic-vault-k8/pod.yaml
+@@ -8,11 +8,19 @@ spec:
+   containers:
+     - name: test-container
+       image: busybox
+-      command: ["/bin/sh", "-c", "echo My password is: $MY_APP_PASSWORD && sleep 3600"]
+-      env:
+-        - name: MY_APP_PASSWORD
+-          valueFrom:
+-            secretKeyRef:
+-              name: myapp-k8s-secret
+-              key: DB_PASSWORD
++      command:
++        - /bin/sh
++        - -c
++        - |
++          echo "My password is:"
++          cat /etc/secrets/DB_PASSWORD
++          sleep 3600
++      volumeMounts:
++        - name: app-secrets
++          mountPath: /etc/secrets
++          readOnly: true
++  volumes:
++    - name: app-secrets
++      secret:
++        secretName: myapp-k8s-secret
+ 
+```
+
+
+```cmd
+minikube.exe kubectl delete pod secret-reader-pod
+```
+(wait):
+```text
+pod "secret-reader-pod" deleted from default namespace
+```
+```cmd
+minikube.exe kubectl -- apply -f pod.yaml
+```
+```text
+pod/secret-reader-pod created
+```
+
+```cmd
+minikube.exe kubectl -- logs secret-reader-pod
+```
+```text
+My password is:
+```
+apparently is blank
+
+
+> NOTE: need to destroy and recreate. if apply over
+
+```cmd
+minikube.exe kubectl -- apply -f pod.yaml
+```
+```text
+The Pod "secret-reader-pod" is invalid: spec: Forbidden: pod updates may not change fields other than `spec.containers[*].image`,`spec.initContainers[*].image`,`spec.activeDeadlineSeconds`,`spec.tolerations` (only additions to existing tolerations),`spec.terminationGracePeriodSeconds` (allow it to be set to 1 if it was previously negative)
+@@ -1,5 +1,44 @@
+ {
+  "Volumes": [
++  {
++   "Name": "app-secrets",
++   "HostPath": null,
++   "EmptyDir": null,
++   "GCEPersistentDisk": null,
++   "AWSElasticBlockStore": null,
++   "GitRepo": null,
++   "Secret": {
++    "SecretName": "myapp-k8s-secret",
++    "Items": null,
++    "DefaultMode": 420,
++    "Optional": null,
++    "DefaultUser": null
++   },
++   "NFS": null,
++   "ISCSI": null,
++   "Glusterfs": null,
++   "PersistentVolumeClaim": null,
++   "RBD": null,
++   "FlexVolume": null,
++   "Cinder": null,
++   "CephFS": null,
++   "Flocker": null,
++   "DownwardAPI": null,
++   "FC": null,
++   "AzureFile": null,
++   "ConfigMap": null,
++   "VsphereVolume": null,
++   "Quobyte": null,
++   "AzureDisk": null,
++   "PhotonPersistentDisk": null,
++   "Projected": null,
++   "PortworxVolume": null,
++   "ScaleIO": null,
++   "StorageOS": null,
++   "CSI": null,
++   "Ephemeral": null,
++   "Image": null
++  },
+   {
+    "Name": "kube-api-access-d8bsn",
+    "HostPath": null,
+@@ -100,29 +139,13 @@
+    "Command": [
+     "/bin/sh",
+     "-c",
+-    "echo My password is: $MY_APP_PASSWORD \u0026\u0026 sleep 3600"
++    "echo \"My password is:\"\ncat /etc/secrets/DB_PASSWORD\nsleep 3600\n"
+    ],
+    "Args": null,
+    "WorkingDir": "",
+    "Ports": null,
+    "EnvFrom": null,
+-   "Env": [
+-    {
+-     "Name": "MY_APP_PASSWORD",
+-     "Value": "",
+-     "ValueFrom": {
+-      "FieldRef": null,
+-      "ResourceFieldRef": null,
+-      "ConfigMapKeyRef": null,
+-      "SecretKeyRef": {
+-       "Name": "myapp-k8s-secret",
+-       "Key": "DB_PASSWORD",
+-       "Optional": null
+-      },
+-      "FileKeyRef": null
+-     }
+-    }
+-   ],
++   "Env": null,
+    "Resources": {
+     "Limits": null,
+     "Requests": null,
+@@ -132,6 +155,16 @@
+    "RestartPolicy": null,
+    "RestartPolicyRules": null,
+    "VolumeMounts": [
++    {
++     "Name": "app-secrets",
++     "ReadOnly": true,
++     "RecursiveReadOnly": null,
++     "MountPath": "/etc/secrets",
++     "SubPath": "",
++     "MountPropagation": null,
++     "SubPathExpr": "",
++     "BindMountOptions": null
++    },
+     {
+      "Name": "kube-api-access-d8bsn",
+      "ReadOnly": true,
+
+```
+alternatively use pod yaml to identify
+
+```cmd
+minikube.exe kubectl -- delete -f pod.yaml
+minikube.exe kubectl -- apply -f pod.yaml
+```
+To find out why blank:
+
+verify the Kubernetes Secret
+```cmd
+minikube.exe kubectl -- get secret myapp-k8s-secret
+```
+```text
+NAME               TYPE     DATA   AGE
+myapp-k8s-secret   Opaque   1      36m
+```
+```cmd
+minikube.exe kubectl -- get secret myapp-k8s-secret -o jsonpath="{.data}"
+```
+```text
+{"DB_PASSWORD":"c3VwZXJzZWNyZXQxMjM="}
+```
+
+```sh
+echo -n "c3VwZXJzZWNyZXQxMjM=" | base64 -d -
+```
+```text
+supersecret123
+```
+
+inspect from the pod
+```cmd
+minikube.exe kubectl -- exec secret-reader-pod -- ls -la /etc/secrets
+
+```
+```text
+total 4
+drwxrwxrwt    3 root     root           100 Jan  1 14:05 .
+drwxr-xr-x    1 root     root          4096 Jan  1 14:05 ..
+drwxr-xr-x    2 root     root            60 Jan  1 14:05 ..2027_01_01_14_05_21.2167513253
+lrwxrwxrwx    1 root     root            32 Jan  1 14:05 ..data -> ..2027_01_01_14_05_21.2167513253
+lrwxrwxrwx    1 root     root            18 Jan  1 14:05 DB_PASSWORD -> ..data/DB_PASSWORD
+```
+
+```cmd
+minikube.exe kubectl -- exec secret-reader-pod -- cat /etc/secrets/DB_PASSWORD
+```
+```text
+supersecret123
+```
+re-check
+
+```cmd
+minikube.exe kubectl -- get externalsecret myapp-external-secret
+```
+```text
+NAME                    STORETYPE     STORE           REFRESH INTERVAL   STATUS         READY   LAST SYNC
+myapp-external-secret   SecretStore   vault-backend   15s                SecretSynced   True    8s
+```
+repeat the logs command to confirm still blank.
+
+
+why the original container startup command produced a blank log ?
+
+There is one particularly useful detail in your observations:
+- kubectl exec ... cat runs a new process inside the already-running container.
+- kubectl logs displays the output of the container's original PID 1 process.
+- These are two different execution paths.
+
+
+```cmd
+minikube.exe kubectl -- get pod secret-reader-pod -o jsonpath="{.spec.containers[0].command}"
+```
+```sh
+["/bin/sh","-c","echo \"My password is:\"\ncat /etc/secrets/DB_PASSWORD\nsleep 3600\n"]
+```
+
+```cmd
+minikube.exe kubectl -- get pod secret-reader-pod
+```
+```text
+NAME                READY   STATUS    RESTARTS   AGE
+secret-reader-pod   1/1     Running   0          12m
+
+```
+
+```cmd
+minikube.exe kubectl -- apply -f pod-diagnostics.yaml
+```
+```text
+pod/secret-reader-debug created
+```
+
+```cmd
+minikube.exe kubectl -- logs secret-reader-debug
+```
+```text
+STARTING
+Directory contents:
+total 4
+drwxrwxrwt    3 root     root           100 Jan  1 14:18 .
+drwxr-xr-x    1 root     root          4096 Jan  1 14:18 ..
+drwxr-xr-x    2 root     root            60 Jan  1 14:18 ..2027_01_01_14_18_57.3616785117
+lrwxrwxrwx    1 root     root            32 Jan  1 14:18 ..data -> ..2027_01_01_14_18_57.3616785117
+lrwxrwxrwx    1 root     root            18 Jan  1 14:18 DB_PASSWORD -> ..data/DB_PASSWORD
+Reading password:
+supersecret123FINISHED
+```
 ### Background
  
 |CRD|Resource|

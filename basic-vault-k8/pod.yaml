@@ -8,11 +8,19 @@ spec:
   containers:
     - name: test-container
       image: busybox
-      command: ["/bin/sh", "-c", "echo My password is: $MY_APP_PASSWORD && sleep 3600"]
-      env:
-        - name: MY_APP_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: myapp-k8s-secret
-              key: DB_PASSWORD
+      command:
+        - /bin/sh
+        - -c
+        - |
+          echo "My password is:"
+          cat /etc/secrets/DB_PASSWORD
+          sleep 3600
+      volumeMounts:
+        - name: app-secrets
+          mountPath: /etc/secrets
+          readOnly: true
+  volumes:
+    - name: app-secrets
+      secret:
+        secretName: myapp-k8s-secret
 
