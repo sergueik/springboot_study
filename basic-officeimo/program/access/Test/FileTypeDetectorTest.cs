@@ -15,47 +15,36 @@ namespace Test {
 		private const string format = @"unexpected result from FileTypeDetector: {0} = {1}";
 		private FileTypeDetector fileTypeDetector = null;
 
-		[Test]		
-		public void test1() {
-			filename = "basic.accdb";
-			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("access", fileTypeDetector.Detect().ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
-		}
-		[Test]
-		public void test2() {
-			filename = "macro-enabled_workbook1.xlsm";
+		[TestCase("basic.accdb", "access")]
+		[TestCase("sample2.mdb", "access")]
+		[TestCase("macro-enabled_workbook1.xlsm","ooxml macro enabled excel")]
+		[TestCase("BlkDia.vsd", "ole")]
+		[TestCase("sample-presentation.pptx","ooxml power point")]
+		[TestCase("sample.vsdx", "ooxml visio")]
+		public void test1(string filename, string kind) {
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("ooxml", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
-			StringAssert.Contains("excel", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
-			System.Diagnostics.Debug.WriteLine("result: " + result);
-		}
-		[Test]
-		public void test3() {
-			filename = "BlkDia.vsd";
-			fileTypeDetector = new FileTypeDetector(filename);
-			StringAssert.Contains("ole", fileTypeDetector.Detect().ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
+			StringAssert.Contains(kind, result.ToLower(), String.Format(format, filename, result));
+			System.Diagnostics.Debug.WriteLine("{0} is: {1}" , filename, result);
 		}
 		
-		[Test]
-		public void test4() {
-			filename = "sample.vsdx";
+		[TestCase("basic.accdb", new string[]{"access"})]
+		[TestCase("sample2.mdb", new string[]{"access"})]
+		[TestCase("macro-enabled_workbook1.xlsm",new string[]{ "ooxml" } )]
+		[TestCase("BlkDia.vsd", new string[]{"ole"})]
+		[TestCase("sample.vsdx", new string[]{"ooxml", "visio"})]
+		[TestCase("sample-presentation.pptx", new string[]{"ooxml", "power point"})]
+		
+		public void test2(string filename, string[] kinds) {
 			fileTypeDetector = new FileTypeDetector(filename);
 			result = fileTypeDetector.Detect();
-			StringAssert.Contains("ooxml", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
-			StringAssert.Contains("visio", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
-			System.Diagnostics.Debug.WriteLine("result: " + result);
-		}
+			Array.ForEach(kinds, (string kind) => {
+	              	StringAssert.Contains(kind, result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
 
-		[Test]
-		public void test5() {
-			filename = "sample-presentation.pptx";
-			fileTypeDetector = new FileTypeDetector(filename);
-			result = fileTypeDetector.Detect();
-			StringAssert.Contains("ooxml", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
-			StringAssert.Contains("power point", result.ToLower(), String.Format(format, filename, fileTypeDetector.Detect()));
+	          });
 			System.Diagnostics.Debug.WriteLine("result: " + result);
 		}
+		
 
 		[Test]
 		public void Test6() {
