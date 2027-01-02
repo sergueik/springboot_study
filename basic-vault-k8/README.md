@@ -1,4 +1,86 @@
+### Info
+
+This directory contains setup and troubleshooting instructions for the recommended installation path of on-site [HashiCorp Vault](https://www.hashicorp.com/en/products/vault) (accessible directly through Kubernetes DNS as `vault.ns.svc`) and the [External Secrets Operator](https://github.com/external-secrets/external-secrets) (ESO).
+
+ESO retrieves secret values from external providers, such as AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault, and synchronizes them into Kubernetes Secrets. **Kubernetes Secrets are not, by themselves, a security solution.** Their protection still depends on appropriate access controls, encryption at rest, and cluster security configuration.
+
+
+This directory contains setup and troublshooting steps of recommended install path
+for self-hosted on-premises [hashicorp vault](https://www.hashicorp.com/en/products/vault)
+- visible directly in the k8s DNS as `vault.ns.svc` - and
+[External Secrets Operator](https://github.com/external-secrets/external-secrets)
+- an industry solution which reads information from a third-party service like [AWS Secrets Manager]() [Azure Vault]() of __Hashicorp Vault__
+and automatically injects the values as Kubernetes Secrets which are not inherently a security solution
+
+To do the same using [ArgoCD](https://argoproj.github.io/cd/) is just same [Mariana Trench](https://en.wikipedia.org/wiki/Mariana_Trench)
+
+
+the External Secrets Operator walkthrough describes copying provider secrets into a namespace. Reading
+
+he statement is technically correct while being almost entirely devoid of explanatory value.
+
+"To install feature X in Kubernetes, you have to write YAML."
+
+
+Kubernetes-specific irony: the YAML is often the least interesting part. The hard part is understanding the distributed system of controllers, CRDs, reconciliation loops, admission policies, service discovery, RBAC, and dependencies that those documents describe
+
+
+since all k8s life cycle and troulbe shooting path involves execution a vey short set of commands - everyone already know how to *do*  that.
+but it takes expertise to learn *how*  to do that
+
+the command vocabulary is remarkably small:
+
+  - `kubectl get`
+  - `kubectl describe`
+  - `kubectl apply`
+  - `kubectl delete`
+  - `kubectl logs`
+  - `kubectl exec`
+  - `kubectl get events`
+
+the commands are the vocabulary. The architecture is the grammar. Troubleshooting is the ability to understand what the system is actually saying
+
+
+### Monitoring
+
+Java equivalent of Linux `systemd.path`
+is the standard JDK available since Java 7 `java.nio.file.WatchService`.
+
+```java
+import java.nio.file.WatchService;
+import java.nio.file.WatchKey;
+import java.nio.file.WatchEvent;
+
+import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
+import static java.nio.file.StandardWatchEventKinds.ENTRY_MODIFY;
+import static java.nio.file.StandardWatchEventKinds.ENTRY_DELETE;
+
+
+String path = "/tmp/incoming";
+WatchService watchService = FileSystems.getDefault().newWatchService();
+Paths.get(path).register( watchService, ENTRY_CREATE, ENTRY_MODIFY, ENTRY_DELETE );
+// monitor for  for real-time file system events : directory entry created modified deleted
+while (true) {
+  WatchKey key = watchService.take();
+  for (WatchEvent<?> event : key.pollEvents())
+    Log.info("{} {}", event.kind() , event.context() );
+  key.reset();
+}
+```
+
+alternatively Java has equivalent of `sd_notify`
+which at OS level uses a Unix-domain datagram socket, normally identified by the `NOTIFY_SOCKET` environment variable.
+
+A Java application can implement the protocol directly.
+
+Since Java 16, the JDK has standard Unix-domain socket support through:
+  - `UnixDomainSocketAddress`
+  - `StandardProtocolFamily.UNIX`
+  - `DatagramChannel`
+
 ### Usage
+
+
 
 
 
@@ -16,7 +98,7 @@ lists supported versions:
 
 
 
-The minikube v1.39.0 on Microsoft Windows 11 Home 26H2 is 
+The minikube v1.39.0 on Microsoft Windows 11 Home 26H2 is
 
  * Client Version: v1.37.0
  * Kustomize Version: v5.8.1
@@ -282,7 +364,7 @@ null
 ```
 
 
-fix the version 
+fix the version
 ```diff
 --- a/basic-vault-k8/secretstore.yaml
 +++ b/basic-vault-k8/secretstore.yaml
@@ -1256,17 +1338,17 @@ Status:
     Reason:                InvalidProviderConfig
     Status:                False
     Type:                  Ready
-    
+
 ```
 ```text
 Events:
   Type     Reason                 Age                    From          Message
   ----     ------                 ----                   ----          -------
   Warning  InvalidProviderConfig  2m50s (x9 over 7m10s)  secret-store  unable to validate store
-``` 
- 
+```
+
  what is misconfigured:
- 
+
 the appropriate internal address of vault is:
 ```yaml
 server: "http://vault.default.svc:8200"
@@ -1304,7 +1386,7 @@ root
 minikube.exe kubectl -- get service/vault
 ```
 
-```text 
+```text
 NAME    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
 vault   ClusterIP   10.105.141.56   <none>        8200/TCP,8201/TCP   7h13m
 ```
@@ -1611,7 +1693,7 @@ index 28e2ff1a..169a6ae6 100644
 +    - name: app-secrets
 +      secret:
 +        secretName: myapp-k8s-secret
- 
+
 ```
 
 
@@ -1905,7 +1987,7 @@ STEP 4: finished reading
 ```
 ### Next Step
 
-rotating the Kubernetes Secret using Vault UI while the pod remains running 
+rotating the Kubernetes Secret using Vault UI while the pod remains running
 
 ![Capture Edit Secret](screenshots/capture-vault-ui-edit.png)
 
@@ -1917,7 +1999,7 @@ supersecrer456
 ```
 
 ### Background
- 
+
 |CRD|Resource|
 |---|-------------------|
 |`externalsecrets.external-secrets.io`|ExternalSecret|
@@ -1929,3 +2011,8 @@ supersecrer456
 ### See Also
 
  * [ESO Getting Started and Installation](https://external-secrets.io/latest/introduction/getting-started)
+ * External Secrets Helm Chart [spec](https://artifacthub.io/packages/helm/external-secrets-operator/external-secrets)
+
+---
+### Author
+[Serguei Kouzmine](kouzmine_serguei@yahoo.com)
